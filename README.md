@@ -1,4 +1,4 @@
-# dsPIC33A Peripheral Special Function Register Abstraction Layer (PRAL) {#p33-pral-intro}
+# dsPIC33A Peripheral Special Function Register Abstraction Layer Library (PRAL) {#p33-pral-intro}
 
 ## Class
 
