@@ -204,4 +204,4 @@ This example declares a pre-initialized, generic PWM generator register object. 
 
 ---
 
-&copy; 2023, Microchip Technology Inc. All rights reserved.
+&copy; 2024, Microchip Technology Inc. All rights reserved.
