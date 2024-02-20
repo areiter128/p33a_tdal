@@ -11,8 +11,8 @@
 *.elf
 
 # Development Directories
-tools/
-*.xlsm
+# tools/
+# *.xlsm
 
 # Executables
 *.exe
