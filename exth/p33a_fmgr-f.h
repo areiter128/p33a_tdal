@@ -36,15 +36,15 @@
 #include <stdbool.h> // include standard boolean types header file
 
 /* FRC oscillator settings and tuning */
-#define OSC_FRC_FREQ            (uint32_t)8000000   // Frequency of the internal oscillator in [Hz]
-#define OSC_TUN_STEP_PERCENTAGE (float)0.00047      // Oscillator frequency step size of FRCTUN/BFRCTUN
-#define OSC_FRCTUN_MIN          (int32_t)-32        // minimum tuning value
-#define OSC_FRCTUN_MAX          (int32_t) 31        // maximum tuning value
-#define OSC_FRC_TUN             (int32_t)0          // FRCTUN/BFRCTUN FRC Oscillator Tuning Rregister default value
+#define OSC_FRC_FREQ            (uint32_t)8000000U  ///< Frequency of the internal oscillator in [Hz]
+#define OSC_TUN_STEP_PERCENTAGE (float)0.00047      ///< Oscillator frequency step size of FRCTUN/BFRCTUN
+#define OSC_FRCTUN_MIN          (int32_t)-32        ///< minimum tuning value
+#define OSC_FRCTUN_MAX          (int32_t) 31        ///< maximum tuning value
+#define OSC_FRC_TUN             (int32_t)0          ///< FRCTUN/BFRCTUN FRC Oscillator Tuning Rregister default value
 
 // Private declarations of target device properties
 #define OSC_TUN_STEP_FREQUENCY  (int32_t)(OSC_FRC_FREQ * OSC_TUN_STEP_PERCENTAGE)
-#define OSC_TIMEOUT             (uint32_t)50000U
+#define OSC_TIMEOUT             (uint32_t)100000U
 
 
 

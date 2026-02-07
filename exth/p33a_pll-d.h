@@ -35,6 +35,8 @@
 #include <stdint.h> // include standard integer types header file
 #include <stdbool.h> // include standard boolean types header file
 
+#include "p33a_pll-f.h" // Include cPLL peripheral abstraction driver flags header file
+
 #ifndef PLL_s
 
     // Determine number of available DAC instances on the selected device

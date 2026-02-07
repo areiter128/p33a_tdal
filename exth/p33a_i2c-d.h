@@ -20,8 +20,8 @@
  */
 
 /**
- * @file    p33_i2c-d.h
- * @see     p33_i2c.h
+ * @file    p33a_i2c-d.h
+ * @see     p33a_i2c.h
  * @brief   Inter-Integrated Circuit (I2C) Driver Module peripheral register abstraction data type declarations
  * @author  A14426
  * @details
@@ -41,17 +41,17 @@
 #include <stdbool.h> // include standard boolean data types
 #include <stddef.h> // include standard definition data types
 
-#if defined (I2C3CONL)
+#if defined (I2C3CON1)
     static volatile uint32_t* p33_i2cInstance_Handles[3]={
-        &I2C1CONL, &I2C2CONL, &I2C3CONL 
+        &I2C1CON1, &I2C2CON1, &I2C3CON1
     };
-#elif defined (I2C2CONL)
+#elif defined (I2C2CON1)
     static volatile uint32_t* p33_i2cInstance_Handles[2]={
-         &I2C1CONL, &I2C2CONL
+         &I2C1CON1, &I2C2CON1
     };    
-#elif defined (I2C1CONL)
+#elif defined (I2C1CON1)
     static volatile uint32_t* p33_i2cInstance_Handles[1]={
-        &I2C1CONL
+        &I2C1CON1
     };
 #else
     static volatile uint32_t* p33_i2cInstance_Handles[0];
@@ -68,98 +68,166 @@
      */
 
     /** 
-     * @brief   I2C CONTROL REGISTER (Low) inherited from device data sheet
+     * @brief   I2C CONTROL REGISTER inherited from device data sheet
      */
-    union I2CxCONL_u {
-        struct tagI2C1CONLBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxCONL: I2Cx CONTROL REGISTER LOW 
+    union I2CxCON1_u {
+        struct tagI2C1CON1BITS bits;    // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxCON1: I2Cx CONTROL REGISTER
     
-     /** 
-     * @brief   I2C CONTROL REGISTER HIGH inherited from device data sheet
+    /** 
+     * @brief   I2C STATUS REGISTER inherited from device data sheet
      */
+    union I2CxSTAT1_u {
+        struct tagI2C1STAT1BITS bits;   // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxSTAT1: I2Cx STATUS REGISTER
     
-    union I2CxCONH_u {
-        
-        struct {
-        uint32_t DHEN:1;
-        uint32_t AHEN:1;
-        uint32_t SBCDE:1;
-        uint32_t SDAHT:1;
-        uint32_t BOEN:1;
-        uint32_t SCIE:1;
-        uint32_t PCIE:1;
-        uint32_t :9;
-        } bits;
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxCONH: I2Cx CONTROL REGISTER HIGH
-    
-     /** 
-     * @brief   I2C STATUS REGISTER) inherited from device data sheet
+    /** 
+     * @brief   I2C CLIENT ADDRESS REGISTER inherited from device data sheet
      */
-    
-    union I2CxSTAT_u {
-        struct tagI2C1STATBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxSTAT: I2Cx STATUS REGISTER
-    
-     /** 
-     * @brief   I2C Address Register inherited from device data sheet
-     */
-    
     union I2CxADD_u {
-        struct tagI2C1ADDBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxADD: I2Cx Address Register
+        struct tagI2C1ADDBITS bits;     // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxADD: I2Cx CLIENT ADDRESS REGISTER
     
-     /** 
-     * @brief   I2C Slave Mode Address Mask Register inherited from device data sheet
+    /** 
+     * @brief   I2C CLIENT MODE ADDRESS MASK REGISTER inherited from device data sheet
      */
-    
     union I2CxMSK_u {
-        struct tagI2C1MSKBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxMSK: I2Cx Slave Mode Address Mask Register
+        struct tagI2C1MSKBITS bits;     // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxMSK: I2Cx CLIENT MODE ADDRESS MASK REGISTER
     
-     /** 
-     * @brief   I2C Baud Rate Generator Reload Register inherited from device data sheet
+    /** 
+     * @brief   I2C SCL HIGH BAUD RATE GENERATOR REGISTER inherited from device data sheet
      */
+    union I2CxHBRG_u {
+        struct tagI2C1HBRGBITS bits;    // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxHBRG: I2Cx SCL HIGH BAUD RATE GENERATOR REGISTER
     
-    union I2CxBRG_u {
-        struct {
-             uint32_t BRG : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxBRG: I2Cx Baud Rate Generator Reload Register 
-    
-     /** 
-     * @brief   I2C Transmit Register inherited from device data sheet
+    /** 
+     * @brief   I2C TRANSMIT DATA REGISTER inherited from device data sheet
      */
-    
     union I2CxTRN_u {
-        struct tagI2C1TRNBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxTRN: I2Cx Transmit Register 
+        struct tagI2C1TRNBITS bits;     // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxTRN: I2Cx TRANSMIT DATA REGISTER
     
-     /** 
-     * @brief   I2C Receive Buffer Register inherited from device data sheet
+    /** 
+     * @brief   I2C RECEIVE DATA REGISTER inherited from device data sheet
      */
-    
     union I2CxRCV_u {
-        struct tagI2C1RCVBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // I2CxRCV: I2Cx Receive Buffer Register
+        struct tagI2C1RCVBITS bits;     // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxRCV: I2Cx RECEIVE DATA REGISTER
+    
+    /** 
+     * @brief   I2C CONTROL REGISTER inherited from device data sheet
+     */
+    union I2CxCON2_u {
+        struct tagI2C1CON2BITS bits;    // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxCON2: I2Cx CONTROL REGISTER
+    
+    /** 
+     * @brief   I2C SCLLOW BAUD RATE GENERATOR REGISTER inherited from device data sheet
+     */
+    union I2CxLBRG_u {
+        struct tagI2C1LBRGBITS bits;    // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxLBRG: I2Cx SCL LOW BAUD RATE GENERATOR REGISTER  
+    
+    /** 
+     * @brief   I2C INTERRUPT CONTROL REGISTER inherited from device data sheet
+     */
+    union I2CxINTC_u {
+        struct tagI2C1INTCBITS bits;    // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxINTC: I2Cx INTERRUPT CONTROL REGISTER
+    
+    /** 
+     * @brief   I2C STATUS REGISTER inherited from device data sheet
+     */
+    union I2CxSTAT2_u {
+        struct tagI2C1STAT2BITS bits;   // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxSTAT2: I2Cx STATUS REGISTER
+    
+    /** 
+     * @brief   I2C PEC REGISTER inherited from device data sheet
+     */
+    union I2CxPEC_u {
+        struct tagI2C1PECBITS bits;     // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxPEC: I2Cx PEC REGISTER
+    
+    /** 
+     * @brief   I2C BUS CLOCK TIME-OUT REGISTER inherited from device data sheet
+     */
+    union I2CxBTO_u {
+        struct tagI2C1BTOBITS bits;     // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxBTO: I2Cx BUS CLOCK TIME-OUT REGISTER
+    
+    /** 
+     * @brief   I2C HOST BUS CUMULATIVE TIME-OUT REGISTER inherited from device data sheet
+     */
+    union I2CxHBCTO_u {
+        struct tagI2CxHBCTOBITS {
+            uint32_t HBCTOPR:24;
+            uint32_t :8;
+        } bits;                         // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxHBCTO: I2Cx HOST BUS CUMULATIVE TIME-OUT REGISTER
+    
+    /** 
+     * @brief   I2C CLIENT BUS CUMULATIVE TIME-OUT REGISTER inherited from device data sheet
+     */
+    union I2CxCBCTO_u {
+        struct tagI2CxCBCTOBITS {
+            uint32_t CBCTOPR:24;
+            uint32_t :8;
+        } bits;                         // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxCBCTO: I2Cx CLIENT BUS CUMULATIVE TIME-OUT REGISTER
+    
+    /** 
+     * @brief   I2C BUS IDLE/FREE TIME-OUT REGISTER inherited from device data sheet
+     */
+    union I2CxBITO_u {
+        struct tagI2C1BITOBITS bits;    // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxBITO: I2Cx BUS IDLE/FREE TIME-OUT REGISTER 
+    
+    /** 
+     * @brief   I2C BUS SDA SET-UP TIME REGISTER inherited from device data sheet
+     */
+    union I2CxSDASUT_u {
+        struct tagI2C1SDASUTBITS bits;  // Register bit-field
+        uint32_t value;                 // 32-bit wide register value
+    } __attribute__((packed));          // I2CxSDASUT: I2Cx BUS SDA SET-UP TIME REGISTER 
     
     /** @} */ // end of inheritance declarations **************************************
 
-    typedef union I2CxCONL_u I2CxCONL_t; // I2CxCONL: I2Cx CONTROL REGISTER LOW data type
-    typedef union I2CxCONH_u I2CxCONH_t; // I2CxCONH: I2Cx CONTROL REGISTER HIGH data type
-    typedef union I2CxSTAT_u I2CxSTAT_t; // I2CxSTAT: I2Cx STATUS REGISTER data type
-    typedef union I2CxADD_u  I2CxADD_t;  // I2CxADD:  I2Cx Address Register data type
-    typedef union I2CxMSK_u  I2CxMSK_t;  // I2CxMSK:  I2Cx Slave Mode Address Mask Register data type
-    typedef union I2CxBRG_u  I2CxBRG_t;  // I2CxBRG:  I2Cx Baud Rate Generator Reload Register data type
-    typedef union I2CxTRN_u  I2CxTRN_t;  // I2CxTRN:  I2Cx Transmit Register data type
-    typedef union I2CxRCV_u  I2CxRCV_t;  // I2CxRCV:  I2Cx Receive Buffer Register data type
+    typedef union I2CxCON1_u   I2CxCON1_t;   // I2CxCON1:   I2Cx CONTROL REGISTER data type
+    typedef union I2CxSTAT1_u  I2CxSTAT1_t;  // I2CxSTAT1:  I2Cx STATUS REGISTER data type
+    typedef union I2CxADD_u    I2CxADD_t;    // I2CxADD:    I2Cx CLIENT ADDRESS REGISTER data type
+    typedef union I2CxMSK_u    I2CxMSK_t;    // I2CxMSK:    I2Cx CLIENT MODE ADDRESS MASK REGISTER data type
+    typedef union I2CxHBRG_u   I2CxHBRG_t;   // I2CxHBRG:   I2Cx SCL HIGH BAUD RATE GENERATOR REGISTER data type
+    typedef union I2CxTRN_u    I2CxTRN_t;    // I2CxTRN:    I2Cx TRANSMIT DATA REGISTER data type
+    typedef union I2CxRCV_u    I2CxRCV_t;    // I2CxRCV:    I2Cx RECEIVE DATA REGISTER data type
+    typedef union I2CxCON2_u   I2CxCON2_t;   // I2CxCON2:   I2Cx CONTROL REGISTER data type
+    typedef union I2CxLBRG_u   I2CxLBRG_t;   // I2CxLBRG:   I2Cx SCL LOW BAUD RATE GENERATOR REGISTER data type
+    typedef union I2CxINTC_u   I2CxINTC_t;   // I2CxINTC:   I2Cx INTERRUPT CONTROL REGISTER data type
+    typedef union I2CxSTAT2_u  I2CxSTAT2_t;  // I2CxSTAT2:  I2Cx STATUS REGISTER data type
+    typedef union I2CxPEC_u    I2CxPEC_t;    // I2CxPEC:    I2Cx PEC REGISTER data type
+    typedef union I2CxBTO_u    I2CxBTO_t;    // I2CxBTO:    I2Cx BUS CLOCK TIME-OUT REGISTER data type
+    typedef union I2CxHBCTO_u  I2CxHBCTO_t;  // I2CxHBCTO:  I2Cx HOST BUS CUMULATIVE TIME-OUT REGISTER data type
+    typedef union I2CxCBCTO_u  I2CxCBCTO_t;  // I2CxCBCTO:  I2Cx CLIENT BUS CUMULATIVE TIME-OUT REGISTER data type
+    typedef union I2CxBITO_u   I2CxBITO_t;   // I2CxBITO:   I2Cx BUS IDLE/FREE TIME-OUT REGISTER data type
+    typedef union I2CxSDASUT_u I2CxSDASUT_t; // I2CxSDASUT: I2Cx BUS SDA SET-UP TIME REGISTER data type
     
     /***********************************************************************************
      * @struct  P33A_I2C_INSTANCE_s
@@ -173,19 +241,24 @@
      **********************************************************************************/
     struct P33A_I2C_INSTANCE_s {
         
-        I2CxCONL_t  I2CxCONL;   //I2CxCONL: I2Cx CONTROL REGISTER LOW
-        I2CxCONH_t  I2CxCONH;   //I2CxCONH: I2Cx CONTROL REGISTER HIGH
-        I2CxSTAT_t  I2CxSTAT;   //I2CxSTAT: I2Cx STATUS REGISTER
-        unsigned    :16;
-        I2CxADD_t   I2CxADD;    //I2CxADD: I2Cx Address Register
-        unsigned    :16;
-        I2CxMSK_t   I2CxMSK;    //I2CxMSK: I2Cx Slave Mode Address Mask Register
-        unsigned    :16;
-        I2CxBRG_t   I2CxBRG;    //I2CxBRG: I2Cx Baud Rate Generator Reload Register
-        unsigned    :16;
-        I2CxTRN_t   I2CxTRN;    //I2CxTRN: I2Cx Transmit Register
-        unsigned    :16;
-        I2CxRCV_t   I2CxRCV;    //I2CxRCV: I2Cx Receive Buffer Register
+        I2CxCON1_t   I2CxCON1;   // I2CxCON1:   I2Cx CONTROL REGISTER
+        I2CxSTAT1_t  I2CxSTAT1;  // I2CxSTAT1:  I2Cx STATUS REGISTER
+        I2CxADD_t    I2CxADD;    // I2CxADD:    I2Cx CLIENT ADDRESS REGISTER
+        I2CxMSK_t    I2CxMSK;    // I2CxMSK:    I2Cx CLIENT MODE ADDRESS MASK REGISTER
+        I2CxHBRG_t   I2CxHBRG;   // I2CxHBRG:   I2Cx SCL HIGH BAUD RATE GENERATOR REGISTER
+        I2CxTRN_t    I2CxTRN;    // I2CxTRN:    I2Cx TRANSMIT DATA REGISTER
+        I2CxRCV_t    I2CxRCV;    // I2CxRCV:    I2Cx RECEIVE DATA REGISTER
+        I2CxCON2_t   I2CxCON2;   // I2CxCON2:   I2Cx CONTROL REGISTER
+        I2CxLBRG_t   I2CxLBRG;   // I2CxLBRG:   I2Cx SCL LOW BAUD RATE GENERATOR REGISTER
+        I2CxINTC_t   I2CxINTC;   // I2CxINTC:   I2Cx INTERRUPT CONTROL REGISTER
+        I2CxSTAT2_t  I2CxSTAT2;  // I2CxSTAT2:  I2Cx STATUS REGISTER
+        I2CxPEC_t    I2CxPEC;    // I2CxPEC:    I2Cx PEC REGISTER
+        I2CxBTO_t    I2CxBTO;    // I2CxBTO:    I2Cx BUS CLOCK TIME-OUT REGISTER
+        I2CxHBCTO_t  I2CxHBCTO;  // I2CxHBCTO:  I2Cx HOST BUS CUMULATIVE TIME-OUT REGISTER
+        I2CxCBCTO_t  I2CxCBCTO;  // I2CxCBCTO:  I2Cx CLIENT BUS CUMULATIVE TIME-OUT REGISTER
+        I2CxBITO_t   I2CxBITO;   // I2CxBITO:   I2Cx BUS IDLE/FREE TIME-OUT REGISTER
+        I2CxSDASUT_t I2CxSDASUT; // I2CxSDASUT: I2Cx BUS SDA SET-UP TIME REGISTER
+        
     }; ///< MULTI-PROCESS I2C INSTANCE SPECIAL FUNCTION REGISTER SET
     typedef struct P33A_I2C_INSTANCE_s P33A_I2C_INSTANCE_t; ///< MULTI-PROCESS I2C INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
 

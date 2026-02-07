@@ -25,33 +25,30 @@ static const P33A_PMD_MODULE_t pmdConfigDisableAll =
 	.PMDCON.value = 0xFFFF,
 	#endif
 	#ifdef PMD1
-	.PMD1.value = 0xF7FF,
+	.PMD1.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD2
-	.PMD2.value = 0xFFFF,
+	.PMD2.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD3
-	.PMD3.value = 0xFFFF,
+	.PMD3.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD4
-	.PMD4.value = 0xFFFF,
+	.PMD4.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD5
-	.PMD5.value = 0xFFFF,
+	.PMD5.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD6
-	.PMD6.value = 0xFFFF,
+	.PMD6.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD7
-	.PMD7.value = 0xFFFF,
+	.PMD7.value = 0xFFFFFFFF,
 	#endif
 	#ifdef PMD8
-	.PMD8.value = 0xFFFF,
+	.PMD8.value = 0xFFFFFFFF,
 	#endif
-	#ifdef PMD9
-	.PMD9.value = 0xFFFF,
-	#endif
-    
+
 };
 
 /*********************************************************************************
@@ -64,34 +61,31 @@ static const P33A_PMD_MODULE_t pmdConfigDisableAll =
 static const P33A_PMD_MODULE_t pmdConfigEnableAll = 
 { 
 	#ifdef PMDCON
-	.PMDCON.value = 0x0000,
+	.PMDCON.value = 0x00000000,
 	#endif
 	#ifdef PMD1
-	.PMD1.value = 0x0000,
+	.PMD1.value = 0x00000000,
 	#endif
 	#ifdef PMD2
-	.PMD2.value = 0x0000,
+	.PMD2.value = 0x00000000,
 	#endif
 	#ifdef PMD3
-	.PMD3.value = 0x0000,
+	.PMD3.value = 0x00000000,
 	#endif
 	#ifdef PMD4
-	.PMD4.value = 0x0000,
+	.PMD4.value = 0x00000000,
 	#endif
 	#ifdef PMD5
-	.PMD5.value = 0x0000,
+	.PMD5.value = 0x00000000,
 	#endif
 	#ifdef PMD6
-	.PMD6.value = 0x0000,
+	.PMD6.value = 0x00000000,
 	#endif
 	#ifdef PMD7
-	.PMD7.value = 0x0000,
+	.PMD7.value = 0x00000000,
 	#endif
 	#ifdef PMD8
-	.PMD8.value = 0x0000,
-	#endif
-	#ifdef PMD9
-	.PMD9.value = 0x0000,
+	.PMD8.value = 0x00000000,
 	#endif
     
 };
@@ -138,9 +132,9 @@ static inline P33A_PMD_MODULE_t p33_Pmd_GetConfig(void)
  *  loaded and written directly 
  * 
  *********************************************************************************/
-static inline uint32_t p33_Pmd_SetConfig(P33A_PMD_MODULE_t pmdConfig)
+static inline int p33_Pmd_SetConfig(P33A_PMD_MODULE_t pmdConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile P33A_PMD_MODULE_t* pmd;    
 
     // Set pointer to memory address of the Peripheral Module Disable module

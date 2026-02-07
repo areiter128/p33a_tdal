@@ -50,8 +50,17 @@ static volatile uint32_t* p33_Port_Handles[6] = {&PORTA, &PORTB, &PORTC, &PORTD,
 static volatile uint32_t* p33_PortConfig_Handles[5] = { &ANSELA, &ANSELB, &ANSELC, &ANSELD, &ANSELE };
 static volatile uint32_t* p33_Port_Handles[5] = {&PORTA, &PORTB, &PORTC, &PORTD, &PORTE };
 #elif defined (PORTD)
+#if defined (__P33A_PERSEUS__)
 static volatile uint32_t* p33_PortConfig_Handles[4] = { &ANSELA, &ANSELB, &ANSELC, &ANSELD };
 static volatile uint32_t* p33_Port_Handles[4] = {&PORTA, &PORTB, &PORTC, &PORTD };
+#elif defined (__P33A_PEGASUS__)
+#define ANSELC  (uint32_t*)((uint32_t)(&ODCC) - 4U)
+#define ANSELD  (uint32_t*)((uint32_t)(&ODCD) - 4U)
+static volatile uint32_t* p33_PortConfig_Handles[4] = { &ANSELA, &ANSELB, ANSELC, ANSELD  };
+static volatile uint32_t* p33_Port_Handles[4] = {&PORTA, &PORTB, &PORTC, &PORTD };
+#else
+#pragma message "-- error: selected device not supported by Device Port Instance register abstraction data type declarations layer libraries"
+#endif
 #elif defined (PORTC)
 static volatile uint32_t* p33_PortConfig_Handles[3] = { &ANSELA, &ANSELB, &ANSELC };
 static volatile uint32_t* p33_Port_Handles[3] = {&PORTA, &PORTB, &PORTC };
@@ -76,7 +85,7 @@ static volatile uint32_t* p33_Port_Handles[0];
  *  list.
  **********************************************************************************/
 static const uint32_t p33_PortInstances = (sizeof(p33_Port_Handles)/sizeof(p33_Port_Handles[0]));
-
+static const uint32_t p33_PortConfigInstances = (sizeof(p33_PortConfig_Handles)/sizeof(p33_PortConfig_Handles[0]));
 // GENERIC DEVICE PORT INSTANCE SPECIAL FUNCTION REGISTER SET
 // DO NOT REORDER ELEMENTS AS THEY MAP ONTO DEVICE REGISTER MEMORY !!!
 #ifndef P33A_PORT_INSTANCE_s
@@ -650,6 +659,7 @@ static const uint32_t p33_PortInstances = (sizeof(p33_Port_Handles)/sizeof(p33_P
      *  peripheral instance exists before accessing it. 
      *********************************************************************************/
     #define p33_Port_Exists(pInstance) (bool)(((0 <= pInstance) && (pInstance < p33_PortInstances)) ? true : false)
+    #define p33_PortConfig_Exists(pInstance) (bool)(((0 <= pInstance) && (pInstance < p33_PortConfigInstances)) ? true : false)
 
 #endif /* End of P33A_PORT_INSTANCE_s */
 #endif /* End of P33A_PORT_SFR_DECLARATIONS_H */

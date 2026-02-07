@@ -74,9 +74,15 @@ static const P33A_DAC_INSTANCE_t dacInstanceConfigClear =
     .DACxCON.value = 0x00000000,
     .DACxDAT.value = 0x00000000,
     .DACxDAT.value = 0x00000000,
-    .SLPxCON.value = 0x00000000,
+#if defined (__P33A_PERSEUS__)
     .SLPxCON.value = 0x00000000,
     .SLPxDAT.value = 0x00000000
+#elif defined (__P33A_PEGASUS__)
+    .DACxSLPCON.value = 0x00000000,
+    .DACxSLPDAT.value = 0x00000000
+#else
+    #pragma message "-- error: selected device not supported by DAC module peripheral register abstraction layer libraries"
+#endif
 };
 
 /* ============================================================================== */
@@ -135,7 +141,7 @@ static inline P33A_DAC_MODULE_t p33_DacModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_DacModule_SetConfig(P33A_DAC_MODULE_t dacModuleConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile P33A_DAC_MODULE_t* dac;    
 
     // Set pointer to memory address of the DAC module base registers
@@ -171,7 +177,7 @@ static inline int p33_DacModule_SetConfig(P33A_DAC_MODULE_t dacModuleConfig)
  **********************************************************************************/
 static inline int p33_DacInstance_PowerOn(uint32_t dacInstance)    
 {
-    int retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -217,7 +223,7 @@ static inline int p33_DacInstance_PowerOn(uint32_t dacInstance)
  **********************************************************************************/
 static inline int p33_DacInstance_PowerOff(uint32_t dacInstance)
 {
-    int retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -350,7 +356,7 @@ static inline P33A_DAC_INSTANCE_t p33_DacInstance_GetConfig(uint32_t dacInstance
  *********************************************************************************/
 static inline int p33_DacInstance_SetConfig(uint32_t dacInstance, P33A_DAC_INSTANCE_t dacConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile P33A_DAC_INSTANCE_t* dac;    
 
     if (p33_DacInstance_Exists(dacInstance))

@@ -30,18 +30,53 @@
  *********************************************************************************/
 static const P33A_SPI_INSTANCE_t spiInstanceConfigClear = 
 {
-    .SPIxCON1L.value  = 0x0000,    // SPIEN=0, SPISIDL=0, DISSDO=0, MODE32=0, MODE16=0, SMP=0, CKE=0, SSEN=0, CKP=0,  MSTEN=0, DISSDI=0, DISSCK=0, MCLKEN=0, SPIFE=0, ENHBUF=0
-    .SPIxCON1H.value  = 0x0000,    // AUDEN=0, SPISGNEXT=0, IGNROV=0, IGNTUR=0, AUDMONO=0, URDTEN=0, AUDMOD[1:0]=0, FRMEN=0, FRMSYNC=0, FRMPOL=0, MSSEN=0, FRMSYPW=0, FRMCNT[2:0]=0
-    .SPIxCON2L.value  = 0x0000,    // WLENGTH=0
-    .SPIxSTATL.value  = 0x0000,    // FRMERR=0, SPIBUSY=0, SPITUR=0, SRMT=0, SPIROV=0, SPIRBE=0, SPITBE=0, SPITBF=0, SPIRBF=0 
-    .SPIxSTATH.value  = 0x0000,    // RXELM[5:0]=0, TXELM[5:0]=0
-    .SPIxIMSKL.value  = 0x0000,    // FRMERREN=0, BUSYEN=0, SPITUREN=0, SRMTEN=0, SPIROVEN=0, SPIRBEN=0, SPITBEN=0, SPITBFEN=0, SPIRBFEN=0 
-    .SPIxIMSKH.value  = 0x0000,    // RXWIEN=0, RXMSK[5:0]=0, TXWIEN=0, TXMSK[5:0]=0
-    .SPIxBUFL.value   = 0x0000,    // BUFL=0
-    .SPIxBUFH.value   = 0x0000,    // BUFH=0
-    .SPIxBRGL.value   = 0x0000,    // BRGL=0
-    .SPIxURDTL.value  = 0x0000,    // URDTL=0
-    .SPIxURDTH.value  = 0x0000,    // URDTH=0
+    .SPIxCON1.value  = 0x00000000,    // AUDEN=0, SPISGNEXT=0, IGNROV=0, IGNTUR=0, AUDMONO=0, URDTEN=0, AUDMOD=0, FRMEN=0, FRMSYNC=0, FRMPOL=0, MSSEN=0, FRMSYPW=0, FRMCNT=0, ON=0, SIDL=0, DISSDO=0, MODE=0, SMP=0, CKE=0, SSEN=0, CKP=0, MSTEN=0, DISSDI=0, DISSCK=0, MCLKEN=0, SPIFE=0, ENHBUF=0
+    .SPIxCON2.value  = 0x00000000,    // WLENGTH=0
+    .SPIxSTAT.value  = 0x00000000,    // RXELM=0, TXELM=0, FRMERR=0, BUSY=0, SPITUR=0, SRMT=0, SPIROV=0, SPIRBE=0, SPITBE=0, SPITBF=0, SPIRBF=0
+    .SPIxBUF.value   = 0x00000000,    // DATA=0
+    .SPIxBRG.value   = 0x00000000,    // BRG=0
+    .SPIxIMSK.value  = 0x00000000,    // RXWIEN=0, RXMSK=0, TXWIEN=0, TXMSK=0, FRMERREN=0, BUSYEN=0, SPITUREN=0, SRMTEN=0, SPIROVEN=0, SPIRBEN=0, SPITBEN=0, SPITBFEN=0, SPIRBFEN=0
+    .SPIxURDT.value  = 0x00000000,    // SPIxURDT=0
+};
+
+/*********************************************************************************
+ * @ingroup p33a-pral-spi-templates
+ * @brief   Host enhanced buffer mode configuration of one SPI instance SFRs
+ *
+ * @details
+ *  Default configuration of the SPI port SFRs with its registers
+ *  being set to the host enhanced buffer mode state.
+ * 
+ *********************************************************************************/
+static const P33A_SPI_INSTANCE_t spiConfigHostEnhancedBuffer =
+{
+    .SPIxCON1.value  = 0x00000021,    // AUDEN=0, SPISGNEXT=0, IGNROV=0, IGNTUR=0, AUDMONO=0, URDTEN=0, AUDMOD=0, FRMEN=0, FRMSYNC=0, FRMPOL=0, MSSEN=0, FRMSYPW=0, FRMCNT=0, ON=0, SIDL=0, DISSDO=0, MODE=0, SMP=0, CKE=0, SSEN=0, CKP=0, MSTEN=1, DISSDI=0, DISSCK=0, MCLKEN=0, SPIFE=0, ENHBUF=1
+    .SPIxCON2.value  = 0x00000000,    // WLENGTH=0
+    .SPIxSTAT.value  = 0x00000000,    // RXELM=0, TXELM=0, FRMERR=0, BUSY=0, SPITUR=0, SRMT=0, SPIROV=0, SPIRBE=0, SPITBE=0, SPITBF=0, SPIRBF=0
+    .SPIxBUF.value   = 0x00000000,    // DATA=0
+    .SPIxBRG.value   = 0x00000000,    // BRG=0
+    .SPIxIMSK.value  = 0x00000000,    // RXWIEN=0, RXMSK=0, TXWIEN=0, TXMSK=0, FRMERREN=0, BUSYEN=0, SPITUREN=0, SRMTEN=0, SPIROVEN=0, SPIRBEN=0, SPITBEN=0, SPITBFEN=0, SPIRBFEN=0
+    .SPIxURDT.value  = 0x00000000,    // SPIxURDT=0
+};
+
+/*********************************************************************************
+ * @ingroup p33a-pral-spi-templates
+ * @brief   Client standard mode configuration of one SPI instance SFRs
+ *
+ * @details
+ *  Default configuration of the SPI port SFRs with its registers
+ *  being set to the client standard buffer mode state.
+ * 
+ *********************************************************************************/
+static const P33A_SPI_INSTANCE_t spiConfigClientStandardBuffer =
+{
+    .SPIxCON1.value  = 0x00000000,    // AUDEN=0, SPISGNEXT=0, IGNROV=0, IGNTUR=0, AUDMONO=0, URDTEN=0, AUDMOD=0, FRMEN=0, FRMSYNC=0, FRMPOL=0, MSSEN=0, FRMSYPW=0, FRMCNT=0, ON=0, SIDL=0, DISSDO=0, MODE=0, SMP=0, CKE=0, SSEN=0, CKP=0, MSTEN=0, DISSDI=0, DISSCK=0, MCLKEN=0, SPIFE=0, ENHBUF=0
+    .SPIxCON2.value  = 0x00000000,    // WLENGTH=0
+    .SPIxSTAT.value  = 0x00000000,    // RXELM=0, TXELM=0, FRMERR=0, BUSY=0, SPITUR=0, SRMT=0, SPIROV=0, SPIRBE=0, SPITBE=0, SPITBF=0, SPIRBF=0
+    .SPIxBUF.value   = 0x00000000,    // DATA=0
+    .SPIxBRG.value   = 0x00000000,    // BRG=0
+    .SPIxIMSK.value  = 0x00000000,    // RXWIEN=0, RXMSK=0, TXWIEN=0, TXMSK=0, FRMERREN=0, BUSYEN=0, SPITUREN=0, SRMTEN=0, SPIROVEN=0, SPIRBEN=0, SPITBEN=0, SPITBFEN=0, SPIRBFEN=0
+    .SPIxURDT.value  = 0x00000000,    // SPIxURDT=0
 };
 
 /* ============================================================================== */
@@ -66,9 +101,9 @@ static const P33A_SPI_INSTANCE_t spiInstanceConfigClear =
  * @see @ref p33a-pral-pmd
  * 
  *********************************************************************************/
-static inline uint32_t p33_SpiInstance_PowerOn(uint32_t spiInstance)    
+static inline int p33_SpiInstance_PowerOn(uint32_t spiInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -126,9 +161,9 @@ static inline uint32_t p33_SpiInstance_PowerOn(uint32_t spiInstance)
  * @see @ref p33a-pral-pmd
  * 
  *********************************************************************************/   
-static inline uint32_t p33_SpiInstance_PowerOff(uint32_t spiInstance)    
+static inline int p33_SpiInstance_PowerOff(uint32_t spiInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -179,25 +214,16 @@ static inline uint32_t p33_SpiInstance_PowerOff(uint32_t spiInstance)
  *  This function enables the peripheral of desired SPI instance. 
  * 
  *********************************************************************************/
-static inline uint32_t p33_SpiInstance_Enable(uint32_t spiInstance) 
+static inline int p33_SpiInstance_Enable(uint32_t spiInstance) 
 {
-    uint32_t retval = 1;
-    volatile P33A_SPI_INSTANCE_t* spi;   
+    int retval = 1;
     
-    // Check if addressed instance is within valid range
-    if (p33_SpiInstance_Exists(spiInstance))
+    if(p33_SpiInstance_Exists(spiInstance))
     {
-        // Set pointer to memory address of desired SPI instance
-        spi = p33_SpiInstance_GetHandle(spiInstance);
-        spi->SPIxCON1L.bits.SPIEN = 1;  // SPI module is enabled
-
-         // Verifying configuration process        
-         retval &= (bool)(spi->SPIxCON1L.bits.SPIEN == 1);
+        volatile P33A_SPI_INSTANCE_t* spi = p33_SpiInstance_GetHandle(spiInstance);
+        spi->SPIxCON1.bits.ON = 1;
     }
-    else
-    {
-        return(0);  // Return error code when addressed instance is out-of-range
-    }
+    else {return(0);}
 
     return(retval);
 }
@@ -213,9 +239,9 @@ static inline uint32_t p33_SpiInstance_Enable(uint32_t spiInstance)
  *  This function disables the peripheral of desired SPI instance. 
  * 
  *********************************************************************************/
-static inline uint32_t p33_SpiInstance_Disable(uint32_t spiInstance)
+static inline int p33_SpiInstance_Disable(uint32_t spiInstance)
 {
-    uint32_t retval = 1;
+    int retval = 1;
     volatile P33A_SPI_INSTANCE_t* spi;    
     
     // Check if addressed instance is within valid range
@@ -223,10 +249,10 @@ static inline uint32_t p33_SpiInstance_Disable(uint32_t spiInstance)
     {
         // Set pointer to memory address of desired SPI instance
         spi = p33_SpiInstance_GetHandle(spiInstance);
-        spi->SPIxCON1L.bits.SPIEN = 0;  // SPI module is disabled
+        spi->SPIxCON1.bits.ON = 0;  // SPI module is disabled
 
-        // Verifying configuration process        
-        retval &= (bool)(spi->SPIxCON1L.bits.SPIEN == 0);
+        // Verifying configuration process
+        retval &= (bool)(spi->SPIxCON1.bits.ON == 0);
     }
     else
     {
@@ -281,26 +307,19 @@ static inline P33A_SPI_INSTANCE_t p33_SpiInstance_GetConfig(uint32_t spiInstance
  *  P33A_SPI_INSTANCE_t to the given SPI peripheral instance (e.g. SPI1).
  * 
  *********************************************************************************/
-static inline uint32_t p33_SpiInstance_SetConfig(uint32_t spiInstance, P33A_SPI_INSTANCE_t spiConfig)
+static inline int p33_SpiInstance_SetConfig(uint32_t spiInstance, P33A_SPI_INSTANCE_t spiConfig)
 {
-    uint32_t retval=1;
-    volatile P33A_SPI_INSTANCE_t* spi;    
-
-    // Check if addressed instance is within valid range
+    int retval = 1;    
+    
     if (p33_SpiInstance_Exists(spiInstance))
     {
-        // Set pointer to memory address of desired SPI instance
-        spi = p33_SpiInstance_GetHandle(spiInstance);
+        volatile P33A_SPI_INSTANCE_t* spi = p33_SpiInstance_GetHandle(spiInstance);
+        if (spi == NULL) return(0); 
+        
         *spi = spiConfig;
-
-        // Verifying configuration process
-        retval &= (bool)(spi->SPIxCON1L.value == spiConfig.SPIxCON1L.value);
     }
-    else
-    {
-        return(0);  // Return error code when addressed instance is out-of-range
-    }
-
+    else {retval=0;}
+    
     return(retval);
 }
 

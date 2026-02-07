@@ -41,47 +41,47 @@
 #include <stddef.h> // include standard definition data types
 
 // Private arrays of register set start addresses
-#if defined (CCP9CON1L)
+#if defined (CCP9CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[9]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L, &CCP4CON1L, 
-    &CCP5CON1L, &CCP6CON1L, &CCP7CON1L, &CCP8CON1L, 
-    &CCP9CON1L
+    &CCP1CON1, &CCP2CON1, &CCP3CON1, &CCP4CON1, 
+    &CCP5CON1, &CCP6CON1, &CCP7CON1, &CCP8CON1, 
+    &CCP9CON1
 };
-#elif defined (CCP8CON1L)
+#elif defined (CCP8CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[8]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L, &CCP4CON1L, 
-    &CCP5CON1L, &CCP6CON1L, &CCP7CON1L, &CCP8CON1L 
+    &CCP1CON1, &CCP2CON1, &CCP3CON1, &CCP4CON1, 
+    &CCP5CON1, &CCP6CON1, &CCP7CON1, &CCP8CON1 
 };
-#elif defined (CCP7CON1L)
+#elif defined (CCP7CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[7]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L, &CCP4CON1L, 
-    &CCP5CON1L, &CCP6CON1L, &CCP7CON1L
+    &CCP1CON1, &CCP2CON1, &CCP3CON1, &CCP4CON1, 
+    &CCP5CON1, &CCP6CON1, &CCP7CON1
 };
-#elif defined (CCP6CON1L)
+#elif defined (CCP6CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[6]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L, &CCP4CON1L, 
-    &CCP5CON1L, &CCP6CON1L
+    &CCP1CON1, &CCP2CON1, &CCP3CON1, &CCP4CON1, 
+    &CCP5CON1, &CCP6CON1
 };
-#elif defined (CCP5CON1L)
+#elif defined (CCP5CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[5]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L, &CCP4CON1L, 
-    &CCP5CON1L
+    &CCP1CON1, &CCP2CON1, &CCP3CON1, &CCP4CON1, 
+    &CCP5CON1
 };
-#elif defined (CCP4CON1L)
+#elif defined (CCP4CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[4]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L, &CCP4CON1L
+    &CCP1CON1, &CCP2CON1, &CCP3CON1, &CCP4CON1
 };
-#elif defined (CCP3CON1L)
+#elif defined (CCP3CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[3]={
-    &CCP1CON1L, &CCP2CON1L, &CCP3CON1L
+    &CCP1CON1, &CCP2CON1, &CCP3CON1
 };
-#elif defined (CCP2CON1L)
+#elif defined (CCP2CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[2]={
-    &CCP1CON1L, &CCP2CON1L
+    &CCP1CON1, &CCP2CON1
 };
-#elif defined (CCP1CON1L)
+#elif defined (CCP1CON1)
 static volatile uint32_t* p33_CcpInstance_Handles[1]={
-    &CCP1CON1L
+    &CCP1CON1
 };
 #else 
 static volatile uint32_t* p33_CcpInstance_Handles[0];
@@ -98,162 +98,87 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
      */
 
     /** 
-     * @brief Capture Compare Control Register #1 (Low) inherited from device header file
+     * @brief Capture Compare Control Register #1 inherited from device header file
      */
-    union CCPxCON1L_u {
-        struct tagCCP1CON1LBITS bits; // Register bit-field
+    union CCPxCON1_u {
+        struct tagCCP1CON1BITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxCON1L: CCPx CONTROL 1 LOW REGISTERS
+    } __attribute__((packed)); // CCPxCON1: CCPx CONTROL 1 REGISTERS
 
     /** 
-     * @brief Capture Compare Control Register #1 (High) inherited from device header file
+     * @brief Capture Compare Control Register #2 inherited from device header file
      */
-    union CCPxCON1H_u {
-        struct tagCCP1CON1HBITS bits; // Register bit-field
+    union CCPxCON2_u {
+        struct tagCCP1CON2BITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxCON1H: CCPx CONTROL 1 HIGH REGISTERS
+    } __attribute__((packed)); // CCPxCON2: CCPx CONTROL 2 REGISTERS
+    /** 
+     * @brief Capture Compare Control Register #3 inherited from device header file
+     */
+    union CCPxCON3_u {
+        struct tagCCP1CON3BITS bits; // Register bit-field
+        uint32_t value; // 32-bit wide register value
+    } __attribute__((packed)); // CCPxCON3: CCPx CONTROL 3 REGISTERS
 
     /** 
-     * @brief Capture Compare Control Register #2 (Low) inherited from device header file
+     * @brief Capture Compare Control Status Register inherited from device header file
      */
-    union CCPxCON2L_u {
-        struct tagCCP1CON2LBITS bits; // Register bit-field
+    union CCPxSTAT_u {
+        struct tagCCP1STATBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxCON2L: CCPx CONTROL 2 LOW REGISTERS
+    } __attribute__((packed)); // CCPxSTAT: CCPx STATUS REGISTERS
 
     /** 
-     * @brief Capture Compare Control Register #2 (High) inherited from device header file
+     * @brief Capture Compare Time Base Register inherited from device header file
      */
-    union CCPxCON2H_u {
-        struct tagCCP1CON2HBITS bits; // Register bit-field
+    union CCPxTMR_u {
+        struct tagCCP1TMRBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxCON2H: CCPx CONTROL 2 HIGH REGISTERS
-
-    #if defined (CCP9CON3L)
-    /** 
-     * @brief Capture Compare Control Register #3 (Low) inherited from device header file
-     */
-    union CCPxCON3L_u {
-        struct tagCCP9CON3LBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxCON3L: CCPx CONTROL 3 LOW REGISTERS (implemented in MCCP9 module only)
-    #endif
+    } __attribute__((packed)); // CCPxTMR: CCPx TIME BASE REGISTERS
 
     /** 
-     * @brief Capture Compare Control Register #3 (High) inherited from device header file
+     * @brief Capture Compare Period Register inherited from device header file
      */
-    union CCPxCON3H_u {
-        struct tagCCP1CON3HBITS bits; // Register bit-field
+    union CCPxPR_u {
+        struct tagCCP1PRBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxCON3H: CCPx CONTROL 3 HIGH REGISTERS
+    } __attribute__((packed)); // CCPxPR: CCPx PERIOD REGISTER
 
     /** 
-     * @brief Capture Compare Status (Low) inherited from device header file
+     * @brief Capture Compare Primary Compare Register inherited from device header file
      */
-    union CCPxSTATL_u {
-        struct tagCCP1STATLBITS bits; // Register bit-field
+    union CCPxRA_u {
+        struct tagCCP1RABITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxSTATL: CCPx STATUS REGISTER
+    } __attribute__((packed)); // CCPxRA: CCPx PRIMARY COMPARE REGISTER
 
     /** 
-     * @brief Capture Compare Timer (Low) inherited from device header file
+     * @brief Capture Compare Secondary Compare Register inherited from device header file
      */
-    union CCPxTMRL_u {
-        struct {
-            uint32_t TMRL : 32; // Register bit-field
-        } bits; // Register bit-field
+    union CCPxRB_u {
+        struct tagCCP1RBBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxTMRL: CCPx TIMER COUNTER REGISTER LOW 
+    } __attribute__((packed)); // CCPx SECONDARY COMPARE REGISTER
 
     /** 
-     * @brief Capture Compare Timer (High) inherited from device header file
+     * @brief Capture Compare Capture Buffer Register inherited from device header file
      */
-    union CCPxTMRH_u {
-        struct {
-            uint32_t TMRH : 32; // Register bit-field
-        } bits; // Register bit-field
+    union CCPxBUF_u {
+        struct tagCCP1BUFBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxTMRH: CCPx TIMER COUNTER REGISTER HIGH
-
-    /** 
-     * @brief Capture Compare Period (Low) inherited from device header file
-     */
-    union CCPxPRL_u {
-        struct {
-            uint32_t PRL : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPx TIMER PERIOD REGISTER LOW
-
-    /** 
-     * @brief Capture Compare Period (High) inherited from device header file
-     */
-    union CCPxPRH_u {
-        struct {
-            uint32_t PRH : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPx TIMER PERIOD REGISTER HIGH
-
-    /** 
-     * @brief Capture Compare Output Compare Data Buffer A (Low) inherited from device header file
-     */
-    union CCPxRAL_u {
-        struct {
-            uint32_t RAL : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxRAL: CCPx PRIMARY OUTPUT COMPARE DATA BUFFER LOW
-
-    /** 
-     * @brief Capture Compare Output Compare Data Buffer B (Low) inherited from device header file
-     */
-    union CCPxRBL_u {
-        struct {
-            uint32_t RBL : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxRBL: CCPx SECONDARY OUTPUT COMPARE DATA BUFFER LOW
-
-    /** 
-     * @brief Capture Compare Input Compare Data Buffer (Low) inherited from device header file
-     */
-    union CCPxBUFL_u {
-        struct {
-            uint32_t BUFL : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxBUFL: CCPx INPUT CAPTURE BUFFER LOW
-
-    /** 
-     * @brief Capture Compare Input Compare Data Buffer (High) inherited from device header file
-     */
-    union CCPxBUFH_u {
-        struct {
-            uint32_t BUFH : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // CCPxBUFH: CCPx INPUT CAPTURE BUFFER HIGH
+    } __attribute__((packed)); // CCPx CAPTURE BUFFER REGISTER
 
     /** @} */ // end of inheritance declarations **************************************
 
-    typedef union CCPxCON1L_u CCPxCON1L_t; // CCPxCON1L: CCPx CONTROL 1 LOW REGISTERS data type
-    typedef union CCPxCON1H_u CCPxCON1H_t; // CCPxCON1H: CCPx CONTROL 1 HIGH REGISTERS data type
-    typedef union CCPxCON2L_u CCPxCON2L_t; // CCPxCON2L: CCPx CONTROL 2 LOW REGISTERS data type
-    typedef union CCPxCON2H_u CCPxCON2H_t; // CCPxCON2L: CCPx CONTROL 2 HIGH REGISTERS data type
-    #if defined (CCP9CON3L)
-    typedef union CCPxCON3L_u CCPxCON3L_t; // CCPxCON3L: CCPx CONTROL 3 LOW REGISTERS data type
-    #endif
-    typedef union CCPxCON3H_u CCPxCON3H_t; // CCPxCON3H: CCPx CONTROL 3 HIGH REGISTERS data type
-    typedef union CCPxSTATL_u CCPxSTATL_t; // CCPxSTATL: CCPx STATUS REGISTER data type
-    typedef union CCPxTMRL_u CCPxTMRL_t; // CCPxTMRL: CCPx TIMER COUNTER REGISTER LOW data type
-    typedef union CCPxTMRH_u CCPxTMRH_t; // CCPxTMRH: CCPx TIMER COUNTER REGISTER HIGH data type
-    typedef union CCPxPRL_u CCPxPRL_t; // CCPx TIMER PERIOD REGISTER LOW data type
-    typedef union CCPxPRH_u CCPxPRH_t; // CCPx TIMER PERIOD REGISTER HIGH data type
-    typedef union CCPxRAL_u CCPxRAL_t; // CCPxRAL: CCPx PRIMARY OUTPUT COMPARE DATA BUFFER LOW data type
-    typedef union CCPxRBL_u CCPxRBL_t; // CCPxRBL: CCPx SECONDARY OUTPUT COMPARE DATA BUFFER LOW data type
-    typedef union CCPxBUFL_u CCPxBUFL_t; // CCPxBUFL: CCPx INPUT CAPTURE BUFFER LOW data type
-    typedef union CCPxBUFH_u CCPxBUFH_t; // CCPxBUFH: CCPx INPUT CAPTURE BUFFER HIGH data type
+    typedef union CCPxCON1_u CCPxCON1_t; // CCPxCON1: CCPx CONTROL 1 REGISTERS data type
+    typedef union CCPxCON2_u CCPxCON2_t; // CCPxCON2: CCPx CONTROL 2 REGISTERS data type
+    typedef union CCPxCON3_u CCPxCON3_t; // CCPxCON3: CCPx CONTROL 3 REGISTERS data type
+    typedef union CCPxSTAT_u CCPxSTAT_t; // CCPxSTAT: CCPx STATUS REGISTER data type
+    typedef union CCPxTMR_u CCPxTMR_t; // CCPxTMR: CCPx TIMER COUNTER REGISTER data type
+    typedef union CCPxPR_u CCPxPR_t; // CCPx TIMER PERIOD REGISTER data type
+    typedef union CCPxRA_u CCPxRA_t; // CCPxRA: CCPx PRIMARY COMPARE REGISTER data type
+    typedef union CCPxRB_u CCPxRB_t; // CCPxRB: CCPx SECONDARY COMPARE REGISTER data type
+    typedef union CCPxBUF_u CCPxBUF_t; // CCPxBUF: CCPx CAPTURE BUFFER REGISTER data type
     
     /***********************************************************************************
      * @struct  P33A_CCP_INSTANCE_s
@@ -269,31 +194,18 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
 
     struct P33A_CCP_INSTANCE_s {
 
-        CCPxCON1L_t CCPxCON1L;  ///< CCPxCON1L: CCPx CONTROL 1 LOW REGISTERS
-        CCPxCON1H_t CCPxCON1H;  ///< CCPxCON1H: CCPx CONTROL 1 HIGH REGISTERS
+        CCPxCON1_t CCPxCON1;  ///< CCPxCON1: CCPx CONTROL 1 REGISTERS
 
-        CCPxCON2L_t CCPxCON2L;  ///< CCPxCON2L: CCPx CONTROL 2 LOW REGISTERS
-        CCPxCON2H_t CCPxCON2H;  ///< CCPxCON2H: CCPx CONTROL 2 HIGH REGISTERS
-
-        #if defined (CCP9CON3L)
-        CCPxCON3L_t CCPxCON3L;  ///< CCPxCON3L: CCPx CONTROL 3 LOW REGISTERS (implemented in MCCP9 module only)
-        #else
-        unsigned  : 32;         // (reserved) Memory gap between CCPxCON2H and CCPxCON3H
-        #endif
+        CCPxCON2_t CCPxCON2;  ///< CCPxCON2: CCPx CONTROL 2 REGISTERS
         
-        CCPxCON3H_t CCPxCON3H;  ///< CCPxCON3H: CCPx CONTROL 3 HIGH REGISTERS
-        CCPxSTATL_t CCPxSTATL;  ///< CCPxSTATL: CCPx STATUS REGISTER
-        unsigned  : 32;         ///< (reserved)
-        CCPxTMRL_t  CCPxTMRL;   ///< CCPxTMRL: CCPx TIMER COUNTER REGISTER LOW 
-        CCPxTMRH_t  CCPxTMRH;   ///< CCPxTMRH: CCPx TIMER COUNTER REGISTER HIGH
-        CCPxPRL_t   CCPxPRL;    ///< CCPx TIMER PERIOD REGISTER LOW
-        CCPxPRH_t   CCPxPRH;    ///< CCPx TIMER PERIOD REGISTER HIGH
-        CCPxRAL_t   CCPxRAL;    ///< CCPxRAL: CCPx PRIMARY OUTPUT COMPARE DATA BUFFER LOW
-        unsigned  : 32;         ///< (reserved)
-        CCPxRBL_t   CCPxRBL;    ///< CCPxRBL: CCPx SECONDARY OUTPUT COMPARE DATA BUFFER LOW
-        unsigned  : 32;         ///< (reserved)
-        CCPxBUFL_t  CCPxBUFL;   ///< CCPxBUFL: CCPx INPUT CAPTURE BUFFER LOW
-        CCPxBUFH_t  CCPxBUFH;   ///< CCPxBUFH: CCPx INPUT CAPTURE BUFFER HIGH
+        CCPxCON3_t CCPxCON3;  ///< CCPxCON3: CCPx CONTROL 3 REGISTERS
+        
+        CCPxSTAT_t CCPxSTAT;  ///< CCPxSTAT: CCPx STATUS REGISTER
+        CCPxTMR_t  CCPxTMR;   ///< CCPxTMR: CCPx TIMER COUNTER REGISTER
+        CCPxPR_t   CCPxPR;    ///< CCPx TIMER PERIOD REGISTER
+        CCPxRA_t   CCPxRA;    ///< CCPxRA: CCPx PRIMARY OUTPUT COMPARE DATA BUFFER
+        CCPxRB_t   CCPxRB;    ///< CCPxRB: CCPx SECONDARY OUTPUT COMPARE DATA BUFFER
+        CCPxBUF_t  CCPxBUF;   ///< CCPxBUF: CCPx INPUT CAPTURE BUFFER
         
     }; ///< CCP INSTANCE SPECIAL FUNCTION REGISTER SET
     typedef struct P33A_CCP_INSTANCE_s P33A_CCP_INSTANCE_t; ///< CCP INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
@@ -316,7 +228,7 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
      *  index parameter is not validated. Hence, GetHandle could potentially return
      *  an invalid memory address with unclear consequences for the user firmware.
      *  Please use @ref p33_CcpInstance_Exists() to validate the given peripheral 
-     *  instance parameter before using the the returned memory address.
+     *  instance parameter before using the returned memory address.
      * 
      * @see
      *  p33_CcpInstance_Exists()

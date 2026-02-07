@@ -21,8 +21,8 @@
     
     
 /**
- * @file    p33_clc.h
- * @see     p33_clc.c
+ * @file    p33a_clc-d.h
+ * @see     p33a_clc-d.c
  * @brief   Configurable Logic Cell (CLC) Driver Module & Generator Instances peripheral register abstraction data type declarations
  * @author  A72333
  * @date    December 14, 2022
@@ -62,43 +62,43 @@
  * data sheet (e.g. clcInstance = 1 maps pre-defined configuration to CLC1)
  * 
  * The data types used for each SFR in the P33A_CLC_INSTANCE_t data structure below,
- * are data types declared in the common C-header file of the device (e.g. <d33CK256MP506.h>). 
+ * are data types declared in the common C-header file of the device (e.g. <d33AK128MC106.h>). 
  * These header files are provided with the XC16 C-Compiler installation and don't have to be 
  * written nor changed manually. 
  * 
  */
 
 // Determine number of available CLC instances on the selected device
-#if defined (CLC8CONL)
+#if defined (CLC8CON)
     static volatile uint32_t* p33_ClcInstance_Handles[8]={
-        &CLC1CONL, &CLC2CONL, &CLC3CONL, &CLC4CONL, &CLC5CONL, &CLC6CONL, &CLC7CONL, &CLC8CONL
+        &CLC1CON, &CLC2CON, &CLC3CON, &CLC4CON, &CLC5CON, &CLC6CON, &CLC7CON, &CLC8CON
     };
-#elif defined (CLC7CONL)
+#elif defined (CLC7CON)
     static volatile uint32_t* p33_ClcInstance_Handles[7]={
-        &CLC1CONL, &CLC2CONL, &CLC3CONL, &CLC4CONL, &CLC5CONL, &CLC6CONL, &CLC7CONL
+        &CLC1CON, &CLC2CON, &CLC3CON, &CLC4CON, &CLC5CON, &CLC6CON, &CLC7CON
     };
-#elif defined (CLC6CONL)
+#elif defined (CLC6CON)
     static volatile uint32_t* p33_ClcInstance_Handles[6]={
-        &CLC1CONL, &CLC2CONL, &CLC3CONL, &CLC4CONL, &CLC5CONL, &CLC6CONL
+        &CLC1CON, &CLC2CON, &CLC3CON, &CLC4CON, &CLC5CON, &CLC6CON
     };
-#elif defined (CLC5CONL)
+#elif defined (CLC5CON)
     static volatile uint32_t* p33_ClcInstance_Handles[5]={
-        &CLC1CONL, &CLC2CONL, &CLC3CONL, &CLC4CONL, &CLC5CONL
-#elif defined (CLC4CONL)
+        &CLC1CON, &CLC2CON, &CLC3CON, &CLC4CON, &CLC5CON
+#elif defined (CLC4CON)
     static volatile uint32_t* p33_ClcInstance_Handles[4]={
-        &CLC1CONL, &CLC2CONL, &CLC3CONL, &CLC4CONL
+        &CLC1CON, &CLC2CON, &CLC3CON, &CLC4CON
     };
-#elif defined (CLC3CONL)
+#elif defined (CLC3CON)
     static volatile uint32_t* p33_ClcInstance_Handles[3]={
-        &CLC1CONL, &CLC2CONL, &CLC3CONL
+        &CLC1CON, &CLC2CON, &CLC3CON
     };
-#elif defined (CLC2CONL)
+#elif defined (CLC2CON)
     static volatile uint32_t* p33_ClcInstance_Handles[2]={
-        &CLC1CONL, &CLC2CONL
+        &CLC1CON, &CLC2CON
     };
-#elif defined (CLC1CONL)
+#elif defined (CLC1CON)
     static volatile uint32_t* p33_ClcInstance_Handles[1]={
-        &CLC1CONL
+        &CLC1CON
     };
 #else
    static volatile uint32_t* p33_ClcInstance_Handles[0];
@@ -115,52 +115,34 @@
      */
     
     /** 
-     * @brief   CLCxCONL: CLCx CONTROL REGISTER (LOW) inherited from device data sheet
+     * @brief   CLCxCON: CLCx CONTROL REGISTER inherited from device data sheet
      */
-    union CLCxCONL_u {
-        struct tagCLC1CONLBITS bits;    // Register bit-field
+    union CLCxCON_u {
+        struct tagCLC1CONBITS bits;     // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // CLCxCONL: CLCx CONTROL REGISTER (LOW)
-    
-    /** 
-     * @brief   CLCxCONH: CLCx CONTROL REGISTER (HIGH) inherited from device data sheet
-     */
-    union CLCxCONH_u {
-        struct tagCLC1CONHBITS bits;     // Register bit-field 
-        uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // CLCxCONH: CLCx CONTROL REGISTER (HIGH)
+    } __attribute__((packed));          // CLCxCON: CLCx CONTROL REGISTER
 
     /** 
      * @brief   CLCxSEL: CLCx INPUT MUX SELECT REGISTER inherited from device data sheet
      */
     union CLCxSEL_u {
-        struct tagCLC1SELBITS bits;       // Register bit-field 
+        struct tagCLC1SELBITS bits;     // Register bit-field 
         uint32_t value;                 // 32-bit wide register value
     } __attribute__((packed));          // CLCxSEL: CLCx INPUT MUX SELECT REGISTER
     
     /** 
      * @brief   CLCxGLSL: CLCx GATE LOGIC INPUT SELECT LOW REGISTER inherited from device data sheet
      */
-    union CLCxGLSL_u {
-        struct tagCLC1GLSLBITS bits;    // Register bit-field
+    union CLCxGLS_u {
+        struct tagCLC1GLSBITS bits;     // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // CLCxGLSL: CLCx GATE LOGIC INPUT SELECT LOW REGISTER
-    
-     /** 
-     * @brief   CLCxGLSH: CLCx GATE LOGIC INPUT SELECT HIGH REGISTER inherited from device data sheet
-     */
-    union CLCxGLSH_u {
-        struct tagCLC1GLSHBITS bits;    // Register bit-field
-        uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // CLCxGLSH: CLCx GATE LOGIC INPUT SELECT HIGH REGISTER
+    } __attribute__((packed));          // CLCxGLSL: CLCx GATE LOGIC INPUT SELECT REGISTER
 
     /** @} */ // end of inheritance declarations **************************************
     
-    typedef union CLCxCONL_u CLCxCONL_t;    // CLCxCONL: CLCx CONTROL REGISTER (LOW) data type
-    typedef union CLCxCONH_u CLCxCONH_t;    // CLCxCONH: CLCx CONTROL REGISTER (HIGH) data type
-    typedef union CLCxSEL_u CLCxSEL_t;      // CLCxSEL: CLCx INPUT MUX SELECT REGISTER data type
-    typedef union CLCxGLSL_u CLCxGLSL_t;    // CLCxGLSL: CLCx GATE LOGIC INPUT SELECT LOW REGISTER data type
-    typedef union CLCxGLSH_u CLCxGLSH_t;    // CLCxGLSH: CLCx GATE LOGIC INPUT SELECT HIGH REGISTER data type
+    typedef union CLCxCON_u CLCxCON_t;    // CLCxCONL: CLCx CONTROL REGISTER data type
+    typedef union CLCxSEL_u CLCxSEL_t;    // CLCxSEL: CLCx INPUT MUX SELECT REGISTER data type
+    typedef union CLCxGLS_u CLCxGLS_t;    // CLCxGLSL: CLCx GATE LOGIC INPUT SELECT REGISTER data type
     
      /***********************************************************************************
      * @struct  P33A_CLC_INSTANCE_s
@@ -175,12 +157,9 @@
      **********************************************************************************/
     struct P33A_CLC_INSTANCE_s {
         
-        CLCxCONL_t CLCxCONL;   ///< CLCxCONL: CLCx CONTROL REGISTER (LOW)
-        CLCxCONH_t CLCxCONH;   ///< CLCxCONH: CLCx CONTROL REGISTER (HIGH)
-        CLCxSEL_t  CLCxSEL;    ///< CLCxSEL: CLCx INPUT MUX SELECT REGISTER
-        unsigned   : 32;       ///< (reserved/unused memory section)
-        CLCxGLSL_t CLCxGLSL;   ///< CLCxGLSL: CLCx GATE LOGIC INPUT SELECT LOW REGISTER
-        CLCxGLSH_t CLCxGLSH;   ///< CLCxGLSH: CLCx GATE LOGIC INPUT SELECT HIGH REGISTER
+        CLCxCON_t CLCxCON;   ///< CLCxCON: CLCx CONTROL REGISTER
+        CLCxSEL_t CLCxSEL;   ///< CLCxSEL: CLCx INPUT MUX SELECT REGISTER
+        CLCxGLS_t CLCxGLS;   ///< CLCxGLS: CLCx GATE LOGIC INPUT SELECT REGISTER
     
     }; ///< MULTI-PROCESS CLC INSTANCE SPECIAL FUNCTION REGISTER SET
     typedef struct P33A_CLC_INSTANCE_s P33A_CLC_INSTANCE_t; ///< MULTI-PROCESS CLC INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE

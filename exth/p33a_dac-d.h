@@ -185,25 +185,24 @@
     /** 
      * @brief   Digital-to-Analog Converter Instance Slope Control Register inherited from device header file
      */
-    union SLPxCON_u {
-        struct tagSLP1CONBITS bits; // Register bit-field
+    union DACxSLPCON_u {
+        struct tagDAC1SLPCONBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
     } __attribute__((packed)); // SLPxCON: DACx SLOPE CONTROL LOW REGISTER
 
     /** 
      * @brief   Digital-to-Analog Converter Instance Slope Data Register inherited from device header file
      */
-    union SLPxDAT_u {
-        struct tagSLP1DATBITS bits; // Register bit-field
+    union DACxSLPDAT_u {
+        struct tagDAC1SLPDATBITS bits; // Register bit-field
         uint32_t value; // 32-bit wide register value
     } __attribute__((packed));  // SLPxDAT: DACx SLOPE DATA REGISTER
-
     /** @} */ // end of inheritance declarations **************************************
 
     typedef union DACxCON_u DACxCON_t; // DACxCON: DACx CONTROL REGISTER data object
     typedef union DACxDAT_u DACxDAT_t; // DACxDAT: DACx DATA REGISTER data object
-    typedef union SLPxCON_u SLPxCON_t; // SLPxCON: DACx SLOPE CONTROL REGISTER data object
-    typedef union SLPxDAT_u SLPxDAT_t; // SLPxDAT: DACx SLOPE DATA REGISTER data object
+    typedef union DACxSLPCON_u DACxSLPCON_t; // DACxSLPCON: DACx SLOPE CONTROL REGISTER data object
+    typedef union DACxSLPDAT_u DACxSLPDAT_t; // DACxSLPDAT: DACx SLOPE DATA REGISTER data object
     
     /***********************************************************************************
      * @ingroup p33a-pral-dac-instance-properties
@@ -220,9 +219,8 @@
 
         DACxCON_t DACxCON;  ///< DACxCON: DACx CONTROL REGISTER
         DACxDAT_t DACxDAT;  ///< DACxDAT: DACx DATA REGISTER
-        SLPxCON_t SLPxCON;  ///< SLPxCON: DACx SLOPE CONTROL REGISTER
-        SLPxDAT_t SLPxDAT;  ///< SLPxDAT: DACx SLOPE DATA REGISTER
-
+        DACxSLPCON_t DACxSLPCON;  ///< DACxSLPCON: DACx SLOPE CONTROL REGISTER
+        DACxSLPDAT_t DACxSLPDAT;  ///< DACxSLPDAT: DACx SLOPE DATA REGISTER
     };
     typedef struct P33A_DAC_INSTANCE_s P33A_DAC_INSTANCE_t; ///< PDM DAC INSTANCE REGISTER SET
 

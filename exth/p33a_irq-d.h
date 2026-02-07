@@ -259,6 +259,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[]={
         &IPC40, &IPC41, &IPC42, &IPC43, &IPC44, &IPC45
     };
 #elif defined (IPC44)
+#if defined (__P33A_PERSEUS__)
 static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[]={
         &IPC0,  &IPC1,  &IPC2,  &IPC3,  &IPC4,  &IPC5,  &IPC6,  &IPC7,
         &IPC8,  &IPC9,  &IPC10, &IPC11, &IPC12, &IPC13, &IPC14, &IPC15,
@@ -267,6 +268,18 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[]={
         &IPC32, &IPC33, &IPC34, &IPC35, &IPC36, &IPC37, &IPC38, &IPC39,
         &IPC40, &IPC41, &IPC42, &IPC43, &IPC44
     };
+#elif defined (__P33A_PEGASUS__)
+static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[]={
+        &IPC0,  &IPC1,  &IPC2,  &IPC3,  &IPC4,  &IPC5,  &IPC6,  &IPC7,
+        &IPC8,  &IPC9,  &IPC10, &IPC11, &IPC12, &IPC13, &IPC14, &IPC15,
+        &IPC16, &IPC17, &IPC18, &IPC19, &IPC20, &IPC21, &IPC22, &IPC23,
+        &IPC24, &IPC25, &IPC26, &IPC27, &IPC28, &IPC29, &IPC30, &IPC31,
+        &IPC32, &IPC33, &IPC34, &IPC35, &IPC36, &IPC37, &IPC39,
+        &IPC40, &IPC41, &IPC42, &IPC43, &IPC44
+    };
+#else
+#pragma message "-- error: selected device not supported by Interrupt Controller SFR abstraction data type declarations layer libraries"
+#endif
 #elif defined (IPC43)
 static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[]={
         &IPC0,  &IPC1,  &IPC2,  &IPC3,  &IPC4,  &IPC5,  &IPC6,  &IPC7,

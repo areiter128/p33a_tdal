@@ -91,17 +91,6 @@
     #pragma message "selected device has no supported SENT module"
 #endif
 
-/*********************************************************************************
- * @ingroup p33a-pral-sent-properties
- * @brief   Gets the number of available peripheral instances
- * @details
- *  This variable is used to determine the number of available instances of the
- *  peripheral by returning the number of array elements of the instance handle
- *  list.
- *
- **********************************************************************************/
-static const uint32_t p33_SentInstances = (sizeof(p33_SentInstance_Handles)/sizeof(p33_SentInstance_Handles[0]));
-    
 // GENERIC MULTI-PROCESS SENT INSTANCE SPECIAL FUNCTION REGISTER SET
     
 #ifndef P33A_SENT_INSTANCE_s     
@@ -197,6 +186,16 @@ static const uint32_t p33_SentInstances = (sizeof(p33_SentInstance_Handles)/size
     }; ///< MULTI-PROCESS SENT INSTANCE SPECIAL FUNCTION REGISTER SET
     typedef struct P33A_SENT_INSTANCE_s P33A_SENT_INSTANCE_t; ///< MULTI-PROCESS SENT INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
     
+    /*********************************************************************************
+    * @ingroup p33a-pral-sent-properties
+    * @brief   Gets the number of available peripheral instances
+    * @details
+    *  This variable is used to determine the number of available instances of the
+    *  peripheral by returning the number of array elements of the instance handle
+    *  list.
+    **********************************************************************************/
+    static const uint32_t p33_SentInstances = (sizeof(p33_SentInstance_Handles)/sizeof(p33_SentInstance_Handles[0]));
+
     /*********************************************************************************
      * @ingroup p33a-pral-sent-methods
      * @brief   Gets pointer to start address of SENT instance SFR set

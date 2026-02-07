@@ -41,7 +41,7 @@
 #include <stdbool.h> // include standard boolean data types
 #include <stddef.h> // include standard definition data types
 
-#include "p33_devices.h" // include dsPIC SMPS device identifier header file
+#include "p33a_devices.h" // include dsPIC SMPS device identifier header file
 #if (!defined (__P33SMPS_CHS__)) // Hide file contents for secondary core devices
 
 // GENERIC CRC MODULE SPECIAL FUNCTION REGISTER SET
@@ -54,79 +54,43 @@
      */
 
     /** 
-     * @brief   Cyclic Redundancy Check Control Register (Low) inherited from device header file
+     * @brief   Cyclic Redundancy Check Control Register inherited from device header file
      */
-    union CRCCONL_u {
-        struct tagCRCCONLBITS bits; ///< Register bit-field
+    union CRCCON_u {
+        struct tagCRCCONBITS bits; ///< Register bit-field
         uint32_t value; ///< 32-bit wide register value
-    } __attribute__((packed));   ///< CRCCONL: CRC Control Register LOW
+    } __attribute__((packed));   ///< CRCCON: CRC Control Register
 
     /** 
-     * @brief   Cyclic Redundancy Check Control Register (High) inherited from device header file
+     * @brief   Cyclic Redundancy Check XOR Polynomial Register inherited from device header file
      */
-    union CRCCONH_u {
-        struct tagCRCCONHBITS bits; ///< Register bit-field
-        uint32_t value; ///< 32-bit wide register value
-    } __attribute__((packed));    ///< CRCCONH: CRC Control Register HIGH
+    union CRCXOR_u {
+        struct tagCRCXORBITS bits; // Register bit-field
+        uint32_t value;         // 32-bit wide register value
+    } __attribute__((packed));  // CRCXOR: CRC XOR Register
 
     /** 
-     * @brief   Cyclic Redundancy Check XOR Polynomial Register (Low) inherited from device header file
+     * @brief   Cyclic Redundancy Check Data Register inherited from device header file
      */
-    union CRCXORL_u {
-        struct tagCRCXORLBITS bits; // Register bit-field
+    union CRCDAT_u {
+        struct tagCRCDATBITS { uint32_t DATA : 32; } bits; // Register bit-field
         uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // CRCXORL: CRC XOR Low Register
+    } __attribute__((packed));  // CRCDAT: CRC Data Register
 
     /** 
-     * @brief   Cyclic Redundancy Check XOR Polynomial Register (High) inherited from device header file
+     * @brief   Cyclic Redundancy Check Shift Register inherited from device header file
      */
-    union CRCXORH_u {
-        struct tagCRCXORHBITS bits; // Register bit-field
+    union CRCWDAT_u {
+        struct tagCRCWDATBITS { uint32_t SDATA : 32; } bits; // Register bit-field
         uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // CRCXORH: CRC XOR High Register
-    
-    /** 
-     * @brief   Cyclic Redundancy Check Data Register (Low) inherited from device header file
-     */
-    union CRCDATL_u {
-        struct { uint32_t DATA : 32; } bits; // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // CRCDATL: CRC Data Low Register
+    } __attribute__((packed));  // CRCWDAT: CRC Shift Register
 
-    /** 
-     * @brief   Cyclic Redundancy Check Data Register (High) inherited from device header file
-     */
-    union CRCDATH_u {
-        struct { uint32_t DATA : 32; } bits; // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // CRCDATL: CRC Data High Register
-    
-    /** 
-     * @brief   Cyclic Redundancy Check Shift Register (Low) inherited from device header file
-     */
-    union CRCWDATL_u {
-        struct { uint32_t SDATA : 32; } bits; // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // CRCWDATL: CRC Shift Low Register
-
-    /** 
-     * @brief   Cyclic Redundancy Check Shift Register (High) inherited from device header file
-     */
-    union CRCWDATH_u {
-        struct { uint32_t SDATA : 32; } bits; // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // CRCWDATL: CRC Shift High Register
-    
     /** @} */ // end of inheritance declarations **************************************
 
-    typedef union CRCCONL_u CRCCONL_t; ///< Data type declaration of @ref CRCCONL_u
-    typedef union CRCCONH_u CRCCONH_t; ///< Data type declaration of @ref CRCCONH_u
-    typedef union CRCXORL_u CRCXORL_t; ///< Data type declaration of @ref CRCXORL_u
-    typedef union CRCXORH_u CRCXORH_t; ///< Data type declaration of @ref CRCXORH_u
-    typedef union CRCDATL_u CRCDATL_t; ///< Data type declaration of @ref CRCDATL_u
-    typedef union CRCDATH_u CRCDATH_t; ///< Data type declaration of @ref CRCDATH_u
-    typedef union CRCWDATL_u CRCWDATL_t; ///< Data type declaration of @ref CRCWDATL_u
-    typedef union CRCWDATH_u CRCWDATH_t; ///< Data type declaration of @ref CRCWDATH_u
+    typedef union CRCCON_u CRCCON_t;   ///< Data type declaration of @ref CRCCON_u
+    typedef union CRCXOR_u CRCXOR_t;   ///< Data type declaration of @ref CRCXOR_u
+    typedef union CRCDAT_u CRCDAT_t;   ///< Data type declaration of @ref CRCDAT_u
+    typedef union CRCWDAT_u CRCWDAT_t; ///< Data type declaration of @ref CRCWDAT_u
 
 /***********************************************************************************
  * @struct  P33A_CRC_MODULE_s
@@ -141,14 +105,10 @@
  **********************************************************************************/
     struct P33A_CRC_MODULE_s {
 
-        CRCCONL_t CRCCONL;      ///< Abstracted CRC Control Register, Low
-        CRCCONH_t CRCCONH;      ///< Abstracted CRC Control Register, High
-        CRCXORL_t CRCXORL;      ///< Abstracted CRC XOR Register, Low
-        CRCXORH_t CRCXORH;      ///< Abstracted CRC XOR Register, High
-        CRCDATL_t CRCDATL;      ///< Abstracted CRC Data Register, Low
-        CRCDATH_t CRCDATH;      ///< Abstracted CRC Data Register, High
-        CRCWDATL_t CRCWDATL;    ///< Abstracted CRC Shift Register, Low
-        CRCWDATH_t CRCWDATH;    ///< Abstracted CRC Shift Register, High
+        CRCCON_t CRCCON;      ///< Abstracted CRC Control Register
+        CRCXOR_t CRCXOR;      ///< Abstracted CRC XOR Register
+        CRCDAT_t CRCDAT;      ///< Abstracted CRC Data Register
+        CRCWDAT_t CRCWDAT;    ///< Abstracted CRC Shift Register
 
     }; ///< CRC MODULE SPECIAL FUNCTION REGISTER SET
     typedef struct P33A_CRC_MODULE_s P33A_CRC_MODULE_t; ///< CRC MODULE SPECIAL FUNCTION REGISTER SET DATA TYPE
@@ -217,7 +177,7 @@ typedef enum CRC16_POLYNOMIAL_e CRC16_POLYNOMIAL_t;
  *  CRC peripheral module configuration.
  *
  *********************************************************************************/
-#define p33_CrcModule_GetHandle() (struct P33A_CRC_MODULE_s*)&CRCCONL
+#define p33_CrcModule_GetHandle() (struct P33A_CRC_MODULE_s*)&CRCCON
     
 #endif /* end of P33A_CRC_MODULE_s */
 #endif /* #if (!defined (__P33SMPS_CHS__)) */

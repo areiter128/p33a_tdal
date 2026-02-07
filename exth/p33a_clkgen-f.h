@@ -45,17 +45,17 @@
  **********************************************************************************/
 enum CLKSRC_e {
     
-    CLKSRC_STMC =  0, // 0b0000, Serial Test Mode clock (PGC)
-    CLKSRC_PFRC =  1, // 0b0001, PFRC Internal Primary 8 MHz RC oscillator
-    CLKSRC_BFRC =  2, // 0b0010, BFRC Internal Backup 8 MHz RC oscillator
-    CLKSRC_POSC =  3, // 0b0011, Primary crystal oscillator (4-32 MHz)
-    CLKSRC_LPRC =  4, // 0b0100, Low power RC oscillator
-    CLKSRC_PLL1 =  5, // 0b0101, PLL1 FOut output oscillator
-    CLKSRC_PLL2 =  6, // 0b0110, PLL2 FOut output oscillator
-    CLKSRC_VCO1 =  7, // 0b0111, PLL1 VCO DIV output oscillator
-    CLKSRC_VCO2 =  8, // 0b1000, PLL2 VCO DIV output oscillator
-    CLKSRC_REF1 =  9, // 0b1001, REF1 ? User definable clock source
-    CLKSRC_REF2 = 10  // 0b1010, REF2 ? User definable clock source
+    CLKSRC_STMC =  0U, // 0b0000, Serial Test Mode clock (PGC)
+    CLKSRC_PFRC =  1U, // 0b0001, PFRC Internal Primary 8 MHz RC oscillator
+    CLKSRC_BFRC =  2U, // 0b0010, BFRC Internal Backup 8 MHz RC oscillator
+    CLKSRC_POSC =  3U, // 0b0011, Primary crystal oscillator (4-32 MHz)
+    CLKSRC_LPRC =  4U, // 0b0100, Low power RC oscillator
+    CLKSRC_PLL1 =  5U, // 0b0101, PLL1 FOut output oscillator
+    CLKSRC_PLL2 =  6U, // 0b0110, PLL2 FOut output oscillator
+    CLKSRC_VCO1 =  7U, // 0b0111, PLL1 VCO DIV output oscillator
+    CLKSRC_VCO2 =  8U, // 0b1000, PLL2 VCO DIV output oscillator
+    CLKSRC_REF1 =  9U, // 0b1001, REF1 ? User definable clock source
+    CLKSRC_REF2 = 10U  // 0b1010, REF2 ? User definable clock source
 }; 
 typedef enum CLKSRC_e CLKSRC_t; // Clock source Types
 
@@ -67,27 +67,62 @@ typedef enum CLKSRC_e CLKSRC_t; // Clock source Types
  *  This enumeration lists all available clock generator instances peripheral
  *  assignments
  **********************************************************************************/
+#if defined (__P33A_PERSEUS__)    
 enum CLKGEN_e {
     
-    CLKGEN_FCY  =  1,  // System Clock and Universal Peripheral Bus (UPB), fmax = 200 MHz 
-    CLKGEN_UPB  =  1,  // System Clock and Universal Peripheral Bus (UPB), fmax = 200 MHz 
-    CLKGEN_PFRC =  2, // PFRC Internal Primary 8 MHz RC oscillator, fmax = 8 MHz 
-    CLKGEN_BFRC =  3, // BFRC Internal Backup 8 MHz RC oscillator, fmax = 8 MHz 
-    CLKGEN_BIST =  4, // RAM BIST and NVM BIST, fmax = 100 MHz 
-    CLKGEN_PWM  =  5, // PWM Clock, fmax = 400 MHz 
-    CLKGEN_ADC  =  6, // ADC Clock, fmax = 320 MHz 
-    CLKGEN_DAC  =  7, // PDM DAC Clock, fmax = 500 MHz 
-    CLKGEN_UART =  8, // UART Clock, fmax = 320 MHz 
-    CLKGEN_SPI  =  9, // SPI Clock, fmax = 500 MHz 
-    CLKGEN_PTG  = 10, // PTG Clock, fmax = 400 MHz 
-    CLKGEN_BISS = 11, // BISS Clock, fmax = 320 MHz 
-    CLKGEN_CCP  = 12, // CCP and REFO1 Clock, fmax = 200 MHz 
-    CLKGEN_REF1 = 12, // CCP and REFO1 Clock, fmax = 200 MHz 
-    CLKGEN_CLC  = 13, // CLC, IOIM and REFO2 Clock, fmax = 200 MHz 
-    CLKGEN_IOIM = 13, // CLC, IOIM and REFO2 Clock, fmax = 200 MHz 
-    CLKGEN_REF2 = 13  // CLC, IOIM and REFO2 Clock, fmax = 200 MHz 
+    CLKGEN_FCY  =  1U, // System Clock and Universal Peripheral Bus (UPB), fmax = 200 MHz 
+    CLKGEN_UPB  =  1U, // System Clock and Universal Peripheral Bus (UPB), fmax = 200 MHz 
+    CLKGEN_PFRC =  2U, // PFRC Internal Primary 8 MHz RC oscillator, fmax = 8 MHz 
+    CLKGEN_BFRC =  3U, // BFRC Internal Backup 8 MHz RC oscillator, fmax = 8 MHz 
+    CLKGEN_BIST =  4U, // RAM BIST and NVM BIST, fmax = 100 MHz 
+    CLKGEN_PWM  =  5U, // PWM Clock, fmax = 400 MHz to 800 MHz
+    CLKGEN_ADC  =  6U, // ADC Clock, fmax = 320 MHz 
+    CLKGEN_DAC  =  7U, // PDM DAC Clock, fmax = 500 MHz 
+    CLKGEN_UART =  8U, // UART Clock, fmax = 320 MHz 
+    CLKGEN_SPI  =  9U, // SPI Clock, fmax = 500 MHz to 320 MHz
+    CLKGEN_PTG  = 10U, // PTG Clock, fmax = 400 MHz 
+    CLKGEN_BISS = 11U, // BISS Clock, fmax = 320 MHz 
+    CLKGEN_CCP  = 12U, // CCP and REFO1 Clock, fmax = 200 MHz 
+    CLKGEN_REF1 = 12U, // CCP and REFO1 Clock, fmax = 200 MHz 
+    CLKGEN_CLC  = 13U, // CLC, IOIM and REFO2 Clock, fmax = 200 MHz 
+    CLKGEN_IOIM = 13U, // CLC, IOIM and REFO2 Clock, fmax = 200 MHz 
+    CLKGEN_REF2 = 13U  // CLC, IOIM and REFO2 Clock, fmax = 200 MHz 
 }; 
 typedef enum CLKGEN_e CLKGEN_t; // Clock generator assignment Types
+#elif defined (__P33A_PEGASUS__)
+enum CLKGEN_e {
+    
+    CLKGEN_FCY  =  1U, // System Clock and Universal Peripheral Bus (UPB), fmax = 200 MHz 
+    CLKGEN_UPB  =  1U, // System Clock and Universal Peripheral Bus (UPB), fmax = 200 MHz 
+    CLKGEN_PFRC =  2U, // PFRC Internal Primary 8 MHz RC oscillator, fmax = 8 MHz 
+    CLKGEN_BFRC =  3U, // BFRC Internal Backup 8 MHz RC oscillator, fmax = 8 MHz 
+    CLKGEN_BIST =  4U, // RAM BIST and NVM BIST, fmax = 200 MHz 
+    CLKGEN_PWM  =  5U, // PWM Clock, fmax = 300 MHz to 800 MHz
+    CLKGEN_ADC  =  6U, // ADC Clock, fmax = 320 MHz 
+    CLKGEN_DAC  =  7U, // PDM DAC Clock, fmax = 500 MHz 
+    CLKGEN_UART =  8U, // UART Clock, fmax = 320 MHz 
+    CLKGEN_SPI  =  9U, // SPI Clock, fmax = 320 MHz
+    CLKGEN_CAN  = 10U, // CAN Clock, fmax = 80 MHz,
+    CLKGEN_PTG  = 11U, // PTG Clock, fmax = 320 MHz (ADC), 400 MHz (PWM)
+    CLKGEN_BISS = 12U, // BISS Clock, fmax = 320 MHz 
+    CLKGEN_CCP  = 13U, // CCP and REFO1 Clock, fmax = 320 MHz 
+    CLKGEN_REF1 = 13U, // CCP and REFO1 Clock, fmax = 320 MHz 
+    CLKGEN_CLC  = 14U, // CLC, IOIM and REFO2 Clock, fmax = 320 MHz 
+    CLKGEN_IOIM = 14U, // CLC, IOIM and REFO2 Clock, fmax = 320 MHz 
+    CLKGEN_REF2 = 14U  // CLC, IOIM and REFO2 Clock, fmax = 320 MHz 
+}; 
+typedef enum CLKGEN_e CLKGEN_t; // Clock generator assignment Types
+#else
+#pragma message "-- error: selected device not supported by Clock Generator module peripheral register flag declarations layer libraries"
+#endif
+
+#if defined (__P33A_PERSEUS__)  
+#define CLKGEN_COUNT    (uint32_t)13U   ///< Number of available clock generators
+#elif defined (__P33A_PEGASUS__)
+#define CLKGEN_COUNT    (uint32_t)14U   ///< Number of available clock generators
+#else
+#pragma message "-- error: selected device not supported by Clock Generator module peripheral register flag declarations layer libraries"
+#endif
 
 #endif /* End of P33A_OSCILLATOR_CLOCKGEN_SFR_FLAGS_H */ 
 

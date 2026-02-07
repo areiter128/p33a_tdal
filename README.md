@@ -1,4 +1,4 @@
-# dsPIC33C Peripheral Special Function Register Abstraction Layer (PRAL) {#p33a-pral-intro}
+# dsPIC33A Peripheral Special Function Register Abstraction Layer (PRAL) {#p33a-pral-intro}
 
 <img src="images/psmod.png" width="72">
 
@@ -13,7 +13,7 @@ Special Function Register Abstraction Declarations and Low-Level Functions readi
 
 ## Dependencies
 
-This firmware framework module is at the lowest architectural level without dependencies on other firmware framework modules. Peripheral abstraction requires devices of product families dsPIC33CK and dsPIC33CH.
+This firmware framework module is at the lowest architectural level without dependencies on other firmware framework modules. Peripheral abstraction requires devices of product families dsPIC33AK and dsPIC33AH.
 
 ---
 
@@ -68,7 +68,7 @@ This example declares a generic PWM generator register pointer object which gets
 These read/write operations are equivalent to hard-coded register manipulation instructions but are now mappable to any PWM generator available without having to change/refactor user code.
 
 ```c
-    #include "xc16_pral.h"
+    #include <xc_pral.h>
 
 	(...)
 
@@ -88,7 +88,7 @@ These read/write operations are equivalent to hard-coded register manipulation i
 This example declares a generic PWM generator register object which is used to read most recent settings from the special function registers of a given high-speed PWM generator instance.
 
 ```c
-    #include "xc16_pral.h"
+    #include <xc_pral.h>
 
 	(...)
 
@@ -104,7 +104,7 @@ This example declares a generic PWM generator register object which is used to r
 This example declares a generic PWM generator register object which is used to write a user-defined, generic high-speed PWM generator register settings to the special function registers of a given high-speed PWM generator instance.
 
 ```c
-    #include "xc16_pral.h"
+    #include <xc_pral.h>
 
 	(...)
 
@@ -158,8 +158,4 @@ This example declares a generic PWM generator register object which is used to w
 
 ---
 
-### History
-
-- | 10/14/2020 | 1.0 |  M91406  | Created Repository
-- | 10/22/2020 | 1.1 |  M91406  | Updated CCP driver and added peripheral instance selection macros to PPS driver
-- | 07/15/2021 | 1.2 |  M91406  | Added peripheral register abstraction layer drivers for DMA, CRC and UART
+(c) 2026, Microchip Technology Inc.

@@ -43,10 +43,49 @@
 
 #include "p33a_devices.h" // include dsPIC SMPS device identifier header file
 
-#if defined (__P33SMPS_CK__) // Hide file contents for secondary core devices
+#if (P33A_OPA_COUNT > 0) // Only include if peripheral exists
 
-// GENERIC PDM OP-AMP MODULE SPECIAL FUNCTION REGISTER SET
-#ifndef P33A_OPA_MODULE_s
+// Private arrays of register set start addresses
+#if defined (AMP8CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1, &AMP3CON1, &AMP4CON1, &AMP5CON1, &AMP6CON1, &AMP7CON1, &AMP8CON1
+};
+#elif defined (AMP7CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1, &AMP3CON1, &AMP4CON1, &AMP5CON1, &AMP6CON1, &AMP7CON1
+};
+#elif defined (AMP6CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1, &AMP3CON1, &AMP4CON1, &AMP5CON1, &AMP6CON1
+};
+#elif defined (AMP5CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1, &AMP3CON1, &AMP4CON1, &AMP5CON1
+};
+#elif defined (AMP4CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1, &AMP3CON1, &AMP4CON1
+};
+#elif defined (AMP3CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1, &AMP3CON1
+};
+#elif defined (AMP2CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1, &AMP2CON1
+};
+#elif defined (AMP1CON1)
+static volatile uint32_t* p33_OpaInstance_Handles[]={
+    &AMP1CON1
+};
+#else
+static volatile uint32_t* p33_OpaInstance_Handles[0];
+#pragma message "selected device has no supported operational amplifier modules"
+#endif
+
+
+// GENERIC OP-AMP INSTANCE SPECIAL FUNCTION REGISTER SET
+#ifndef P33A_OPA_INSTANCE_s
 
     /***********************************************************************************
      * @addtogroup  p33a-pral-opa-module-inheritance
@@ -54,85 +93,94 @@
      * @{
      */
     /** 
-     * @brief   Operational Amplifier Control Register (Low) inherited from device header file
+     * @brief   Operational Amplifier Control Register #1 inherited from device header file
      */
-    union AMPCON1L_u {
-        volatile struct tagAMPCON1LBITS bits;   ///< Register bit-field
+    union AMPxCON1_u {
+        volatile struct tagAMP1CON1BITS bits;   ///< Register bit-field
         volatile uint32_t value;                ///< 32-bit wide register value
-    } __attribute__((packed));                  ///< (AMPCON1L) OP-AMP CONTROL 1 REGISTER LOW
+    } __attribute__((packed));                  ///< (AMPCON1L) OP-AMP CONTROL 1 REGISTER
 
     /** 
-     * @brief   Operational Amplifier Control Register (High) inherited from device header file
+     * @brief   Operational Amplifier Control Register #2 inherited from device header file
      */
-    union AMPCON1H_u {
-        volatile struct tagAMPCON1HBITS bits;   ///< Register bit-field
+    union AMPxCON2_u {
+        volatile struct tagAMP1CON2BITS bits;   ///< Register bit-field
         volatile uint32_t value;                ///< 32-bit wide register value
-    } __attribute__((packed));                  ///< (AMPCON1H) OP-AMP CONTROL 2 REGISTER LOW
+    } __attribute__((packed));                  ///< (AMPxCON2) OP-AMP CONTROL 2 REGISTER
 
     /** @} */ // end of inheritance declarations **************************************
 
-    typedef union AMPCON1L_u AMPCON1L_t; ///< (AMPCON1L) OP-AMP CONTROL 1 REGISTER LOW data type
-    typedef union AMPCON1H_u AMPCON1H_t; ///< (AMPCON1H) OP-AMP CONTROL 2 REGISTER HIGH data type
+    typedef union AMPxCON1_u AMPxCON1_t;    ///< (AMPxCON1) OP-AMP CONTROL 1 REGISTER data type
+    typedef union AMPxCON2_u AMPxCON2_t;    ///< (AMPxCON2) OP-AMP CONTROL 2 REGISTER data type
 
     /***********************************************************************************
-     * @struct  P33A_OPA_MODULE_s
-     * @ingroup p33a-pral-opa-module-properties
-     * @brief   Abstracted set of Special Function Registers of the Op-Amp module
-     * @details
-     *  This structure defines an abstracted set of Special Function Registers of  
-     *  the op-amp module. Users can use this abstracted data set of register
-     *  values to capture most recent settings from or write new settings to the
-     *  configuration registers of the module.
-     **********************************************************************************/
-    struct P33A_OPA_MODULE_s {
-        AMPCON1L_t AMPCON1L;    ///< (AMPCON1L) OP-AMP CONTROL 1 REGISTER LOW
-        AMPCON1H_t AMPCON1H;    ///< (AMPCON1H) OP-AMP CONTROL 2 REGISTER HIGH
-    };
-	typedef struct P33A_OPA_MODULE_s P33A_OPA_MODULE_t; ///< OP-AMP MODULE REGISTER SET
-
-    /*********************************************************************************
-     * @ingroup p33a-pral-opa-module-methods
-     * @brief   Gets Pointer to Operational Amplifier Module SFR set
-     * @return  P33A_OPA_MODULE_t*: Pointer to op-amp module special function register set data object 
-     *  
-     * @details
-     * This macro returns the pointer to an operational amplifier module register set
-     * (start address of Special Function Register memory space). This pointer can be 
-     * used to directly write to/read from the Special Function Registers of the 
-     * operational amplifier peripheral module configuration.
-     *********************************************************************************/
-    #define p33_OpaModule_GetHandle() (volatile P33A_OPA_MODULE_t*)&AMPCON1L ///< Captures memory address of OPA module register set
-    
-    /*********************************************************************************
      * @struct  P33A_OPA_INSTANCE_s
      * @ingroup p33a-pral-opa-instance-properties
-     * @brief   Virtual Operational Amplifier Instance Settings Data Object
+     * @brief   Abstracted set of Special Function Registers of the Op-Amp instance
+     * @details
+     *  This structure defines an abstracted set of Special Function Registers of  
+     *  the op-amp instance. Users can use this abstracted data set of register
+     *  values to capture most recent settings from or write new settings to the
+     *  configuration registers of the instance.
+     **********************************************************************************/
+    struct P33A_OPA_INSTANCE_s {
+        AMPxCON1_t AMPxCON1;    ///< (AMPxCON1) OP-AMP CONTROL 1 REGISTER 
+        AMPxCON2_t AMPxCON2;    ///< (AMPxCON2) OP-AMP CONTROL 2 REGISTER 
+    }__attribute__((aligned));  ///< OP-AMP INSTANCE CONFIGURATION & COTROL REGISTERS 
+    
+	typedef struct P33A_OPA_INSTANCE_s P33A_OPA_INSTANCE_t; ///< OP-AMP INSTANCE REGISTER SET
+
+    /*********************************************************************************
+    * @ingroup p33a-pral-opa-instance-properties
+    * @brief   Gets the number of available peripheral instances
+    * @details
+    *  This variable is used to determine the number of available instances of the
+    *  peripheral by returning the number of array elements of the instance handle
+    *  list.
+    **********************************************************************************/
+    static const uint32_t p33_OpaInstances = (sizeof(p33_OpaInstance_Handles)/sizeof(p33_OpaInstance_Handles[0]));
+
+    /*********************************************************************************
+     * @ingroup p33a-pral-opa-instance-methods
+     * @brief   Gets a pointer to the start address of an operational amplifier SFR block
+     * @param   pInstance: Instance of the OPA generator of type unsigned integer (e.g. 1=OA1, 2=OA2, etc.)
+     * @return  Pointer address to operational amplifier instance of type P33A_OPA_INSTANCE_t specified by parameter pInstance
      *  
      * @details
-     * The operational amplifier module of dsPIC33C incorporates op-amp instance
-     * control bits into the module base registers. This often creates conflicts 
-     * with device drivers trying to interface specific op-amp instances through 
-     * an abstracted interface.
-     * Hence, a virtual op-amp instance has been created, which can be used to 
-     * map predefined, generic settings to specific instances.
+     *  This function returns the pointer to a peripheral instance register set
+     *  in Special Function Register memory space. This pointer can be used to 
+     *  directly write to/read from the Special Function Registers of the 
+     *  peripheral instance configuration.
      * 
      * @note
-     *  The Operational Amplifier peripheral module incorporates the individual 
-     * op-amp configuration bits into its base registers. The OpeInstance-related
-     * API functions provided by this interface module emulate op-amp instancing 
-     * to simplify instance management in user-code. Op-amp instance configurations
-     * cannot be directly written to the respective registers and must be applied
-     * by using the respective Instance_GetConfig and Instance_SetConfig function
-     * calls.
+     *  To maximize code execution performance, the declared peripheral instance 
+     *  index parameter is not validated. Hence, GetHandle could potentially return
+     *  an invalid memory address with unclear consequences for the user firmware.
+     *  Please use @ref p33_OpaInstance_Exists() to validate the given peripheral 
+     *  instance parameter before using the the returned memory address.
+     * 
+     * @see
+     *  p33_OpaInstance_Exists()
+     * 
      *********************************************************************************/
-    struct P33A_OPA_INSTANCE_s {
-        uint32_t AMPEN;     ///< Op Amp Enable bit
-        uint32_t NCHDIS;    ///< Op Amp N Channel Disable bit
-    } __attribute__((aligned));
-	typedef struct P33A_OPA_INSTANCE_s P33A_OPA_INSTANCE_t; ///< OP-AMP INSTANCE REGISTER SET
+    #define p33_OpaInstance_GetHandle(pInstance) (volatile P33A_OPA_INSTANCE_t*)p33_OpaInstance_Handles[(pInstance-1)]
+
+    /*********************************************************************************
+     * @ingroup p33a-pral-opa-instance-methods
+     * @brief   Checks if the peripheral instance specified by pInstance exists or not
+     * @param   pInstance: Index of the peripheral instance of type unsigned integer
+     * @return  true:  requested peripheral instance index does exist 
+     * @return  false: requested peripheral instance index does not exist 
+     *  
+     * @details
+     *  This function provides a guarding condition test to verify if a specific 
+     *  peripheral instance exists before accessing it. 
+     *********************************************************************************/
+    #define p33_OpaInstance_Exists(pInstance) (bool)(((0 < pInstance) && (pInstance <= p33_OpaInstances)) ? true : false)
     
-#endif /* End of P33A_OPA_MODULE_s */
-#endif /* End of __P33SMPS_CK__ */
+
+#endif /* End of P33A_OPA_INSTANCE_s */
+#endif /* End of (P33A_OPA_COUNT > 0) */
 #endif /* End of P33A_OPA_SFR_DECLARATIONS_H */
 
 // ______________________________

@@ -41,45 +41,42 @@
 #include <stdbool.h> // include standard boolean data types
 #include <stddef.h> // include standard definition data types
 
-#include "p33_dma-f.h" // include register flags header file
+#include "p33a_dma-f.h" // include register flags header file
 
-#if defined (DMACH7)
-static volatile uint32_t* p33_DmaChannel_Handles[8]={
-    &DMACH0, &DMACH1, &DMACH2, &DMACH3,
-    &DMACH4, &DMACH5, &DMACH6, &DMACH7
+#if defined (DMA7CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH, &DMA2CH, &DMA3CH, &DMA4CH, &DMA5CH, &DMA6CH, &DMA7CH
 };
-#elif defined (DMACH6)
-static volatile uint32_t* p33_DmaChannel_Handles[7]={
-    &DMACH0, &DMACH1, &DMACH2, &DMACH3,
-    &DMACH4, &DMACH5, &DMACH6
+#elif defined (DMA6CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH, &DMA2CH, &DMA3CH, &DMA4CH, &DMA5CH, &DMA6CH
 };
-#elif defined (DMACH5)
-static volatile uint32_t* p33_DmaChannel_Handles[6]={
-    &DMACH0, &DMACH1, &DMACH2, &DMACH3,
-    &DMACH4, &DMACH5
+#elif defined (DMA5CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH, &DMA2CH, &DMA3CH, &DMA4CH, &DMA5CH
 };
-#elif defined (DMACH4)
-static volatile uint32_t* p33_DmaChannel_Handles[5]={
-    &DMACH0, &DMACH1, &DMACH2, &DMACH3,
-    &DMACH4
+#elif defined (DMA4CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH, &DMA2CH, &DMA3CH, &DMA4CH
 };
-#elif defined (DMACH3)
-static volatile uint32_t* p33_DmaChannel_Handles[4]={
-    &DMACH0, &DMACH1, &DMACH2, &DMACH3
+#elif defined (DMA3CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH, &DMA2CH, &DMA3CH
 };
-#elif defined (DMACH2)
-static volatile uint32_t* p33_DmaChannel_Handles[3]={
-    &DMACH0, &DMACH1, &DMACH2
+#elif defined (DMA2CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH, &DMA2CH
 };
-#elif defined (DMACH1)
-static volatile uint32_t* p33_DmaChannel_Handles[2]={
-    &DMACH0, &DMACH1
+#elif defined (DMA1CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH, &DMA1CH
 };
-#elif defined (DMACH0)
-static volatile uint32_t* p33_DmaChannel_Handles[1]={
-    &DMACH0
+#elif defined (DMA0CH)
+static volatile uint32_t* p33_DmaInstance_Handles[]={
+    &DMA0CH
 };
 #else
+static volatile uint32_t* p33_DmaInstance_Handles[0];
 #pragma message "selected device has no supported DMA channels"
 #endif
 
@@ -96,46 +93,42 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
      * @brief   DMA Engine Control Register inherited from device header file
      */
     union DMACON_u {
-        struct tagDMACONBITS bits; // Register bit-field
-        uint32_t value;            // 32-bit wide register value
-    } __attribute__((packed)); // DMACON: DMA Engine Control Register
-
+        struct tagDMACONBITS bits;  // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMACON: DMA Engine Control Register
+    
     /** 
      * @brief   DMA Data Buffer Register inherited from device header file
      */
     union DMABUF_u {
-        struct {
+        struct tagDMABUF {
             uint32_t DBUF : 32; 
-        } bits;                 // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // DMABUF: DMA Data Buffer Register
+        } bits;                     // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMABUF: DMA Data Buffer Register
 
     /** 
      * @brief   DMA Low Address Limit Register inherited from device header file
      */
     union DMAL_u {
-        struct {
-            uint32_t LADDR : 32;
-        } bits;                 // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // DMAL: DMA Low Address Limit Register
+        struct tagDMALOWBITS bits;  // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAL: DMA Low Address Limit Register
     
     /** 
      * @brief   DMA High Address Limit Register inherited from device header file
      */
     union DMAH_u {
-        struct {
-            uint32_t HADDR : 32;
-        } bits;                 // Register bit-field
-        uint32_t value;         // 32-bit wide register value
-    } __attribute__((packed));  // DMAH: DMA High Address Limit Register    
+        struct tagDMAHIGHBITS bits; // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAH: DMA High Address Limit Register  
     
     /** @} */ // end of inheritance declarations **************************************
 
     typedef union DMACON_u DMACON_t;    // DMACON: DMA Engine Control Register
     typedef union DMABUF_u DMABUF_t;    // DMABUF: DMA Data Buffer Register
-    typedef union DMAL_u DMAL_t;        // DMAL: DMA Low Address Limit Register
-    typedef union DMAH_u DMAH_t;        // DMAH: DMA High Address Limit Register
+    typedef union DMAL_u   DMAL_t;      // DMAL: DMA Low Address Limit Register
+    typedef union DMAH_u   DMAH_t;      // DMAH: DMA High Address Limit Register
     
     /***********************************************************************************
      * @ingroup p33a-pral-dma-module-properties
@@ -153,8 +146,8 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
         
         DMACON_t DMACON;    // DMACON: DMA Engine Control Register
         DMABUF_t DMABUF;    // DMABUF: DMA Data Buffer Register
-        DMAL_t DMAL;        // DMAL: DMA Low Address Limit Register
-        DMAH_t DMAH;        // DMAH: DMA High Address Limit Register
+        DMAL_t   DMAL;      // DMAL: DMA Low Address Limit Register
+        DMAH_t   DMAH;      // DMAH: DMA High Address Limit Register
         
     } __attribute__((aligned));
     
@@ -186,58 +179,116 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
      */
 
     /** 
-     * @brief   DMA Channel x Control Register inherited from device header file
+     * @brief   DMA Channel Control Register inherited from device header file
      */
-    union DMACHx_u {
-        struct tagDMACH0BITS bits; // Register bit-field
-        uint32_t value;            // 32-bit wide register value
-    } __attribute__((packed)); // DMACHx: DMA Channel x Control Register
-    
-    /** 
-     * @brief   DMA Channel n Interrupt Control Register inherited from device header file
-     */
-    union DMAINTx_u {
-        struct tagDMAINT0BITS bits; // Register bit-field
+    union DMAxCH_u {
+        struct tagDMA0CHBITS bits;  // Register bit-field
         uint32_t value;             // 32-bit wide register value
-    } __attribute__((packed)); // DMAINTn: DMA Channel n Interrupt Control Register
+    } __attribute__((packed));      // DMAxCH: DMA Channel Control Register
     
     /** 
-     * @brief   DMA Channel x Source Address Register inherited from device header file
+     * @brief   DMA Channel Selection Control Register inherited from device header file
      */
-    union DMASRCx_u {
-        struct {
-            uint32_t SADDR : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // DMASRCx: DMA Channel x Source Address Register
+    union DMAxSEL_u {
+        struct tagDMA0SELBITS bits; // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSEL: DMA Channel Selection Control Register
+    
+    /** 
+     * @brief   DMA Channel Interrupt Register inherited from device header file
+     */
+    union DMAxSTAT_u {
+        struct tagDMA0STATBITS bits; // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSTAT: DMA Channel Interrupt Register
+    
+    /** 
+     * @brief   DMA Channel Source Address Register inherited from device header file
+     */
+    union DMAxSRC_u {
+        struct tagDMA0SRCBITS bits; // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSRC: DMA Channel Source Address Register
 
     /** 
-     * @brief   DMA Channel x Destination Address Register inherited from device header file
+     * @brief   DMA Channel Destination Address Register inherited from device header file
      */
-    union DMADSTx_u {
-        struct {
-            uint32_t DADDR : 32;    // Register bit-field
-        } bits;                     // Register bit-field
+    union DMAxDST_u {
+        struct tagDMA0DSTBITS bits; // Register bit-field
         uint32_t value;             // 32-bit wide register value
-    } __attribute__((packed)); // DDMADSTx: DMA Channel x Destination Address Register
+    } __attribute__((packed));      // DMAxDST: DMA Channel Destination Address Register
+    
+     /** 
+     * @brief   DMA Channel Count Register inherited from device header file
+     */
+    union DMAxCNT_u {
+        struct tagDMA0CNTBITS bits; // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxCNT: DMA Channel Count Register
     
     /** 
-     * @brief   DMA Channel n Count Register inherited from device header file
+     * @brief   DMA Channel x Clear Register inherited from device header file
      */
-    union DMACNTx_u {
-        struct {
-            uint32_t CNT : 32; // Register bit-field
-        } bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // DMACNTn: DMA Channel n Count Register
+    union DMAxCLR_u {
+        struct tagDMA0CLRBITS {
+            uint32_t CLR : 32;      // Register bit-field
+        } bits;                     // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DDMAxCLR: DMA Channel x Clear Register
+    
+    /** 
+     * @brief   DMA Channel x Set Register inherited from device header file
+     */
+    union DMAxSET_u {
+        struct tagDMA0SETBITS {
+            uint32_t SET : 32;      // Register bit-field
+        } bits;                     // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSET: DMA Channel x Set Register
+    
+    /** 
+     * @brief   DMA Channel x Invert Register inherited from device header file
+     */
+    union DMAxINV_u {
+        struct tagDMA0INVBITS {
+            uint32_t INV : 32;      // Register bit-field
+        } bits;                     // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSET: DMA Channel x Invert Register
+    
+    /** 
+     * @brief   DMA Channel x Mask Register inherited from device header file
+     */
+    union DMAxMSK_u {
+        struct tagDMA0MSKBITS {
+            uint32_t MSK : 32;      // Register bit-field
+        } bits;                     // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSET: DMA Channel x Mask Register
+    
+    /** 
+     * @brief   DMA Channel x Pattern Register inherited from device header file
+     */
+    union DMAxPAT_u {
+        struct tagDMAxPATBITS {
+            uint32_t PAT : 32;      // Register bit-field
+        } bits;                     // Register bit-field
+        uint32_t value;             // 32-bit wide register value
+    } __attribute__((packed));      // DMAxSET: DMA Channel x Pattern Register
     
     /** @} */ // end of inheritance declarations **************************************
     
-    typedef union DMACHx_u  DMACHx_t;   // DMACHx: DMA Channel x Control Register
-    typedef union DMAINTx_u DMAINTx_t;  // DMAINTn: DMA Channel n Interrupt Control Register
-    typedef union DMASRCx_u DMASRCx_t;  // DMASRCx: DMA Channel x Source Address Register
-    typedef union DMADSTx_u DMADSTx_t;  // DDMADSTx: DMA Channel x Destination Address Register
-    typedef union DMACNTx_u DMACNTx_t;  // DMACNTn: DMA Channel n Count Register
+    typedef union DMAxCH_u   DMAxCH_t;    // DMAxCH: DMA Channel x Control Register
+    typedef union DMAxSEL_u  DMAxSEL_t;   // DMAxSEL: DMA Channel x Selection Control Register
+    typedef union DMAxSTAT_u DMAxSTAT_t;  // DMAxSTAT: DMA Channel x Interrupt Register
+    typedef union DMAxSRC_u  DMAxSRC_t;   // DMAxSRC: DMA Channel x Source Address Register
+    typedef union DMAxDST_u  DMAxDST_t;   // DMAxDST: DMA Channel x Destination Address Register
+    typedef union DMAxCNT_u  DMAxCNT_t;   // DMAxCNT: DMA Channel x Count Register
+    typedef union DMAxCLR_u  DMAxCLR_t;   // DMAxCLR: DMA Channel x Clear Register
+    typedef union DMAxSET_u  DMAxSET_t;   // DMAxSET: DMA Channel x Set Register
+    typedef union DMAxINV_u  DMAxINV_t;   // DMAxINV: DMA Channel x Invert Register
+    typedef union DMAxMSK_u  DMAxMSK_t;   // DMAxMSK: DMA Channel x Mask Register
+    typedef union DMAxPAT_u  DMAxPAT_t;   // DMAxINV: DMA Channel x Pattern Register
     
     /***********************************************************************************
      * @ingroup p33a-pral-dma-instance-properties
@@ -251,11 +302,17 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
      * 
      **********************************************************************************/
     struct P33A_DMA_INSTANCE_s{
-        DMACHx_t  DMACHx;   // DMACHx: DMA Channel x Control Register
-        DMAINTx_t  DMAINTx;  // DMAINTn: DMA Channel n Interrupt Control Register
-        DMASRCx_t DMASRCx;  // DMASRCx: DMA Channel x Source Address Register
-        DMADSTx_t DMADSTx;  // DDMADSTx: DMA Channel x Destination Address Register
-        DMACNTx_t DMACNTx;  // DMACNTn: DMA Channel n Count Register
+        DMAxCH_t    DMAxCH;     // DMAxCH: DMA Channel x Control Register
+        DMAxSEL_t   DMAxSEL;    // DMAxSEL: DMA Channel x Selection Control Register
+        DMAxSTAT_t  DMAxSTAT;   // DMAxSTAT: DMA Channel x Interrupt Register
+        DMAxSRC_t   DMAxSRC;    // DMAxSRC: DMA Channel x Source Address Register
+        DMAxDST_t   DMAxDST;    // DMAxDST: DMA Channel x Destination Address Register
+        DMAxCNT_t   DMAxCNT;    // DMAxCNT: DMA Channel x Count Register
+        DMAxCLR_t   DMAxCLR;    // DMAxCLR: DMA Channel x Clear Register
+        DMAxSET_t   DMAxSET;    // DMAxSET: DMA Channel x Set Register
+        DMAxINV_t   DMAxINV;    // DMAxINV: DMA Channel x Invert Register
+        DMAxMSK_t   DMAxMSK;    // DMAxMSK: DMA Channel x Mask Register
+        DMAxPAT_t   DMAxPAT;    // DMAxINV: DMA Channel x Pattern Register
     } __attribute__((aligned));
     typedef struct P33A_DMA_INSTANCE_s P33A_DMA_INSTANCE_t; // DMA INSTANCE REGISTER SET
 
@@ -268,7 +325,7 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
      *  to restore the default memory range addressable by the DMA peripheral.
      **********************************************************************************/
 
-    #define P33A_DACL_DEFAULT   0x0000  // Default DMA address range minimum address
+    #define P33A_DACL_DEFAULT   0x00000000  // Default DMA address range minimum address
 
     /*********************************************************************************
      * @ingroup p33a-pral-dma-instance-constants
@@ -279,8 +336,18 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
      *  to restore the default memory range addressable by the DMA peripheral.
      **********************************************************************************/
 
-    #define P33A_DACH_DEFAULT   0x4FFF  // Default DMA address range maximum address
+    #define P33A_DACH_DEFAULT   0x7CFFFFFF  // Default DMA address range maximum address
 
+    /*********************************************************************************
+    * @ingroup p33a-pral-dma-instance-properties
+    * @brief   Gets the number of available peripheral instances
+    * @details
+    *  This variable is used to determine the number of available instances of the
+    *  peripheral by returning the number of array elements of the instance handle
+    *  list.
+    **********************************************************************************/
+    static const uint32_t p33_DmaInstances = (sizeof(p33_DmaInstance_Handles)/sizeof(p33_DmaInstance_Handles[0]));
+    
     /*********************************************************************************
      * @ingroup p33a-pral-dma-instance-methods
      * @brief   Gets pointer to DMA Module SFR set
@@ -303,7 +370,7 @@ static volatile uint32_t* p33_DmaChannel_Handles[1]={
      * @see
      *  p33_DmaInstance_Exists
      *********************************************************************************/
-    #define p33_DmaInstance_GetHandle(pInstance)   (P33A_DMA_INSTANCE_t*)p33_DmaChannel_Handles[(pInstance)]
+    #define p33_DmaInstance_GetHandle(pInstance) (P33A_DMA_INSTANCE_t*)p33_DmaInstance_Handles[(pInstance)]
 
     /*********************************************************************************
      * @ingroup p33a-pral-dma-instance-methods

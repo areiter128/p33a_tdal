@@ -38,11 +38,11 @@
 // individually to prevent circular inclusions.  
 // Do not include 'xc_pral.h' here
 
-//#include "./p33a_adc-d.h" // include ADC register abstraction module header file
+#include "./p33a_adc-d.h" // include ADC register abstraction module header file
 #include "./p33a_dac-d.h" // include DAC register abstraction module header file
-//#include "./p33a_i2c-d.h" // include I2C register abstraction module header file
-//#include "./p33a_opa-d.h" // include OPA register abstraction module header file
-//#include "./p33a_pga-d.h" // include PGA register abstraction module header file
+#include "./p33a_i2c-d.h" // include I2C register abstraction module header file
+#include "./p33a_opa-d.h" // include OPA register abstraction module header file
+#include "./p33a_pga-d.h" // include PGA register abstraction module header file
 #include "./p33a_pwm-d.h" // include PWM register abstraction module header file
 #include "./p33a_spi-d.h" // include SPI register abstraction module header file
 
@@ -61,7 +61,9 @@
 struct P33A_GPIO_PROPERTIES_s {
     int ADCAN;      ///< Analog input instance index (e.g. 0=AN0, 1=AN1, 2=AN2, etc.)
     int ADCORE;     ///< ADC Core instance index the analog input is connected to
-    int CMPxIN;     ///< Comparator input index (0=A, 1=B, 2=C, 3=D)
+    int APG;        ///< Auxiliary PWM generator instance peripheral index
+    int CMPxINP;    ///< Comparator positive input index (0=A, 1=B, 2=C, 3=D)
+    int CMPxINN;    ///< Comparator negative input index (0=DAC, 1=AVSS, 2=CN, 3=DN, 4=EN, 5=FN)
     int DAC;        ///< Digital-to-Analog Converter instance peripheral index
     int I2C;        ///< I2C communication interface instance
     int OPA;        ///< Operational Amplifier instance peripheral index (single core devices only)
@@ -122,22 +124,51 @@ typedef struct P33A_GPIO_METHODS_s P33A_GPIO_METHODS_t;
  **********************************************************************************/
 struct P33A_GPIO_OBJECTS_s 
 {
-////    P33A_ADCAN_INSTANCE_t* ADCAN;   ///< Pointer to ADC Input Instance
+    #if (P33A_ADCAN_COUNT > 0)      ///< If device has supported ADC Input Channels
+    P33A_ADCAN_INSTANCE_t* ADCAN;   ///< Pointer to ADC Input Instance
+    #else
+    uint32_t*              ADCAN;   ///< Peripheral type not available
+    #endif
+    #if (P33A_ADCORE_COUNT > 0)     ///< If device has supported ADC Core Instance
+    P33A_ADC_INSTANCE_t*   ADCORE;  ///< Pointer to ADC Core Instance
+    #else
+    uint32_t*              ADCORE;  ///< Peripheral type not available
+    #endif
+    #if (P33A_APG_COUNT > 0)        ///< If device has auxiliary high resolution PWMs
+    P33A_PWM_INSTANCE_t*   APG;     ///< Pointer to Auxiliary High-Speed PWM Generator Instance
+    #else
+    uint32_t*              APG;     ///< Peripheral type not available
+    #endif
+    #if (P33A_DAC_COUNT > 0)        ///< If device has Ditial-to-Analog Converter
     P33A_DAC_INSTANCE_t*   DAC;     ///< Pointer to Ditial-to-Analog Converter Instance
-//    P33A_I2C_INSTANCE_t*   I2C;     ///< Pointer to I2C Instance
+    #else
+    uint32_t*              DAC;     ///< Peripheral type not available
+    #endif
+    #if (P33A_I2C_COUNT > 0)        ///< If device has general purpose op-amps
+    P33A_I2C_INSTANCE_t*   I2C;     ///< Pointer to I2C Instance
+    #else
     uint32_t*              I2C;     ///< Peripheral type not available
-//    #if (P33A_OPA_COUNT > 0)        ///< If device has general purpose op-amps
-//    P33A_OPA_INSTANCE_t*   OPA;     ///< Pointer to Operational Amplifier Instance
-//    #else
+    #endif
+    #if (P33A_OPA_COUNT > 0)        ///< If device has general purpose op-amps
+    P33A_OPA_INSTANCE_t*   OPA;     ///< Pointer to Operational Amplifier Instance
+    #else
     uint32_t*              OPA;     ///< Peripheral type not available
-//    #endif
-//    #if (P33A_PGA_COUNT > 0)        ///< If device has programmable gain amplifiers
-//    P33A_PGA_INSTANCE_t*   PGA;     ///< Pointer to Programmable Gain Amplifier Instance
-//    #else
+    #endif
+    #if (P33A_PGA_COUNT > 0)        ///< If device has programmable gain amplifiers
+    P33A_PGA_INSTANCE_t*   PGA;     ///< Pointer to Programmable Gain Amplifier Instance
+    #else
     uint32_t*              PGA;     ///< Peripheral type not available
-//    #endif
+    #endif
+    #if (P33A_PG_COUNT > 0)         ///< If device has high resolution PWMs
     P33A_PWM_INSTANCE_t*   PG;      ///< Pointer to High-Speed PWM Generator Instance
+    #else
+    uint32_t*              PG;      ///< Peripheral type not available
+    #endif
+    #if (P33A_SPI_COUNT > 0)        ///< If device has programmable gain amplifiers
     P33A_SPI_INSTANCE_t*   SPI;     ///< Pointer to SPI Instance
+    #else
+    uint32_t*              SPI;     ///< Peripheral type not available
+    #endif 
 };
 typedef struct P33A_GPIO_OBJECTS_s P33A_GPIO_OBJECTS_t;
 

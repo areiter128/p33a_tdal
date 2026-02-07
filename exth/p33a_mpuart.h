@@ -1,6 +1,6 @@
 /**
- * @file    p33_mpuart.h
- * @see     p33_mpuart-d.h
+ * @file    p33a_mpuart.h
+ * @see     p33a_mpuart-d.h
  * @author  M91406
  */
 
@@ -10,7 +10,7 @@
 #define	P33A_UART_SFR_INTERFACE_H
 
 // Include header files
-#include "p33_mpuart-d.h" // Include UART peripheral abstraction driver header file
+#include "p33a_mpuart-d.h" // Include UART peripheral abstraction driver header file
 
 /**********************************************************************************************
  * UART PORT CONFIGURATION TEMPLATES
@@ -30,23 +30,16 @@
  ********************************************************************************/
 static const P33A_UART_INSTANCE_t uartConfigClear = 
 {
-        .UxMODE.value   = 0x0000,   // UARTEN=0, USIDL=0, WAKE=0, RXBIMD=0, BRKOVR=0, UTXBRK=0, BRGH=0, ABAUD=0, UTXEN=0, URXEN=0, MOD=0
-        .UxMODEH.value  = 0x0000,   // SLPEN=0, ACTIVE=0, BCLKMOD=0, BCLKSEL=0, HALFDPLX=0, RUNOVF=0, URXINV=0, STSEL=0, C0EN=0, UTXINV=0, FLO=0
-        .UxSTA.value    = 0x0000,   // TXMTIE=0, PERIE=0, ABDOVE=0, CERIE=0, FERIE=0, RXBKIE=0, OERIE=0, TXCIE=0, TRMT=0, PERR=0, ABDOVF=0, CERIF=0, FERR=0, RXBKIF=0, OERR=0, TXCIF=0
-        .UxSTAH.value   = 0x0000,   // UTXISEL2=0, UTXISEL1=0, UTXISEL0=0, URXISEL2=0, URXISEL1=0, URXISEL0=0, TXWRE=0, STPMD=0, UTXBE=0, UTXBF=0, RIDLE=0, XON=0, URXBE=0, URXBF=0
-        .UxBRG.value    = 0x0000,   // BRG=0
-        .UxBRGH.value   = 0x0000,   // BRG[19:16]=0
-        .UxRXREG.value  = 0x0000,   // RXREG[7:0]=0
-        .UxTXREG.value  = 0x0000,   // TXREG[7:0]=0
-        .UxP1.value     = 0x0000,   // P1[7:0]=0
-        .UxP2.value     = 0x0000,   // P2[7:0]=0
-        .UxP3.value     = 0x0000,   // P3[7:0]=0
-        .UxP3H.value    = 0x0000,   // P3[7:0]=0
-        .UxTXCHK.value  = 0x0000,   // TXCHK[7:0]=0
-        .UxRXCHK.value  = 0x0000,   // RXCHK[7:0]=0
-        .UxSCCON.value  = 0x0000,   // TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0,
-        .UxSCINT.value  = 0x0000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0,
-        .UxINT.value    = 0x0000    // WUIF=0, ABDIF=0, ABDIE=0,
+        .UxCON.value    = 0x00000000,   // SLPEN=0, ACTIVE=0, CLKMOD=1, CLKSEL[1:0]=0, HALFDPLX=0, RUNOVF=0, RXPOL=0, STP[1:0]=0, C0EN=0, TXPOL=0, FLO[1:0]=0, ON=0, SIDL=0, WUE=0, RXBIMD=0, BRKOVR=0, SENDB=0, BRGS=1, ABDEN=0, TXEN=0, RXEN=0, MOD[3:0]=0
+        .UxSTAT.value   = 0x00000000,   // TXWM2=0, TXWM1=0, TXWM0=0, RXWM2=0, RXWM1=0, RXWM0=0, TXWRE=0, STPMD=0, TXBE=0, TXBF=0, RCIDL=0, XON=0, RXBE=0, RXBF=0, TXMTIE=0, PERIE=0, ABDOVIE=0, CERIE=0, FERIE=0, RXBKIE=0, RXFOIE=0, TXCIE=0, TXMTIF=0, PERIF=0, ABDOVF=0, CERIF=0, FERIF=0, RXBKIF=0, RXFOIF=0, TXCIF=0
+        .UxBRG.value    = 0x00000000,   // BRG[19:16]=0, BRG[15:8]=0, BRG[7:0]
+        .UxRXB.value    = 0x00000000,   // RXB[8]=0, RXB[7:0]=0
+        .UxTXB.value    = 0x00000000,   // TXB[7:0]=0
+        .UxPA.value     = 0x00000000,   // P2[8]=0, P2[7:0]=0, P1[8]=0, P1[7:0]=0
+        .UxPB.value     = 0x00000000,   // P3[23:16]=0, P3[15:8]=0, P3[7:0]=0
+        .UxCHK.value    = 0x00000000,   // RXCHK[7:0]=0, TXCHK[7:0]=0
+        .UxSCCON.value  = 0x00000000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0, TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0
+        .UxUIR.value    = 0x00000000    // WUIF=0, ABDIF=0, ABDIE=0
 };
 
 /*********************************************************************************
@@ -61,23 +54,16 @@ static const P33A_UART_INSTANCE_t uartConfigClear =
  ********************************************************************************/
 static const P33A_UART_INSTANCE_t uartConfigDefaultUart = 
 {
-        .UxMODE.value   = 0x0080,   // UARTEN=0, USIDL=0, WAKE=0, RXBIMD=0, BRKOVR=0, UTXBRK=0, BRGH=1, ABAUD=0, UTXEN=0, URXEN=0, MOD=0
-        .UxMODEH.value  = 0x0800,   // SLPEN=0, ACTIVE=0, BCLKMOD=1, BCLKSEL=0, HALFDPLX=0, RUNOVF=0, URXINV=0, STSEL=0, C0EN=0, UTXINV=0, FLO=0
-        .UxSTA.value    = 0x0000,   // TXMTIE=0, PERIE=0, ABDOVE=0, CERIE=0, FERIE=0, RXBKIE=0, OERIE=0, TXCIE=0, TRMT=0, PERR=0, ABDOVF=0, CERIF=0, FERR=0, RXBKIF=0, OERR=0, TXCIF=0
-        .UxSTAH.value   = 0x0000,   // UTXISEL2=0, UTXISEL1=0, UTXISEL0=0, URXISEL2=0, URXISEL1=0, URXISEL0=0, TXWRE=0, STPMD=0, UTXBE=0, UTXBF=0, RIDLE=0, XON=0, URXBE=0, URXBF=0
-        .UxBRG.value    = 0x0000,   // BRG=0
-        .UxBRGH.value   = 0x0000,   // BRG[19:16]=0
-        .UxRXREG.value  = 0x0000,   // RXREG[7:0]=0
-        .UxTXREG.value  = 0x0000,   // TXREG[7:0]=0
-        .UxP1.value     = 0x0000,   // P1[7:0]=0
-        .UxP2.value     = 0x0000,   // P2[7:0]=0
-        .UxP3.value     = 0x0000,   // P3[7:0]=0
-        .UxP3H.value    = 0x0000,   // P3[7:0]=0
-        .UxTXCHK.value  = 0x0000,   // TXCHK[7:0]=0
-        .UxRXCHK.value  = 0x0000,   // RXCHK[7:0]=0
-        .UxSCCON.value  = 0x0000,   // TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0,
-        .UxSCINT.value  = 0x0000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0,
-        .UxINT.value    = 0x0000    // WUIF=0, ABDIF=0, ABDIE=0,
+        .UxCON.value     = 0x08000080,   // SLPEN=0, ACTIVE=0, CLKMOD=1, CLKSEL[1:0]=0, HALFDPLX=0, RUNOVF=0, RXPOL=0, STP[1:0]=0, C0EN=0, TXPOL=0, FLO[1:0]=0, ON=0, SIDL=0, WUE=0, RXBIMD=0, BRKOVR=0, SENDB=0, BRGS=1, ABDEN=0, TXEN=0, RXEN=0, MOD[3:0]=0
+        .UxSTAT.value    = 0x00000000,   // TXWM2=0, TXWM1=0, TXWM0=0, RXWM2=0, RXWM1=0, RXWM0=0, TXWRE=0, STPMD=0, TXBE=0, TXBF=0, RCIDL=0, XON=0, RXBE=0, RXBF=0, TXMTIE=0, PERIE=0, ABDOVIE=0, CERIE=0, FERIE=0, RXBKIE=0, RXFOIE=0, TXCIE=0, TXMTIF=0, PERIF=0, ABDOVF=0, CERIF=0, FERIF=0, RXBKIF=0, RXFOIF=0, TXCIF=0
+        .UxBRG.value     = 0x00000000,   // BRG[19:16]=0, BRG[15:8]=0, BRG[7:0]
+        .UxRXB.value     = 0x00000000,   // RXB[8]=0, RXB[7:0]=0
+        .UxTXB.value     = 0x00000000,   // TXB[7:0]=0
+        .UxPA.value      = 0x00000000,   // P2[8]=0, P2[7:0]=0, P1[8]=0, P1[7:0]=0
+        .UxPB.value      = 0x00000000,   // P3[23:16]=0, P3[15:8]=0, P3[7:0]=0
+        .UxCHK.value     = 0x00000000,   // RXCHK[7:0]=0, TXCHK[7:0]=0
+        .UxSCCON.value   = 0x00000000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0, TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0
+        .UxUIR.value     = 0x00000000    // WUIF=0, ABDIF=0, ABDIE=0
 };
 
 /* ============================================================================== */
@@ -113,9 +99,9 @@ static const uint32_t p33_UartInstances = (sizeof(p33_UartInstance_Handles)/size
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_UartInstance_PowerOn(uint32_t uartInstance)    
+static inline int p33_UartInstance_PowerOn(uint32_t uartInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -174,9 +160,9 @@ static inline uint32_t p33_UartInstance_PowerOn(uint32_t uartInstance)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_UartInstance_PowerOff(uint32_t uartInstance)    
+static inline int p33_UartInstance_PowerOff(uint32_t uartInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -257,19 +243,19 @@ static inline P33A_UART_INSTANCE_t p33_UartInstance_GetConfig(uint32_t uartInsta
  *     P33A_UART_INSTANCE_t to the given UART port peripheral instance (e.g. UART2). 
  * 
  *********************************************************************************/
-static inline uint32_t p33_UartInstance_SetConfig(uint32_t uartInstance, P33A_UART_INSTANCE_t uartConfig)
+static inline int p33_UartInstance_SetConfig(uint32_t uartInstance, P33A_UART_INSTANCE_t uartConfig)
 {
-    uint32_t retval=1;
-    volatile P33A_UART_INSTANCE_t* _uart;    
+    int retval = 1;
+    volatile P33A_UART_INSTANCE_t* uart;    
 
     if (p33_UartInstance_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
-        _uart = p33_UartInstance_GetHandle(uartInstance);
-        *_uart = uartConfig;
+        uart = p33_UartInstance_GetHandle(uartInstance);
+        *uart = uartConfig;
 
         // Verifying configuration process
-        retval &= (bool)(_uart->UxMODE.value == uartConfig.UxMODE.value);
+        retval &= (bool)(uart->UxCON.value == uartConfig.UxCON.value);
     }
     else { retval = 0; }
     
@@ -295,24 +281,24 @@ static inline uint32_t p33_UartInstance_SetConfig(uint32_t uartInstance, P33A_UA
  *    as part of the peripheral configuration.
  * 
  *********************************************************************************/
-static inline uint32_t p33_UartInstance_Enable(uint32_t uartInstance)
+static inline int p33_UartInstance_Enable(uint32_t uartInstance)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_UART_INSTANCE_t* _uart;    
 
     if (p33_UartInstance_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
         _uart = p33_UartInstance_GetHandle(uartInstance);
-
-        _uart->UxSTAH.bits.UTXBE  = 1;    // Reset TX FIFO
-        _uart->UxSTAH.bits.URXBE  = 1;    // Reset RX FIFO
-        _uart->UxMODE.bits.UTXEN = 1;  // turn on transceiver
-        _uart->UxMODE.bits.URXEN = 1;  // turn on receiver
-        _uart->UxMODE.bits.UARTEN = 1; // turn on UART
+        
+        _uart->UxSTAT.bits.TXBE  = 1;    // Reset TX FIFO
+        _uart->UxSTAT.bits.RXBE  = 1;    // Reset RX FIFO
+        _uart->UxCON.bits.TXEN = 1;      // turn on transceiver
+        _uart->UxCON.bits.RXEN = 1;      // turn on receiver
+        _uart->UxCON.bits.ON = 1;        // turn on UART
         
         // Verifying configuration process
-        retval &= (bool)(_uart->UxMODE.bits.UARTEN == 1);
+        retval &= (bool)(_uart->UxCON.bits.ON == 1);
     }
     else { retval = 0; }
     
@@ -339,19 +325,19 @@ static inline uint32_t p33_UartInstance_Enable(uint32_t uartInstance)
  *    receiver can remain enabled.
  * 
  *********************************************************************************/
-static inline uint32_t p33_UartInstance_Disable(uint32_t uartInstance)
+static inline int p33_UartInstance_Disable(uint32_t uartInstance)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_UART_INSTANCE_t* _uart;    
 
     if (p33_UartInstance_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
         _uart = p33_UartInstance_GetHandle(uartInstance);
-        _uart->UxMODE.bits.UARTEN = 0;
+        _uart->UxCON.bits.ON = 0;
 
         // Verifying configuration process
-        retval &= (bool)(_uart->UxMODE.bits.UARTEN == 0);
+        retval &= (bool)(_uart->UxCON.bits.ON == 0);
     }
     else { retval = 0; }
     

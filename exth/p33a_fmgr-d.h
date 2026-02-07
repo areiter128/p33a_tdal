@@ -34,6 +34,7 @@
 #include <xc.h> // include processor files - each processor file is guarded.  
 #include <stdint.h> // include standard integer types header file
 #include <stdbool.h> // include standard boolean types header file
+#include "p33a_clkgen.h" // include clock generator definitions
 
 /***********************************************************************************
  * @ingroup p33a-pral-fmgr-properties
@@ -42,19 +43,25 @@
  **********************************************************************************/
 struct P33A_SYSTEM_CLOCK_s {
 
-    volatile uint32_t AFpllo;   ///< APLL output frequency
-    volatile uint32_t AFvco;    ///< APLL VCO frequency output incl. AVCO divider
-    volatile uint32_t Frc;      ///< Internal fast RC oscillator frequency incl. tuning
+    volatile uint32_t Fpfrc;    ///< Internal primary RC oscillator frequency
+    volatile uint32_t Fbfrc;    ///< Internal backup RC oscillator frequency
+    volatile uint32_t Flprc;    ///< Internal low-power RC oscillator frequency
     volatile uint32_t Fpri;     ///< External primary oscillator frequency 
-    volatile uint32_t Fclk;     ///< Clock frequency (currently active external or internal oscillator block input frequency)
     volatile uint32_t Fosc;     ///< CPU Oscillator frequency (e.g. 200 MHz at 100 MIPS)
     volatile uint32_t Fcy;      ///< CPU tick frequency (instruction cycle frequency = MIPS incl. DOZE divider)
-    volatile uint32_t Fp;       ///< Peripheral bus clock frequency
-    volatile uint32_t Fpllo;    ///< PLL output frequency
-    volatile uint32_t Fvco;     ///< PLL VCO frequency output incl. VCO divider
-    volatile float Tp;          ///< Peripheral bus clock period 
-    volatile float Tcy;         ///< CPU instruction clock period 
-    volatile uint32_t Ft1ck;    ///< Timer1 external clock frequency
+    volatile uint32_t Fp;       ///< Fast Peripheral bus clock frequency
+    volatile uint32_t Fp_std;   ///< Standard Peripheral bus clock frequency
+    volatile uint32_t Fp_slow;  ///< Slow Peripheral bus clock frequency
+    volatile uint32_t Fpll1;    ///< PLL1 output frequency
+    volatile uint32_t Fvco1;    ///< PLL1 VCO frequency output incl. VCO divider
+    volatile uint32_t Fpll2;    ///< PLL2 output frequency
+    volatile uint32_t Fvco2;    ///< PLL2 VCO frequency output incl. VCO divider
+    volatile long double Tp;    ///< Fast Peripheral bus clock period 
+    volatile long double Tp_std; ///< StandardPeripheral bus clock period Tp / 2
+    volatile long double Tp_slow; ///< Slow Peripheral bus clock period Tp / 4
+    volatile long double Tcy;    ///< CPU instruction clock period 
+    
+    volatile uint32_t Fclk[CLKGEN_COUNT]; ///< Clock generator #1 to #n frequency output
 
 }; ///< Data set of global system clock domain frequencies and periods
 

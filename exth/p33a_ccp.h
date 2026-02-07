@@ -11,7 +11,7 @@
 #ifndef P33A_CCP_SFR_INTERFACE_H
 #define	P33A_CCP_SFR_INTERFACE_H
 
-#include "p33_ccp-d.h" // Include SCCP/MCCP peripheral register abstraction declarations header file
+#include "p33a_ccp-d.h" // Include SCCP/MCCP peripheral register abstraction declarations header file
 
 /* ********************************************************************************************* * 
  * CCP MODULE CONFIGURATION TEMPLATES
@@ -31,23 +31,15 @@
  *********************************************************************************/
 static const P33A_CCP_INSTANCE_t ccpConfigClear = 
 { 
-    .CCPxCON1L.value = 0x0000, // CCPON=0, CCPSIDL=0, CCPSLP=0, TMRSYNC=0, CLKSEL=0b000, TMRPS=b00; T32=0, CCSEL=0, MOD=0b0000
-    .CCPxCON1H.value = 0x0000, // OPSSRC=0, RTRGEN=0, OPS3=0b0000, TRIGEN=0, ONESHOT=0, ALTSYNC=0, SYNC=0b00000
-    .CCPxCON2L.value = 0x0000, // PWMRSEN=0, ASDGM=0, SSDG=0, ASDG=0b00000000
-    .CCPxCON2H.value = 0x0000, // OENSYNC=0, OC[F:A]EN=0b000000, ICGSM=0b00, AUXOUT=0b00, ICS=0b000
-    #if defined (CCP9CON3L)
-    .CCPxCON3L.value = 0x0000, // DT=0b000000
-    #endif
-    .CCPxCON3H.value = 0x0000, // OETRIG=0, OSCNT=0b000, OUTM=0b000, POLACE=0, POLBDF=0, PSSACE=0, PSSBDF=0
-    .CCPxSTATL.value = 0x0000, // ICGARM=0, CCPTRIG=0, TRSET=0, TRCLR=0, ASEVT=0, SCEVT=0, ICDIS=0, ICOV=0, ICBNE=0
-    .CCPxTMRL.value  = 0x0000, // Timer counter LOW register = 0
-    .CCPxTMRH.value  = 0x0000, // Timer counter HIGH register = 0
-    .CCPxPRL.value   = 0x0000, // Period compare LOW register = 0 
-    .CCPxPRH.value   = 0x0000, // Period compare HIGH register = 0 
-    .CCPxBUFL.value  = 0x0000, // Capture result LOW register = 0
-    .CCPxBUFH.value  = 0x0000, // Capture result HIGH register = 0
-    .CCPxRAL.value   = 0x0000, // Primary Output Compare Data Buffer register = 0
-    .CCPxRBL.value   = 0x0000  // Secondary Output Compare Data Buffer register = 0
+    .CCPxCON1.value = 0x00000000, // OPSSRC=0, RTRGEN=0, OPS=0b0000, TRIGEN=0, ONESHOT=0, ALTSYNC=0, SYNC=0b00000, ON=0, SIDL=0, SLPEN=0, TMRSYNC=0, CLKSEL=0b000, TMRPS=b00; T32=0, CCSEL=0, MOD=0b0000
+    .CCPxCON2.value = 0x00000000, // OENSYNC=0, OCAEN=0, ICGSM=0b00, AUXOUT=0b00, ICS=0b000, PWMRSEN=0, ASDGM=0, SSDG=0, ASDG=0b00000000
+    .CCPxCON3.value = 0x00000000, // OETRIG=0, OSCNT=0b000, POLACE=0, PSSACE=0b00
+    .CCPxSTAT.value = 0x00000000, // PRLWIP=0, TMRHWIP=0, TMRLWIP=0, RBWIP=0, RAWIP=0, ICGARM=0, CCPTRIG=0, TRSET=0, TRCLR=0, ASEVT=0, SCEVT=0, ICDIS=0, ICOV=0, ICBNE=0
+    .CCPxTMR.value  = 0x00000000, // Timer counter register = 0
+    .CCPxPR.value   = 0x00000000, // Period compare register = 0 
+    .CCPxBUF.value  = 0x00000000, // Capture result register = 0
+    .CCPxRA.value   = 0x00000000, // Primary Output Compare Data Buffer register = 0
+    .CCPxRB.value   = 0x00000000  // Secondary Output Compare Data Buffer register = 0
     
 };
 
@@ -61,32 +53,23 @@ static const P33A_CCP_INSTANCE_t ccpConfigClear =
  *  as default Timer. 
  * 
  *  Default configuration:
- *  - All options are set to operate peripheral instance as default 16-bit timer
+ *  - All options are set to operate peripheral instance as default 32-bit timer
  *  - Peripheral clock is selected as clock input
- *  - Period compare register is CCPxPRL
+ *  - Period compare register is CCPxPR
  *  - Timer is configured to be disabled and must be manually enabled in code
  * 
  *********************************************************************************/
-static const P33A_CCP_INSTANCE_t ccpConfig16bTimer = 
+static const P33A_CCP_INSTANCE_t ccpSetConfig16bTimer = 
 { 
-    .CCPxCON1L.value = 0x0000, // CCPON=0, CCPSIDL=0, CCPSLP=0, TMRSYNC=0, CLKSEL=0b000, TMRPS=b00; T32=0, CCSEL=0, MOD=0b0000
-    .CCPxCON1H.value = 0x0000, // OPSSRC=0, RTRGEN=0, OPS3=0b0000, TRIGEN=0, ONESHOT=0, ALTSYNC=0, SYNC=0b00000
-    .CCPxCON2L.value = 0x0000, // PWMRSEN=0, ASDGM=0, SSDG=0, ASDG=0b00000000
-    .CCPxCON2H.value = 0x0000, // OENSYNC=0, OC[F:A]EN=0b000000, ICGSM=0b00, AUXOUT=0b00, ICS=0b000
-    #if defined (CCP9CON3L)
-    .CCPxCON3L.value = 0x0000, // DT=0b000000
-    #endif
-    .CCPxCON3H.value = 0x0000, // OETRIG=0, OSCNT=0b000, OUTM=0b000, POLACE=0, POLBDF=0, PSSACE=0, PSSBDF=0
-    .CCPxSTATL.value = 0x0000, // ICGARM=0, CCPTRIG=0, TRSET=0, TRCLR=0, ASEVT=0, SCEVT=0, ICDIS=0, ICOV=0, ICBNE=0
-    .CCPxTMRL.value  = 0x0000, // Timer counter LOW register = 0
-    .CCPxTMRH.value  = 0x0000, // Timer counter HIGH register = 0
-    .CCPxPRL.value   = 0x0000, // Period compare LOW register = 0 
-    .CCPxPRH.value   = 0x0000, // Period compare HIGH register = 0 
-    .CCPxBUFL.value  = 0x0000, // Capture result LOW register = 0
-    .CCPxBUFH.value  = 0x0000, // Capture result HIGH register = 0
-    .CCPxRAL.value   = 0x0000, // Primary Output Compare Data Buffer register = 0
-    .CCPxRBL.value   = 0x0000  // Secondary Output Compare Data Buffer register = 0
-    
+    .CCPxCON1.value = 0x00000100, // OPSSRC=0, RTRGEN=0, OPS=0b0000, TRIGEN=0, ONESHOT=0, ALTSYNC=0, SYNC=0b00000, ON=0, SIDL=0, SLPEN=0, TMRSYNC=0, CLKSEL=0b001, TMRPS=b00; T32=0, CCSEL=0, MOD=0b0000
+    .CCPxCON2.value = 0x00000000, // OENSYNC=0, OCAEN=0, ICGSM=0b00, AUXOUT=0b00, ICS=0b000, PWMRSEN=0, ASDGM=0, SSDG=0, ASDG=0b00000000
+    .CCPxCON3.value = 0x00000000, // OETRIG=0, OSCNT=0b000, POLACE=0, PSSACE=0b00
+    .CCPxSTAT.value = 0x00000000, // PRLWIP=0, TMRHWIP=0, TMRLWIP=0, RBWIP=0, RAWIP=0, ICGARM=0, CCPTRIG=0, TRSET=0, TRCLR=0, ASEVT=0, SCEVT=0, ICDIS=0, ICOV=0, ICBNE=0
+    .CCPxTMR.value  = 0x00000000, // Timer counter register = 0
+    .CCPxPR.value   = 0x00000000, // Period compare register = 0 
+    .CCPxBUF.value  = 0x00000000, // Capture result register = 0
+    .CCPxRA.value   = 0x00000000, // Primary Output Compare Data Buffer register = 0
+    .CCPxRB.value   = 0x00000000  // Secondary Output Compare Data Buffer register = 0
 };
 
 /* ============================================================================== */
@@ -123,9 +106,9 @@ static const uint32_t p33_CcpInstances = (sizeof(p33_CcpInstance_Handles)/sizeof
  *  @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_CcpInstance_PowerOn(uint32_t ccpInstance)    
+static inline int p33_CcpInstance_PowerOn(uint32_t ccpInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -187,9 +170,9 @@ static inline uint32_t p33_CcpInstance_PowerOn(uint32_t ccpInstance)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_CcpInstance_PowerOff(uint32_t ccpInstance)    
+static inline int p33_CcpInstance_PowerOff(uint32_t ccpInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -279,9 +262,9 @@ static inline P33A_CCP_INSTANCE_t p33_CcpInstance_GetConfig(uint32_t ccpInstance
  *  and written directly.
  * 
  *********************************************************************************/
-static inline uint32_t p33_CcpInstance_SetConfig(uint32_t ccpInstance, P33A_CCP_INSTANCE_t ccpConfig)
+static inline int p33_CcpInstance_SetConfig(uint32_t ccpInstance, P33A_CCP_INSTANCE_t ccpConfig)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_CCP_INSTANCE_t* ccp;    
 
     // Check if addressed instance is within valid range
@@ -290,9 +273,9 @@ static inline uint32_t p33_CcpInstance_SetConfig(uint32_t ccpInstance, P33A_CCP_
         // Set pointer to memory address of desired CCP instance
         ccp = p33_CcpInstance_GetHandle(ccpInstance); 
         *ccp = ccpConfig;
-
+        
         // Verifying configuration process
-        retval &= (bool)(ccp->CCPxCON1L.value == ccpConfig.CCPxCON1L.value);
+        retval &= (bool)(ccp->CCPxCON1.value == ccpConfig.CCPxCON1.value);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
     
@@ -310,9 +293,9 @@ static inline uint32_t p33_CcpInstance_SetConfig(uint32_t ccpInstance, P33A_CCP_
  *  Enables the CCP peripheral instance with its most recent configuration.
  *
  **********************************************************************************/
-static inline uint32_t p33_CcpInstance_Enable(uint32_t ccpInstance)
+static inline int p33_CcpInstance_Enable(uint32_t ccpInstance)
 {
-    uint32_t retval = 1;
+    int retval = 1;
     volatile P33A_CCP_INSTANCE_t* ccp;    
 
     // Check if addressed instance is within valid range
@@ -320,9 +303,9 @@ static inline uint32_t p33_CcpInstance_Enable(uint32_t ccpInstance)
     {
         // Capture memory address of CCP peripheral instance Special Function Register block
         ccp = p33_CcpInstance_GetHandle(ccpInstance); 
-
-        ccp->CCPxCON1L.bits.CCPON = 1; // CCP On: Module is enabled with an operating mode specified by the MOD[3:0] control bits
-        retval = ccp->CCPxCON1L.bits.CCPON; // Read register bit to verify success/failure
+        
+        ccp->CCPxCON1.bits.ON = 1; // CCP On: Module is enabled with an operating mode specified by the MOD[3:0] control bits
+        retval = ccp->CCPxCON1.bits.ON; // Read register bit to verify success/failure
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
      
@@ -340,9 +323,9 @@ static inline uint32_t p33_CcpInstance_Enable(uint32_t ccpInstance)
  *  Disables the CCP peripheral instance with its most recent configuration.
  *
  **********************************************************************************/
-static inline uint32_t p33_CcpInstance_Disable(uint32_t ccpInstance)
+static inline int p33_CcpInstance_Disable(uint32_t ccpInstance)
 {
-    uint32_t retval = 1;
+    int retval = 1;
     volatile P33A_CCP_INSTANCE_t* ccp;
 
     // Check if addressed instance is within valid range
@@ -351,8 +334,8 @@ static inline uint32_t p33_CcpInstance_Disable(uint32_t ccpInstance)
         // Capture memory address of CCP peripheral instance Special Function Register block
         ccp = p33_CcpInstance_GetHandle(ccpInstance); 
 
-        ccp->CCPxCON1L.bits.CCPON = 0; // CCP Off: Module is disabled with an operating mode specified by the MOD[3:0] control bits
-        retval -= ccp->CCPxCON1L.bits.CCPON; // Read register bit to verify success/failure 
+        ccp->CCPxCON1.bits.ON = 0; // CCP Off: Module is disabled with an operating mode specified by the MOD[3:0] control bits
+        retval -= ccp->CCPxCON1.bits.ON; // Read register bit to verify success/failure 
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
      

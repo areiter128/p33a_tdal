@@ -30,7 +30,7 @@ static const P33A_PORT_t portClear =
 {
     .PORT.value    = 0x00000000, // CLear port registers of all IOs of instance 
     .LAT.value     = 0x00000000, // Set all IOs of selected instance LOW
-    .TRIS.value    = 0xFFFFFFFF, // Set all IOs of instance to INPUT
+    .TRIS.value    = 0x0000FFFF, // Set all IOs of instance to INPUT
     .CNSTAT.value  = 0x00000000, // Clear all change notification status notifications
     .CNF.value     = 0x00000000  // Clear all change notification interrupt flags
 };
@@ -139,9 +139,9 @@ static inline P33A_PORT_CONFIG_t p33_PortConfig_GetConfig(uint32_t portInstance)
  *     loaded and written directly.
  * 
  *********************************************************************************/
-static inline uint32_t p33_Port_SetConfig(uint32_t portInstance, P33A_PORT_t portConfig)
+static inline int p33_Port_SetConfig(uint32_t portInstance, P33A_PORT_t portConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile P33A_PORT_t* port;    
 
     if (p33_Port_Exists(portInstance))
@@ -173,12 +173,12 @@ static inline uint32_t p33_Port_SetConfig(uint32_t portInstance, P33A_PORT_t por
  *     loaded and written directly.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PortConfig_SetConfig(uint32_t portInstance, P33A_PORT_CONFIG_t portConfig)
+static inline int p33_PortConfig_SetConfig(uint32_t portInstance, P33A_PORT_CONFIG_t portConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile P33A_PORT_CONFIG_t* port;    
 
-    if (p33_Port_Exists(portInstance))
+    if (p33_PortConfig_Exists(portInstance))
     {
         // Set pointer to memory address of desired device port instance
         port = p33_PortConfig_GetHandle(portInstance);

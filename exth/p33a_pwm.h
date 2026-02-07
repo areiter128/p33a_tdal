@@ -30,26 +30,26 @@
  ********************************************************************************/
 static const P33A_PWM_MODULE_t pwmConfigClear = 
 { 
-    .PCLKCON.value = 0x00000000,    // HRRDY=0, HRERR=0, LOCK=0, DIVSEL=0b00, MCLKSEL=0
-    .FSCL.value = 0x00000000,       // FSCL=0
-    .FSMINPER.value = 0x00000000,   // FSMINPER=0
-    .MPHASE.value = 0x00000000,     // MPHASE=0
-    .MDC.value = 0x00000000,        // MDC=0
-    .MPER.value = 0x00000000,       // MPER=0
-    .LFSR.value = 0x00000000,       // LFSR=0
-    .CMBTRIG.value = 0x00000000,    // CTA1EN=0, CTA2EN=0, CTA3EN=0, CTA4EN=0, CTA5EN=0, CTA6EN=0, CTA7EN=0, CTA8EN=0, CTB1EN=0, CTB2EN=0, CTB3EN=0, CTB4EN=0, CTB5EN=0, CTB6EN=0, CTB7EN=0, CTB8EN=0
-    .LOGCON_A.value = 0x00000000,   // PWMS1A=0b0000, PWMS2A=0b0000, S1APOL=0, S2APOL=0, PWMLFA=0b00, PWMLFAD=0b000
-    .LOGCON_B.value = 0x00000000,   // PWMS1B=0b0000, PWMS2B=0b0000, S1BPOL=0, S2BPOL=0, PWMLFB=0b00, PWMLFBD=0b000
-    .LOGCON_C.value = 0x00000000,   // PWMS1C=0b0000, PWMS2C=0b0000, S1CPOL=0, S2CPOL=0, PWMLFC=0b00, PWMLFCD=0b000
-    .LOGCON_D.value = 0x00000000,   // PWMS1D=0b0000, PWMS2D=0b0000, S1DPOL=0, S2DPOL=0, PWMLFD=0b00, PWMLFDD=0b000
-    .LOGCON_E.value = 0x00000000,   // PWMS1E=0b0000, PWMS2E=0b0000, S1EPOL=0, S2EPOL=0, PWMLFE=0b00, PWMLFED=0b000
-    .LOGCON_F.value = 0x00000000,   // PWMS1F=0b0000, PWMS2F=0b0000, S1FPOL=0, S2FPOL=0, PWMLFF=0b00, PWMLFFD=0b000
-    .PWMEVT_A.value = 0x00000000,   // EVTAOEN=0, EVTAPOL=0, EVTASTRD=0, EVTASYNC=0, EVTASEL=0b000, EVTAPGS=0b000
-    .PWMEVT_B.value = 0x00000000,   // EVTBOEN=0, EVTBPOL=0, EVTBSTRD=0, EVTBSYNC=0, EVTBSEL=0b000, EVTBPGS=0b000
-    .PWMEVT_C.value = 0x00000000,   // EVTCOEN=0, EVTCPOL=0, EVTCSTRD=0, EVTCSYNC=0, EVTCSEL=0b000, EVTCPGS=0b000
-    .PWMEVT_D.value = 0x00000000,   // EVTDOEN=0, EVTDPOL=0, EVTDSTRD=0, EVTDSYNC=0, EVTDSEL=0b000, EVTDPGS=0b000
-    .PWMEVT_E.value = 0x00000000,   // EVTEOEN=0, EVTEPOL=0, EVTESTRD=0, EVTESYNC=0, EVTESEL=0b000, EVTEPGS=0b000
-    .PWMEVT_F.value = 0x00000000    // EVTFOEN=0, EVTFPOL=0, EVTFSTRD=0, EVTFSYNC=0, EVTFSEL=0b000, EVTFPGS=0b000
+    .PCLKCON.value  = 0x00000000U,  // HRRDY=0, HRERR=0, LOCK=0, DIVSEL=0b00, MCLKSEL=0
+    .FSCL.value     = 0x00000000U,  // FSCL=0
+    .FSMINPER.value = 0x00000000U,  // FSMINPER=0
+    .MPHASE.value   = 0x00000000U,  // MPHASE=0
+    .MDC.value      = 0x00000000U,  // MDC=0
+    .MPER.value     = 0x00000000U,  // MPER=0
+    .LFSR.value     = 0x00000000U,  // LFSR=0
+    .CMBTRIG.value  = 0x00000000U,  // CTA1EN=0, CTA2EN=0, CTA3EN=0, CTA4EN=0, CTA5EN=0, CTA6EN=0, CTA7EN=0, CTA8EN=0, CTB1EN=0, CTB2EN=0, CTB3EN=0, CTB4EN=0, CTB5EN=0, CTB6EN=0, CTB7EN=0, CTB8EN=0
+    .LOGCON_A.value = 0x00000000U,  // PWMS1A=0b0000, PWMS2A=0b0000, S1APOL=0, S2APOL=0, PWMLFA=0b00, PWMLFAD=0b000
+    .LOGCON_B.value = 0x00000000U,  // PWMS1B=0b0000, PWMS2B=0b0000, S1BPOL=0, S2BPOL=0, PWMLFB=0b00, PWMLFBD=0b000
+    .LOGCON_C.value = 0x00000000U,  // PWMS1C=0b0000, PWMS2C=0b0000, S1CPOL=0, S2CPOL=0, PWMLFC=0b00, PWMLFCD=0b000
+    .LOGCON_D.value = 0x00000000U,  // PWMS1D=0b0000, PWMS2D=0b0000, S1DPOL=0, S2DPOL=0, PWMLFD=0b00, PWMLFDD=0b000
+    .LOGCON_E.value = 0x00000000U,  // PWMS1E=0b0000, PWMS2E=0b0000, S1EPOL=0, S2EPOL=0, PWMLFE=0b00, PWMLFED=0b000
+    .LOGCON_F.value = 0x00000000U,  // PWMS1F=0b0000, PWMS2F=0b0000, S1FPOL=0, S2FPOL=0, PWMLFF=0b00, PWMLFFD=0b000
+    .PWMEVT_A.value = 0x00000000U,  // EVTAOEN=0, EVTAPOL=0, EVTASTRD=0, EVTASYNC=0, EVTASEL=0b000, EVTAPGS=0b000
+    .PWMEVT_B.value = 0x00000000U,  // EVTBOEN=0, EVTBPOL=0, EVTBSTRD=0, EVTBSYNC=0, EVTBSEL=0b000, EVTBPGS=0b000
+    .PWMEVT_C.value = 0x00000000U,  // EVTCOEN=0, EVTCPOL=0, EVTCSTRD=0, EVTCSYNC=0, EVTCSEL=0b000, EVTCPGS=0b000
+    .PWMEVT_D.value = 0x00000000U,  // EVTDOEN=0, EVTDPOL=0, EVTDSTRD=0, EVTDSYNC=0, EVTDSEL=0b000, EVTDPGS=0b000
+    .PWMEVT_E.value = 0x00000000U,  // EVTEOEN=0, EVTEPOL=0, EVTESTRD=0, EVTESYNC=0, EVTESEL=0b000, EVTEPGS=0b000
+    .PWMEVT_F.value = 0x00000000U   // EVTFOEN=0, EVTFPOL=0, EVTFSTRD=0, EVTFSYNC=0, EVTFSEL=0b000, EVTFPGS=0b000
 };
 
 /*******************************************************************************
@@ -67,26 +67,26 @@ static const P33A_PWM_MODULE_t pwmConfigClear =
  ********************************************************************************/
 static const P33A_PWM_MODULE_t pwmConfigDefault = 
 { 
-    .PCLKCON.value  = 0x00000001,   // HRRDY=0, HRERR=0, LOCK=0, DIVSEL=0b00, MCLKSEL=1
-    .FSCL.value     = 0x00000000,   // FSCL=0
-    .FSMINPER.value = 0x00000000,   // FSMINPER=0
-    .MPHASE.value   = 0x00000000,   // MPHASE=0
-    .MDC.value      = 0x00000000,   // MDC=0
-    .MPER.value     = 0x00000000,   // MPER=0
-    .LFSR.value     = 0x00000000,   // LFSR=0
-    .CMBTRIG.value  = 0x00000000,   // CTA1EN=0, CTA2EN=0, CTA3EN=0, CTA4EN=0, CTA5EN=0, CTA6EN=0, CTA7EN=0, CTA8EN=0, CTB1EN=0, CTB2EN=0, CTB3EN=0, CTB4EN=0, CTB5EN=0, CTB6EN=0, CTB7EN=0, CTB8EN=0
-    .LOGCON_A.value = 0x00000000,   // PWMS1A=0b0000, PWMS2A=0b0000, S1APOL=0, S2APOL=0, PWMLFA=0b00, PWMLFAD=0b000
-    .LOGCON_B.value = 0x00000000,   // PWMS1B=0b0000, PWMS2B=0b0000, S1BPOL=0, S2BPOL=0, PWMLFB=0b00, PWMLFBD=0b000
-    .LOGCON_C.value = 0x00000000,   // PWMS1C=0b0000, PWMS2C=0b0000, S1CPOL=0, S2CPOL=0, PWMLFC=0b00, PWMLFCD=0b000
-    .LOGCON_D.value = 0x00000000,   // PWMS1D=0b0000, PWMS2D=0b0000, S1DPOL=0, S2DPOL=0, PWMLFD=0b00, PWMLFDD=0b000
-    .LOGCON_E.value = 0x00000000,   // PWMS1E=0b0000, PWMS2E=0b0000, S1EPOL=0, S2EPOL=0, PWMLFE=0b00, PWMLFED=0b000
-    .LOGCON_F.value = 0x00000000,   // PWMS1F=0b0000, PWMS2F=0b0000, S1FPOL=0, S2FPOL=0, PWMLFF=0b00, PWMLFFD=0b000
-    .PWMEVT_A.value = 0x00000000,   // EVTAOEN=0, EVTAPOL=0, EVTASTRD=0, EVTASYNC=0, EVTASEL=0b000, EVTAPGS=0b000
-    .PWMEVT_B.value = 0x00000000,   // EVTBOEN=0, EVTBPOL=0, EVTBSTRD=0, EVTBSYNC=0, EVTBSEL=0b000, EVTBPGS=0b000
-    .PWMEVT_C.value = 0x00000000,   // EVTCOEN=0, EVTCPOL=0, EVTCSTRD=0, EVTCSYNC=0, EVTCSEL=0b000, EVTCPGS=0b000
-    .PWMEVT_D.value = 0x00000000,   // EVTDOEN=0, EVTDPOL=0, EVTDSTRD=0, EVTDSYNC=0, EVTDSEL=0b000, EVTDPGS=0b000
-    .PWMEVT_E.value = 0x00000000,   // EVTEOEN=0, EVTEPOL=0, EVTESTRD=0, EVTESYNC=0, EVTESEL=0b000, EVTEPGS=0b000
-    .PWMEVT_F.value = 0x00000000    // EVTFOEN=0, EVTFPOL=0, EVTFSTRD=0, EVTFSYNC=0, EVTFSEL=0b000, EVTFPGS=0b000
+    .PCLKCON.value  = 0x00000001U,  // HRRDY=0, HRERR=0, LOCK=0, DIVSEL=0b00, MCLKSEL=1
+    .FSCL.value     = 0x00000000U,  // FSCL=0
+    .FSMINPER.value = 0x00000000U,  // FSMINPER=0
+    .MPHASE.value   = 0x00000000U,  // MPHASE=0
+    .MDC.value      = 0x00000000U,  // MDC=0
+    .MPER.value     = 0x00000000U,  // MPER=0
+    .LFSR.value     = 0x00000000U,  // LFSR=0
+    .CMBTRIG.value  = 0x00000000U,  // CTA1EN=0, CTA2EN=0, CTA3EN=0, CTA4EN=0, CTA5EN=0, CTA6EN=0, CTA7EN=0, CTA8EN=0, CTB1EN=0, CTB2EN=0, CTB3EN=0, CTB4EN=0, CTB5EN=0, CTB6EN=0, CTB7EN=0, CTB8EN=0
+    .LOGCON_A.value = 0x00000000U,  // PWMS1A=0b0000, PWMS2A=0b0000, S1APOL=0, S2APOL=0, PWMLFA=0b00, PWMLFAD=0b000
+    .LOGCON_B.value = 0x00000000U,  // PWMS1B=0b0000, PWMS2B=0b0000, S1BPOL=0, S2BPOL=0, PWMLFB=0b00, PWMLFBD=0b000
+    .LOGCON_C.value = 0x00000000U,  // PWMS1C=0b0000, PWMS2C=0b0000, S1CPOL=0, S2CPOL=0, PWMLFC=0b00, PWMLFCD=0b000
+    .LOGCON_D.value = 0x00000000U,  // PWMS1D=0b0000, PWMS2D=0b0000, S1DPOL=0, S2DPOL=0, PWMLFD=0b00, PWMLFDD=0b000
+    .LOGCON_E.value = 0x00000000U,  // PWMS1E=0b0000, PWMS2E=0b0000, S1EPOL=0, S2EPOL=0, PWMLFE=0b00, PWMLFED=0b000
+    .LOGCON_F.value = 0x00000000U,  // PWMS1F=0b0000, PWMS2F=0b0000, S1FPOL=0, S2FPOL=0, PWMLFF=0b00, PWMLFFD=0b000
+    .PWMEVT_A.value = 0x00000000U,  // EVTAOEN=0, EVTAPOL=0, EVTASTRD=0, EVTASYNC=0, EVTASEL=0b000, EVTAPGS=0b000
+    .PWMEVT_B.value = 0x00000000U,  // EVTBOEN=0, EVTBPOL=0, EVTBSTRD=0, EVTBSYNC=0, EVTBSEL=0b000, EVTBPGS=0b000
+    .PWMEVT_C.value = 0x00000000U,  // EVTCOEN=0, EVTCPOL=0, EVTCSTRD=0, EVTCSYNC=0, EVTCSEL=0b000, EVTCPGS=0b000
+    .PWMEVT_D.value = 0x00000000U,  // EVTDOEN=0, EVTDPOL=0, EVTDSTRD=0, EVTDSYNC=0, EVTDSEL=0b000, EVTDPGS=0b000
+    .PWMEVT_E.value = 0x00000000U,  // EVTEOEN=0, EVTEPOL=0, EVTESTRD=0, EVTESYNC=0, EVTESEL=0b000, EVTEPGS=0b000
+    .PWMEVT_F.value = 0x00000000U   // EVTFOEN=0, EVTFPOL=0, EVTFSTRD=0, EVTFSYNC=0, EVTFSEL=0b000, EVTFPGS=0b000
 };
 
 /* ********************************************************************************************* * 
@@ -107,24 +107,46 @@ static const P33A_PWM_MODULE_t pwmConfigDefault =
  ********************************************************************************/
 static const P33A_PWM_INSTANCE_t pgConfigClear = 
 {
-    .PGxCON.value = 0x00000000,     // ON=0, TRGCNT=0b000, HREN=0, CLKSEL=b00, MODSEL=0b000, MDCSEL=0, MPERSEL=0, MPHSEL=0, MSTEN=0, UPDMOD=0b000, TRGMOD=0, SOCS=0b0000
-    .PGxSTAT.value = 0x00000000,    // SEVT=0, FLTEVT=0, CLEVT=0, FFEVT=0, SACT=0, FLTACT=0, CLACT=0, FFACT=0, TRSET=0, TRCLR=0, CAP=0, UPDATE=0, UPDREQ=0, STEER=0, CAHALF=0, TRIG=0
-    .PGxIOCON.value = 0x00000000,   // CLMOD=0, SWAP=0, OVRENH=0, OVRENL=0, OVRDAT=0, OSYNC=0b00, FLTDAT=0, CLDAT=0, FFDAT=0, DBDAT=0, CAPSRC=0b000, DTCMPSEL=0, PMOD=0b00, PENH=0, PENL=0, POLH=0, POLL=0
-    .PGxEVT.value = 0x00000000,     // ADTR1PS=0b00000, ADTR1EN3=0, ADTR1EN2=0, ADTR1EN1=0, UPDTRG=0b00, PGTRGSEL=0b000, FLTIEN=0, CLIEN=0, FFIEN=0, SIEN=0, IEVTSEL=0b00, ADTR2EN3=0, ADTR2EN2=0, ADTR2EN1=0, ADTR1OFS=0b00000
-    .PGxFPCI.value = 0x00000000,    // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxCLPCI.value = 0x00000000,   // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxFFPCI.value = 0x00000000,   // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxSPCI.value = 0x00000000,    // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxLEB.value = 0x00000000,     // LEB=0, PWMPCI=0b000, PHR=0, PHF=0, PLR=0, PLF=0, 
-    .PGxPHASE.value = 0x00000000,   // PGxPHASE=0
-    .PGxDC.value = 0x00000000,      // PGxDC=0
-    .PGxDCA.value = 0x00000000,     // PGxDCA=0
-    .PGxPER.value = 0x00000000,     // PGxPER=0
-    .PGxTRIGA.value = 0x00000000,   // PGxTRIGA=0
-    .PGxTRIGB.value = 0x00000000,   // PGxTRIGB=0
-    .PGxTRIGC.value = 0x00000000,   // PGxTRIGC=0
-    .PGxDT.value = 0x00000000,      // DTL=0, DTH=0
-    .PGxCAP.value = 0x00000000      // CAP=0
+    .PGxCON.value    = 0x00000000U, // ON=0, TRGCNT=0b000, HREN=0, CLKSEL=b00, MODSEL=0b000, MDCSEL=0, MPERSEL=0, MPHSEL=0, MSTEN=0, UPDMOD=0b000, TRGMOD=0, SOCS=0b0000
+    .PGxSTAT.value   = 0x00000000U, // SEVT=0, FLTEVT=0, CLEVT=0, FFEVT=0, SACT=0, FLTACT=0, CLACT=0, FFACT=0, TRSET=0, TRCLR=0, CAP=0, UPDATE=0, UPDREQ=0, STEER=0, CAHALF=0, TRIG=0
+#if defined (__P33A_PERSEUS__)
+    .PGxIOCON.value  = 0x00000000U, // CLMOD=0, SWAP=0, OVRENH=0, OVRENL=0, OVRDAT=0, OSYNC=0b00, FLTDAT=0, CLDAT=0, FFDAT=0, DBDAT=0, CAPSRC=0b000, DTCMPSEL=0, PMOD=0b00, PENH=0, PENL=0, POLH=0, POLL=0
+    .PGxEVT.value    = 0x00000000U, // ADTR1PS=0b00000, ADTR1EN3=0, ADTR1EN2=0, ADTR1EN1=0, UPDTRG=0b00, PGTRGSEL=0b000, FLTIEN=0, CLIEN=0, FFIEN=0, SIEN=0, IEVTSEL=0b00, ADTR2EN3=0, ADTR2EN2=0, ADTR2EN1=0, ADTR1OFS=0b00000
+    .PGxFPCI.value   = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+    .PGxCLPCI.value  = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+    .PGxFFPCI.value  = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+    .PGxSPCI.value   = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+#elif defined (__P33A_PEGASUS__)
+    .PGxIOCON1.value = 0x00000000U,  // CAPEN=0, CAPSRC=0b000, CAPTREN=0, CAPTRSEL=0b00, SWAP=0, FORCEON=0, PPSEN=0, DTCMPSEL=0, PMOD=0b00, PENH=0, PENL=0, POLH=0, POLL=0
+    .PGxIOCON2.value = 0x00003000U,  // CLMOD=0, OVRENH=0, OVRENL=0, OVRDAT=0, OSYNC=0b00, FLT2DAT=0b00, FLT1DAT=0b00, CLDAT=0b00, FFDAT=0b00, DBDAT=0b00
+    .PGxEVT1.value   = 0x00000000U,  // FLT2IEN=0, FLT1IEN=0, CLIEN=0, FFIEN=0, SIEN=0, IEVTSEL=0b00, PWMPCI=0b000, UPDTRG=0b00, PGTRGSEL=0b000, DACTREN2=0, DACTREN1=0, ADTR1OFS=0b00000, ADTR1PS=0b00000, ADTR1EN3=0, ADTR1EN2=0, ADTR1EN1=0
+    .PGxEVT2.value   = 0x00000000U,  // CAPTROFS=0b00000, CAPTRPS=0b00000, ADTR2OFS=0b00000, ADTR2PS=0b00000, ADTR2EN3=0, ADTR2EN2=0, ADTR2EN1=0
+    .PGxF1PCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxF1PCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxF2PCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxF2PCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxCLPCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxCLPCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxFFPCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxFFPCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxSPCI1.value  = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxSPCI2.value  = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+#else
+    #pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
+    .PGxLEB.value   = 0x00000000U,  // LEB=0, PWMPCI=0b000, PHR=0, PHF=0, PLR=0, PLF=0, 
+    .PGxPHASE.value = 0x00000000U,  // PGxPHASE=0
+    .PGxDC.value    = 0x00000000U,  // PGxDC=0
+    .PGxDCA.value   = 0x00000000U,  // PGxDCA=0
+    .PGxPER.value   = 0x00000000U,  // PGxPER=0
+    .PGxTRIGA.value = 0x00000000U,  // CAHALF=0, TRIGA=0
+    .PGxTRIGB.value = 0x00000000U,  // CAHALF=0, TRIGB=0
+    .PGxTRIGC.value = 0x00000000U,  // CAHALF=0, TRIGC=0
+    .PGxTRIGD.value = 0x00000000U,  // CAHALF=0, TRIGD=0
+    .PGxTRIGE.value = 0x00000000U,  // CAHALF=0, TRIGE=0
+    .PGxTRIGF.value = 0x000FFFFFU,  // CAHALF=0, TRIGF=0x000FFFFFU
+    .PGxDT.value    = 0x00000000U,  // DTL=0, DTH=0
+    .PGxCAP.value   = 0x00000000U   // CAP=0
 };
 
 /*********************************************************************************
@@ -141,24 +163,46 @@ static const P33A_PWM_INSTANCE_t pgConfigClear =
  ********************************************************************************/
 static const P33A_PWM_INSTANCE_t pgConfigComplementary = 
 {
-    .PGxCON.value   = 0x00000008,   // ON=0, TRGCNT=0b000, HREN=0, CLKSEL=b00, MODSEL=0b000, MDCSEL=0, MPERSEL=0, MPHSEL=0, MSTEN=0, UPDMOD=0b000, TRGMOD=0, SOCS=0b0000
-    .PGxSTAT.value  = 0x00000000,   // SEVT=0, FLTEVT=0, CLEVT=0, FFEVT=0, SACT=0, FLTACT=0, CLACT=0, FFACT=0, TRSET=0, TRCLR=0, CAP=0, UPDATE=0, UPDREQ=0, STEER=0, CAHALF=0, TRIG=0
-    .PGxIOCON.value = 0x000C3000,   // CLMOD=0, SWAP=0, OVRENH=0, OVRENL=0, OVRDAT=0, OSYNC=0b00, FLTDAT=0, CLDAT=0, FFDAT=0, DBDAT=0, CAPSRC=0b000, DTCMPSEL=0, PMOD=0b00, PENH=0, PENL=0, POLH=0, POLL=0
-    .PGxEVT.value   = 0x00000000,   // ADTR1PS=0b00000, ADTR1EN3=0, ADTR1EN2=0, ADTR1EN1=0, UPDTRG=0b00, PGTRGSEL=0b000, FLTIEN=0, CLIEN=0, FFIEN=0, SIEN=0, IEVTSEL=0b00, ADTR2EN3=0, ADTR2EN2=0, ADTR2EN1=0, ADTR1OFS=0b00000
-    .PGxFPCI.value  = 0x00000000,   // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxCLPCI.value = 0x00000000,   // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxFFPCI.value = 0x00000000,   // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxSPCI.value  = 0x00000000,   // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
-    .PGxLEB.value   = 0x00000000,   // LEB=0, PWMPCI=0b000, PHR=0, PHF=0, PLR=0, PLF=0, 
-    .PGxPHASE.value = 0x00000000,   // PGxPHASE=0
-    .PGxDC.value    = 0x00000000,   // PGxDC=0
-    .PGxDCA.value   = 0x00000000,   // PGxDCA=0
-    .PGxPER.value   = 0x00000000,   // PGxPER=0
-    .PGxTRIGA.value = 0x00000000,   // PGxTRIGA=0
-    .PGxTRIGB.value = 0x00000000,   // PGxTRIGB=0
-    .PGxTRIGC.value = 0x00000000,   // PGxTRIGC=0
-    .PGxDT.value    = 0x00000000,   // DTL=0, DTH=0
-    .PGxCAP.value   = 0x00000000    // CAP=0
+    .PGxCON.value    = 0x00000008U, // ON=0, TRGCNT=0b000, HREN=0, CLKSEL=b00, MODSEL=0b000, MDCSEL=0, MPERSEL=0, MPHSEL=0, MSTEN=0, UPDMOD=0b000, TRGMOD=0, SOCS=0b0000
+    .PGxSTAT.value   = 0x00000000U, // SEVT=0, FLT2EVT=0, FLT1EVT=0, CLEVT=0, FFEVT=0, CAPTR=0, SACT=0, FLT2ACT=0, FLT1ACT=0, CLACT=0, FFACT=0, TRSET=0, TRCLR=0, CAP=0, UPDATE=0, UPDREQ=0, STEER=0, CAHALF=0, TRIG=0
+#if defined (__P33A_PERSEUS__)
+    .PGxIOCON.value  = 0x000C3000U, // CLMOD=0, SWAP=0, OVRENH=0, OVRENL=0, OVRDAT=0, OSYNC=0b00, FLTDAT=0, CLDAT=0, FFDAT=0, DBDAT=0, CAPSRC=0b000, DTCMPSEL=0, PMOD=0b00, PENH=0, PENL=0, POLH=0, POLL=0
+    .PGxEVT.value    = 0x00000000U, // ADTR1PS=0b00000, ADTR1EN3=0, ADTR1EN2=0, ADTR1EN1=0, UPDTRG=0b00, PGTRGSEL=0b000, FLTIEN=0, CLIEN=0, FFIEN=0, SIEN=0, IEVTSEL=0b00, ADTR2EN3=0, ADTR2EN2=0, ADTR2EN1=0, ADTR1OFS=0b00000
+    .PGxFPCI.value   = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+    .PGxCLPCI.value  = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+    .PGxFFPCI.value  = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+    .PGxSPCI.value   = 0x00000000U, // TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, SWTERM=0, PSYNC=0, PPS=0, PSS=0b00000, BPEN=0, BPSEL=0b000, ACP0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0, TQSS=0b000
+#elif defined (__P33A_PEGASUS__)
+    .PGxIOCON1.value = 0x00000000U,  // CAPEN=0, CAPSRC=0b000, CAPTREN=0, CAPTRSEL=0b00, SWAP=0, FORCEON=0, PPSEN=0, DTCMPSEL=0, PMOD=0b00, PENH=0, PENL=0, POLH=0, POLL=0
+    .PGxIOCON2.value = 0x00003000U,  // CLMOD=0, OVRENH=0, OVRENL=0, OVRDAT=0, OSYNC=0b00, FLT2DAT=0b00, FLT1DAT=0b00, CLDAT=0b00, FFDAT=0b00, DBDAT=0b00
+    .PGxEVT1.value   = 0x00000000U,  // FLT2IEN=0, FLT1IEN=0, CLIEN=0, FFIEN=0, SIEN=0, IEVTSEL=0b00, PWMPCI=0b000, UPDTRG=0b00, PGTRGSEL=0b000, DACTREN2=0, DACTREN1=0, ADTR1OFS=0b00000, ADTR1PS=0b00000, ADTR1EN3=0, ADTR1EN2=0, ADTR1EN1=0
+    .PGxEVT2.value   = 0x00000000U,  // CAPTROFS=0b00000, CAPTRPS=0b00000, ADTR2OFS=0b00000, ADTR2PS=0b00000, ADTR2EN3=0, ADTR2EN2=0, ADTR2EN1=0
+    .PGxF1PCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxF1PCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxF2PCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxF2PCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxCLPCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxCLPCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxFFPCI1.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxFFPCI2.value = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxSPCI1.value  = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+    .PGxSPCI2.value  = 0x00000000U,  // BPEN=0, SWTERM=0b000, PSYNC=0, PPS=0, TERMPS=0, ACP=0b000, SWPCI=0, SWPCIM=0b00, LATMOD=0, TQPS=0b000, TQSS=0b000, TSYNCDIS=0, TERM=0b000, AQPS=0, AQSS=0b000, BPSEL=0b00000000
+#else
+    #pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
+    .PGxLEB.value   = 0x00000000U,  // LEB=0, PWMPCI=0b000, PHR=0, PHF=0, PLR=0, PLF=0, 
+    .PGxPHASE.value = 0x00000000U,  // PGxPHASE=0
+    .PGxDC.value    = 0x00000000U,  // PGxDC=0
+    .PGxDCA.value   = 0x00000000U,  // PGxDCA=0
+    .PGxPER.value   = 0x00000000U,  // PGxPER=0
+    .PGxTRIGA.value = 0x00000000U,  // CAHALF=0, TRIGA=0
+    .PGxTRIGB.value = 0x00000000U,  // CAHALF=0, TRIGB=0
+    .PGxTRIGC.value = 0x00000000U,  // CAHALF=0, TRIGC=0
+    .PGxTRIGD.value = 0x00000000U,  // CAHALF=0, TRIGD=0
+    .PGxTRIGE.value = 0x00000000U,  // CAHALF=0, TRIGE=0
+    .PGxTRIGF.value = 0x000FFFFFU,  // CAHALF=0, TRIGF=0x000FFFFFU
+    .PGxDT.value    = 0x00000000U,  // DTL=0, DTH=0
+    .PGxCAP.value   = 0x00000000U   // CAP=0
 };
 
 
@@ -184,13 +228,14 @@ static const P33A_PWM_INSTANCE_t pgConfigComplementary =
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_PwmModule_PowerOn(void) 
+#if defined (__P33A_PERSEUS__)
+static inline int p33_PwmModule_PowerOn(void) 
 {
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
     #ifdef PMD1
-    PMD4bits.PWMMD = 0; // Enable power to PWM peripheral
+    _PWMMD = 0; // Enable power to PWM peripheral
     #endif
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 1; // Lock PMD registers
@@ -198,7 +243,33 @@ static inline uint32_t p33_PwmModule_PowerOn(void)
 
     return (1-PMD4bits.PWMMD);
 }
+#elif defined (__P33A_PEGASUS__)
+static inline int p33_PwmModule_PowerOn(uint32_t pwmInstance) 
+{
+    int retval = 1U;
+    
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
+    #endif
+    switch (pwmInstance)
+    {
+        #ifdef _PWM1MD
+        case 1: _PWM1MD = 0; break;
+        #endif
+        #ifdef _PWM2MD
+        case 2: _PWM2MD = 0; break;
+        #endif
+        default: retval = 0;        // return error
+    }
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 1; // Lock PMD registers
+    #endif
 
+    return (retval);
+}
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
 /*********************************************************************************
  * @ingroup p33a-pral-pwm-module-methods
  * @brief   Disables power to PWM peripheral
@@ -216,13 +287,14 @@ static inline uint32_t p33_PwmModule_PowerOn(void)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_PwmModule_PowerOff(void) 
+#if defined (__P33A_PERSEUS__)
+static inline int p33_PwmModule_PowerOff(void) 
 {
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
     #ifdef PMD1
-    PMD4bits.PWMMD = 1; // Disable power to PWM peripheral
+    _PWMMD = 1; // Disable power to PWM peripheral
     #endif
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 1; // Lock PMD registers
@@ -230,7 +302,33 @@ static inline uint32_t p33_PwmModule_PowerOff(void)
 
     return (1-PMD4bits.PWMMD);
 }
+#elif defined (__P33A_PEGASUS__)
+static inline int p33_PwmModule_PowerOff(uint32_t pwmInstance) 
+{
+    int retval = 1U;
+    
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
+    #endif
+    switch (pwmInstance)
+    {
+        #ifdef _PWM1MD
+        case 1: _PWM1MD = 1; break;
+        #endif
+        #ifdef _PWM2MD
+        case 2: _PWM2MD = 1; break;
+        #endif
+        default: retval = 0;        // return error
+    }
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 1; // Lock PMD registers
+    #endif
 
+    return (retval);
+}
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
 /*********************************************************************************
  * @ingroup p33a-pral-pwm-module-methods
  * @brief   Initializes the PWM base module by resetting all its registers to default
@@ -302,9 +400,9 @@ static inline uint32_t p33_PwmModule_PowerOff(void)
  *  for details)
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmModule_SetConfig(P33A_PWM_MODULE_t pwmConfig)
+static inline int p33_PwmModule_SetConfig(P33A_PWM_MODULE_t pwmConfig)
 {
-    int retval=1;
+    int retval = 1U;
 
     // Set pointer to memory address of desired PWM instance
     volatile P33A_PWM_MODULE_t* pwm = p33_PwmModule_GetHandle();
@@ -313,7 +411,6 @@ static inline uint32_t p33_PwmModule_SetConfig(P33A_PWM_MODULE_t pwmConfig)
     return(retval);
     
 }
-
 
 /*********************************************************************************
  * @ingroup p33a-pral-pwm-module-methods
@@ -334,13 +431,6 @@ static inline uint32_t p33_PwmModule_SetConfig(P33A_PWM_MODULE_t pwmConfig)
  * 
  *********************************************************************************/
 #define p33_PwmModule_Dispose()    p33_PwmModule_SetConfig(pwmConfigClear)
-//{
-//    int retval=1;
-//    
-//    retval = p33_PwmModule_SetConfig(pwmConfigClear);
-//    
-//    return(retval);
-//}
 
 /* ============================================================================== */
 /* ============================================================================== */
@@ -385,16 +475,16 @@ static inline P33A_PWM_INSTANCE_t p33_PwmInstance_GetConfig(uint32_t pgInstance)
  *     P33A_PWM_INSTANCE_t to the given PWM generator peripheral instance (e.g. PG2). 
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_SetConfig(uint32_t pgInstance, P33A_PWM_INSTANCE_t pgConfig)
+static inline int p33_PwmInstance_SetConfig(uint32_t pgInstance, P33A_PWM_INSTANCE_t pgConfig)
 {
-    int retval=1;
+    int retval = 1U;
 
     if (p33_PwmInstance_Exists(pgInstance))
     {
         // Set pointer to memory address of desired PWM instance
         volatile P33A_PWM_INSTANCE_t* pg = p33_PwmInstance_GetHandle(pgInstance);
         if (pg == NULL) return(0); // return error
-
+        
         *pg = pgConfig;
     }
     else { retval = 0; }
@@ -417,15 +507,15 @@ static inline uint32_t p33_PwmInstance_SetConfig(uint32_t pgInstance, P33A_PWM_I
  *     generator 
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_Enable(uint32_t pgInstance)
+static inline int p33_PwmInstance_Enable(uint32_t pgInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
         // Capture pointer to memory address of desired PWM instance
         volatile P33A_PWM_INSTANCE_t* pg = p33_PwmInstance_GetHandle(pgInstance);
-
+#if defined (__P33A_PERSEUS__)
         // Set PWM generator override bits to prevent signals being generated outside the device
         pg->PGxIOCON.bits.OVRENH = 1;
         pg->PGxIOCON.bits.OVRENL = 1;
@@ -433,7 +523,17 @@ static inline uint32_t p33_PwmInstance_Enable(uint32_t pgInstance)
         // Assign GPIO ownership to I/O module control 
         pg->PGxIOCON.bits.PENH = 0;
         pg->PGxIOCON.bits.PENL = 0;
+#elif defined (__P33A_PEGASUS__)
+        // Set PWM generator override bits to prevent signals being generated outside the device
+        pg->PGxIOCON2.bits.OVRENH = 1;
+        pg->PGxIOCON2.bits.OVRENL = 1;
 
+        // Assign GPIO ownership to I/O module control 
+        pg->PGxIOCON1.bits.PENH = 0;
+        pg->PGxIOCON1.bits.PENL = 0;
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
         // Turn on the PWM generator
         pg->PGxCON.bits.ON = 1;
 
@@ -441,7 +541,7 @@ static inline uint32_t p33_PwmInstance_Enable(uint32_t pgInstance)
         pg->PGxSTAT.bits.UPDREQ = 1;
 
         // If high resolution mode is enabled, check if clock has locked in without errors
-        #ifndef __P33AK1__
+        #ifdef __P33A_FEP__
         
         uint32_t timeout=0;
 
@@ -456,10 +556,17 @@ static inline uint32_t p33_PwmInstance_Enable(uint32_t pgInstance)
         }
         #endif
 
+#if defined (__P33A_PERSEUS__)
         // Assign GPIO ownership to given PWM generator 
         pg->PGxIOCON.bits.PENH = 1;
         pg->PGxIOCON.bits.PENL = 1;
-    
+#elif defined (__P33A_PEGASUS__)
+        // Assign GPIO ownership to given PWM generator 
+        pg->PGxIOCON1.bits.PENH = 1;
+        pg->PGxIOCON1.bits.PENL = 1;
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
     }
     else { retval = 0; }
     
@@ -479,15 +586,15 @@ static inline uint32_t p33_PwmInstance_Enable(uint32_t pgInstance)
  *  PWM output pins in a safe state.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_Disable(uint32_t pgInstance)
+static inline int p33_PwmInstance_Disable(uint32_t pgInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
         // Capture pointer to memory address of desired PWM instance
         volatile P33A_PWM_INSTANCE_t* pg = p33_PwmInstance_GetHandle(pgInstance);
-
+#if defined (__P33A_PERSEUS__)
         // Set PWM generator override bits to prevent signals being generated outside the device
         pg->PGxIOCON.bits.OVRENH = 1;
         pg->PGxIOCON.bits.OVRENL = 1;
@@ -495,7 +602,17 @@ static inline uint32_t p33_PwmInstance_Disable(uint32_t pgInstance)
         // Assign GPIO ownership to I/O module control 
         pg->PGxIOCON.bits.PENH = 0;
         pg->PGxIOCON.bits.PENL = 0;
+#elif defined (__P33A_PEGASUS__)
+        // Set PWM generator override bits to prevent signals being generated outside the device
+        pg->PGxIOCON2.bits.OVRENH = 1;
+        pg->PGxIOCON2.bits.OVRENL = 1;
 
+        // Assign GPIO ownership to I/O module control 
+        pg->PGxIOCON1.bits.PENH = 0;
+        pg->PGxIOCON1.bits.PENL = 0;
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif   
         // Turn on the PWM generator
         pg->PGxCON.bits.ON = 0;
     }
@@ -519,9 +636,9 @@ static inline uint32_t p33_PwmInstance_Disable(uint32_t pgInstance)
  *     values.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_Initialize(uint32_t pgInstance)
+static inline int p33_PwmInstance_Initialize(uint32_t pgInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
@@ -562,9 +679,9 @@ static inline uint32_t p33_PwmInstance_Initialize(uint32_t pgInstance)
  *     its Special Function Registers (SFR) to their RESET default values.
  * 
  * ********************************************************************************/
-static inline uint32_t p33_PwmInstance_Dispose(uint32_t pgInstance)
+static inline int p33_PwmInstance_Dispose(uint32_t pgInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
@@ -589,18 +706,25 @@ static inline uint32_t p33_PwmInstance_Dispose(uint32_t pgInstance)
  *     occurs synchronously to the PWM period. 
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_Resume(uint32_t pgInstance)
+static inline int p33_PwmInstance_Resume(uint32_t pgInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
         // Capture pointer to memory address of desired PWM instance
         volatile P33A_PWM_INSTANCE_t* pg = p33_PwmInstance_GetHandle(pgInstance);
-
+#if defined (__P33A_PERSEUS__)
         // Set PWM generator override bits to prevent signals being generated outside the device
         pg->PGxIOCON.bits.OVRENH = 0;
         pg->PGxIOCON.bits.OVRENL = 0;
+#elif defined (__P33A_PEGASUS__)
+        // Set PWM generator override bits to prevent signals being generated outside the device
+        pg->PGxIOCON2.bits.OVRENH = 0;
+        pg->PGxIOCON2.bits.OVRENL = 0;
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
     }
     else { retval = 0; }
     
@@ -621,18 +745,25 @@ static inline uint32_t p33_PwmInstance_Resume(uint32_t pgInstance)
  *     occurs synchronously to the PWM period. 
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_Suspend(uint32_t pgInstance)
+static inline int p33_PwmInstance_Suspend(uint32_t pgInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
         // Capture pointer to memory address of desired PWM instance
         volatile P33A_PWM_INSTANCE_t* pg = p33_PwmInstance_GetHandle(pgInstance);
-
+#if defined (__P33A_PERSEUS__)
         // Set PWM generator override bits to prevent signals being generated outside the device
         pg->PGxIOCON.bits.OVRENH = 1;
         pg->PGxIOCON.bits.OVRENL = 1;
+#elif defined (__P33A_PEGASUS__)
+        // Set PWM generator override bits to prevent signals being generated outside the device
+        pg->PGxIOCON2.bits.OVRENH = 1;
+        pg->PGxIOCON2.bits.OVRENL = 1;
+#else
+#pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
     }
     else { retval = 0; }
     
@@ -653,9 +784,9 @@ static inline uint32_t p33_PwmInstance_Suspend(uint32_t pgInstance)
  *     of the specified PWM generator.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_SetPeriod(uint32_t pgInstance, uint32_t period)
+static inline int p33_PwmInstance_SetPeriod(uint32_t pgInstance, uint32_t period)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
@@ -684,9 +815,9 @@ static inline uint32_t p33_PwmInstance_SetPeriod(uint32_t pgInstance, uint32_t p
  *     of the specified PWM generator.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_SetDutyCycle(uint32_t pgInstance, uint32_t duty)
+static inline int p33_PwmInstance_SetDutyCycle(uint32_t pgInstance, uint32_t duty)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
@@ -716,9 +847,9 @@ static inline uint32_t p33_PwmInstance_SetDutyCycle(uint32_t pgInstance, uint32_
  *     of the specified PWM generator.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_SetDeadTimes(uint32_t pgInstance, uint32_t deadTimeRising, uint32_t deadTimeFalling)
+static inline int p33_PwmInstance_SetDeadTimes(uint32_t pgInstance, uint32_t deadTimeRising, uint32_t deadTimeFalling)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_PwmInstance_Exists(pgInstance))
     {
@@ -748,9 +879,9 @@ static inline uint32_t p33_PwmInstance_SetDeadTimes(uint32_t pgInstance, uint32_
  * instance start address, this function returns '0'.
  * 
  *********************************************************************************/
-static inline uint32_t p33_PwmInstance_GetInstance(P33A_PWM_INSTANCE_t* pg)
+static inline int p33_PwmInstance_GetInstance(volatile P33A_PWM_INSTANCE_t* pg)
 {
-    int retval=1;
+    int retval = 1U;
 
 	if(pg == NULL) return(0); // NULL pointer protection
 
@@ -762,148 +893,6 @@ static inline uint32_t p33_PwmInstance_GetInstance(P33A_PWM_INSTANCE_t* pg)
         return(0); // PWM generator not member of a valid group 
 
     return(retval);
-}
-
-/*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
- * @brief   Get the PWM generator group
- * @param   pg  Pointer to PWM generator peripheral instance register set of type P33A_PWM_GENERATOR_t
- * @return  0 = error, PWM generator group not found
- * @return  1 = PWM generator is in group #1
- * @return  2 = PWM generator is in group #2
- *  
- * @details
- * This function identify the group to which the PWM generator instance belongs
- * (1 = [PG1-PG4], 2 = [PG5-PG8]) and verifies if the PWMgenerator group 
- * is valid and available. If no group is found, the function returns '0'
- *********************************************************************************/
-static inline uint32_t p33_PwmInstance_GetGroup(P33A_PWM_INSTANCE_t* pg)
-{
-    int retval=1;
-
-	if(pg == NULL) return(0); // NULL pointer protection
-
-    // Get group of PWM generator
-    uint32_t pgInstance = p33_PwmInstance_GetInstance(pg);
-    
-    // Verify PWM generator group is valid and available
-    if (pgInstance > p33_PwmInstances)
-        return(0); // PWM generator not member of a valid group 
-    else if (pgInstance > 4)
-        retval = 2; // PWM generator is member of group #2 [PG5-PG8]
-    else
-        retval = 1; // PWM generator is member of group #1 [PG1-PG4]
-
-    return(retval);
-}
-
-/*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
- * @brief   Sets the synchronization triggers of two PWM generators, of which the Mother PWM generator is the trigger provider and the Child PWM generator is the synchronization trigger receiver.
- * @param   pgHandleMother Pointer to PWM generator object of type P33A_PWM_GENERATOR_t of triggering PWM generator (sync trigger provider)
- * @param   pgMotherTriggerOutput Trigger output selection of type unsigned integer of Sync Trigger Provider of the selected PWM generator instance
- *              0 = EOC/SOC
- *              1 = PGxTRIGA
- *              2 = PGxTRIGB
- *              3 = PGxTRIGC
- * @param   pgHandleChild  Pointer to PWM generator object of type P33A_PWM_GENERATOR_t of triggered PWM generator (sync trigger receiver)
- * @param   ChildImmediateUpdate 
- *              true = synchronization trigger synchronizes Child PWM generator at trigger edge
- *              false = synchronization trigger synchronizes Child PWM generator at EOC/SOC
- * @return  0 = failure, PWM generator synchronization was not successful
- * @return  1 = success, PWM generator synchronization was successful
- * 
- * @details
- *      This function sets the synchronization triggers of two PWM generators, 
- *      of which the Mother PWM generator is the trigger provider and the Child
- *      PWM generator is the synchronization trigger receiver.
- * 
- *      The Mother PWM generator is configured to broadcast its UPDATE bit and
- *      provides one of four, selectable synchronization trigger outputs (EOC/SOC, 
- *      PGxTRIGA, PGxTRIGB or PGxTRIGC). The Mother PWM generator can be 
- *      independent or being triggered by another PWM generator.
- * 
- *      The Child PWM generator is configured to trigger on the event generated
- *      by the Mother PWM generator as configured above. The optional selection
- *      of immediate synchronization or synchronization of the SOC event is set 
- *      by parameter ChildImmediateUpdate.
- * 
- *********************************************************************************/
-static inline uint32_t p33_PwmInstance_SyncGenerators(P33A_PWM_INSTANCE_t* pgHandleMother, 
-                    uint32_t pgMotherTriggerOutput, 
-                    P33A_PWM_INSTANCE_t* pgHandleChild, bool ChildImmediateUpdate
-    )
-{
-    int retval=1;
-    uint32_t pgInstance;
-    
-    // Null-pointer protection
-    if ((pgHandleMother == NULL) || (pgHandleChild == NULL))
-        return(0);
-    
-    // Capture PWM generator instances and groups for given handles
-    uint32_t pgMotherInstance = p33_PwmInstance_GetInstance(pgHandleMother);
-    uint32_t pgMotherGroup = p33_PwmInstance_GetGroup(pgHandleMother);
-    uint32_t pgChildGroup = p33_PwmInstance_GetGroup(pgHandleChild);
-    
-    // Enable update trigger broadcast in Mother PWM
-    // PWM generator broadcasts software set/clear of the UPDREQ status bit and EOC signal
-    pgHandleMother->PGxCON.bits.MSTEN = 1;  
-
-    // PWM Generator Trigger Output Selection
-    // 0b011 = PGxTRIGC compare event is the PWM Generator trigger
-    // 0b010 = PGxTRIGB compare event is the PWM Generator trigger
-    // 0b001 = PGxTRIGA compare event is the PWM Generator trigger
-    // 0b000 = EOC event is the PWM Generator trigger
-    pgHandleMother->PGxEVT.bits.PGTRGSEL = (pgMotherTriggerOutput & 0x0003);  
-
-    // Configure child PWM in slaved mode, incorporating immediate of EOC selection
-    pgHandleChild->PGxCON.bits.UPDMOD = (0b010 | ChildImmediateUpdate); // Slaved SOC update 
-    pgHandleChild->PGxCON.bits.TRGMOD = 1;     // PWM Generator operates in Retriggerable mode
-    pgHandleChild->PGxEVT.bits.UPDTRG = 0b00;  // Timing register updates triggered through UPDREQ bit (PGxSTAT[3])
-    pgHandleChild->PGxCON.bits.MODSEL = 0b000; // Independent Edge PWM mode;
-    
-    /* Set sync trigger input to Child generator
-    
-    SOCS[3:0]: Start-of-Cycle Selection bits(1,2,3)
-    1111 = TRIG bit or PCI Sync function only (no hardware trigger source is selected)
-    1110-0101 = Reserved
-    0100 = Trigger output selected by PG4 or PG8 PGTRGSEL[2:0] bits (PGxEVTL[2:0])
-    0011 = Trigger output selected by PG3 or PG7 PGTRGSEL[2:0] bits (PGxEVTL[2:0])
-    0010 = Trigger output selected by PG2 or PG6 PGTRGSEL[2:0] bits (PGxEVTL[2:0])
-    0001 = Trigger output selected by PG1 or PG5 PGTRGSEL[2:0] bits (PGxEVTL[2:0])
-    0000 = Local EOC ? PWM Generator is self-triggered
-    
-    */
-    
-   if (pgMotherGroup == pgChildGroup)
-   { 
-       // If both PWM generators are member of the same group, 
-       // direct synchronization can be used
-       
-       if (pgMotherGroup == 1)
-           pgHandleChild->PGxCON.bits.SOCS = pgMotherInstance;
-       else if (pgMotherGroup == 2)
-           pgHandleChild->PGxCON.bits.SOCS = (pgMotherInstance - 4);
-       else
-           return(0); // Exit if PWM generator group is out of range
-       
-   }
-   else
-   {
-        // Synchronization across PWM generator groups need to be routed 
-        // through the PCI Sync function 
-        
-        pgInstance = p33_PwmInstance_GetInstance(pgHandleChild);
-        
-        pgHandleChild->PGxCON.bits.SOCS = 0b1111; 
-        pgHandleChild->PGxSPCI.bits.PSS = 0b00001; // Internally connected to the output of PWMPCI[2:0] MUX
-        pgHandleChild->PGxEVT.bits.PWMPCI = pgInstance; 
-    }
-    
-    
-    return(retval);       
-
 }
 
 #endif /* End of P33A_PWM_SFR_INTERFACE_H */

@@ -20,8 +20,8 @@
  */
 
 /**
- * @file    p33_mpuart-d.h
- * @see     p33_mpuart.h
+ * @file    p33a_mpuart-d.h
+ * @see     p33a_mpuart.h
  * @brief   Universal Asynchronous Receiver/Transmitter (UART) Driver Module & Generator Instances peripheral register abstraction data type declarations
  * @author  M91406
  * @details
@@ -59,48 +59,48 @@
  * data sheet (e.g. uartInstance = 1 maps pre-defined configuration to UART1)
  * 
  * The data types used for each SFR in the P33A_UART_INSTANCE_t data structure below,
- * are data types declared in the common C-header file of the device (e.g. <d33CK256MP506.h>). 
- * These header files are provided with the XC16 C-Compiler installation and don't have to be 
+ * are data types declared in the common C-header file of the device (e.g. <d33AK128MC106.h>). 
+ * These header files are provided with the XCDSC C-Compiler installation and don't have to be 
  * written nor changed manually. 
  * 
  */
 
 // Determine number of available UART instances on the selected device
-#if defined (U8MODE)
+#if defined (U8CON)
     static volatile uint32_t* p33_UartInstance_Handles[8]={
-        &U1MODE, &U2MODE, &U3MODE, &U4MODE, 
-        &U5MODE, &U6MODE, &U7MODE, &U8MODE 
+        &U1CON, &U2CON, &U3CON, &U4CON, 
+        &U5CON, &U6CON, &U7CON, &U8CON 
     };
-#elif defined (U7MODE)
+#elif defined (U7CON)
     static volatile uint32_t* p33_UartInstance_Handles[7]={
-        &U1MODE, &U2MODE, &U3MODE, &U4MODE, 
-        &U5MODE, &U6MODE, &U7MODE
+        &U1CON, &U2CON, &U3CON, &U4CON, 
+        &U5CON, &U6CON, &U7CON
     };
-#elif defined (U6MODE)
+#elif defined (U6CON)
     static volatile uint32_t* p33_UartInstance_Handles[6]={
-        &U1MODE, &U2MODE, &U3MODE, &U4MODE, 
-        &U5MODE, &U6MODE
+        &U1CON, &U2CON, &U3CON, &U4CON, 
+        &U5CON, &U6CON
     };
-#elif defined (U5MODE)
+#elif defined (U5CON)
     static volatile uint32_t* p33_UartInstance_Handles[5]={
-        &U1MODE, &U2MODE, &U3MODE, &U4MODE, 
-        &U5MODE
+        &U1CON, &U2CON, &U3CON, &U4CON, 
+        &U5CON
     };
-#elif defined (U4MODE)
+#elif defined (U4CON)
     static volatile uint32_t* p33_UartInstance_Handles[4]={
-        &U1MODE, &U2MODE, &U3MODE, &U4MODE
+        &U1CON, &U2CON, &U3CON, &U4CON
     };
-#elif defined (U3MODE)
+#elif defined (U3CON)
     static volatile uint32_t* p33_UartInstance_Handles[3]={
-        &U1MODE, &U2MODE, &U3MODE
+        &U1CON, &U2CON, &U3CON
     };
-#elif defined (U2MODE)
+#elif defined (U2CON)
     static volatile uint32_t* p33_UartInstance_Handles[2]={
-        &U1MODE, &U2MODE
+        &U1CON, &U2CON
     };
-#elif defined (U1MODE)
+#elif defined (U1CON)
     static volatile uint32_t* p33_UartInstance_Handles[1]={
-        &U1MODE
+        &U1CON
     };
 #else
     static volatile uint32_t* p33_UartInstance_Handles[0]
@@ -118,160 +118,97 @@
      */
 
     /** 
-     * @brief   UART Configuration Register (Low) inherited from device data sheet
+     * @brief   UART Configuration Register inherited from device data sheet
      */
-    union UxMODE_u {
-        struct tagU1MODEBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxMODE: UARTx CONFIGURATION REGISTER
+    union UxCON_u {
+        struct tagU1CONBITS bits; // Register bit-field
+        uint32_t value;           // 32-bit wide register value
+    } __attribute__((packed)); // UxCON: UARTx CONFIGURATION REGISTER
 
     /** 
-     * @brief   UART Configuration Register (High) inherited from device data sheet
+     * @brief   UART Status Register inherited from device data sheet
      */
-    union UxMODEH_u {
-        struct tagU1MODEHBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxMODEH: UARTx CONFIGURATION REGISTER HIGH
-
-    /** 
-     * @brief   UART Status Register (Low) inherited from device data sheet
-     */
-    union UxSTA_u {
-        struct tagU1STABITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
+    union UxSTAT_u {
+        struct tagU1STATBITS bits; // Register bit-field
+        uint32_t value;            // 32-bit wide register value
     } __attribute__((packed)); // UxSTA: UARTx STATUS REGISTER
 
     /** 
-     * @brief   UART Status Register (High) inherited from device data sheet
-     */
-    union UxSTAH_u {
-        struct tagU1STAHBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxSTAH: UARTx STATUS REGISTER HIGH
-
-    /** 
-     * @brief   UART Baudrate Register (Low) inherited from device data sheet
+     * @brief   UART Baud Rate Register inherited from device data sheet
      */
     union UxBRG_u {
         struct tagU1BRGBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
+        uint32_t value;           // 32-bit wide register value
     } __attribute__((packed)); // UxBRG: UARTx BAUD RATE REGISTER
-
-    /** 
-     * @brief   UART Baudrate Register (High) inherited from device data sheet
-     */
-    union UxBRGH_u {
-        struct tagU1BRGHBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxBRGH: UARTx BAUD RATE REGISTER HIGH
 
     /** 
      * @brief   UART Receive Buffer Register inherited from device data sheet
      */
-    union UxRXREG_u {
-       struct tagU1RXREGBITS bits; // Register bit-field
-       uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxRXREG: UARTx RECEIVE BUFFER REGISTER
+    union UxRXB_u {
+       struct tagU1RXBBITS bits; // Register bit-field
+       uint32_t value;           // 32-bit wide register value
+    } __attribute__((packed)); // UxRXB: UARTx RECEIVE BUFFER REGISTER
 
     /** 
      * @brief   UART Transmit Buffer Register inherited from device data sheet
      */
-    union UxTXREG_u {
-        struct tagU1TXREGBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxTXREG: UARTx TRANSMIT BUFFER REGISTER
+    union UxTXB_u {
+        struct tagU1TXBBITS bits; // Register bit-field
+        uint32_t value;           // 32-bit wide register value
+    } __attribute__((packed)); // UxTXB: UARTx TRANSMIT BUFFER REGISTER
     
     /** 
-     * @brief   UART Timing Parameter #1 Register inherited from device data sheet
+     * @brief   UART Timing Parameter A Register inherited from device data sheet
      */
-    union UxP1_u {
-        struct tagU1P1BITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxP1: UARTx TIMING PARAMETER 1 REGISTER
+    union UxPA_u {
+        struct tagU1PABITS bits; // Register bit-field
+        uint32_t value;          // 32-bit wide register value
+    } __attribute__((packed)); // UxPA: UARTx TIMING PARAMETER A REGISTER
 
     /** 
-     * @brief   UART Timing Parameter #2 Register inherited from device data sheet
+     * @brief   UART Timing Parameter B Register inherited from device data sheet
      */
-    union UxP2_u {
-        struct tagU1P2BITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxP2: UARTx TIMING PARAMETER 2 REGISTER
+    union UxPB_u {
+        struct tagU1PBBITS bits; // Register bit-field
+        uint32_t value;          // 32-bit wide register value
+    } __attribute__((packed)); // UxPB: UARTx TIMING PARAMETER B REGISTER
     
     /** 
-     * @brief   UART Timing Parameter #3 Register (Low) inherited from device data sheet
+     * @brief   UART Transmit Checksum Result Register inherited from device data sheet
      */
-    union UxP3_u {
-        struct tagU1P3BITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxP3: UARTx TIMING PARAMETER 3 REGISTER
-    
-    /** 
-     * @brief   UART Timing Parameter #3 Register (High) inherited from device data sheet
-     */
-    union UxP3H_u {
-        struct tagU1P3HBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed));   // UxP3H: UARTx TIMING PARAMETER 3H REGISTER
-
-    /** 
-     * @brief   UART Transmit Checksum Register inherited from device data sheet
-     */
-    union UxTXCHK_u {
-        struct tagU1TXCHKBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxTXCHK: UARTx TRANSMIT CHECKSUM REGISTER
-
-    /** 
-     * @brief   UART Receive Checksum Register inherited from device data sheet
-     */
-    union UxRXCHK_u {
-        struct tagU1RXCHKBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxRXCHK: UARTx RECEIVE CHECKSUM REGISTER
+    union UxCHK_u {
+        struct tagU1CHKBITS bits; // Register bit-field
+        uint32_t value;           // 32-bit wide register value
+    } __attribute__((packed)); // UxCHK: UARTx TRANSMIT CHECKSUM RESULT REGISTER
 
     /** 
      * @brief   UART SmartCard Configuration Register inherited from device data sheet
      */
     union UxSCCON_u {
         struct tagU1SCCONBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
+        uint32_t value;             // 32-bit wide register value
     } __attribute__((packed)); // UxSCCON: UARTx SMART CARD CONFIGURATION REGISTER
-
-    /** 
-     * @brief   UART SmartCard Interrupt Register inherited from device data sheet
-     */
-    union UxSCINT_u {
-        struct tagU1SCINTBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxSCINT: UARTx SMART CARD INTERRUPT REGISTER
 
     /** 
      * @brief   UART Interrupt Register inherited from device data sheet
      */
-    union UxINT_u {
-        struct tagU1INTBITS bits; // Register bit-field
-        uint32_t value; // 32-bit wide register value
-    } __attribute__((packed)); // UxINT: UARTx INTERRUPT REGISTER
+    union UxUIR_u {
+        struct tagU1UIRBITS bits; // Register bit-field
+        uint32_t value;           // 32-bit wide register value
+    } __attribute__((packed)); // UxUIR: UARTx INTERRUPT REGISTER
 
     /** @} */ // end of inheritance declarations **************************************
 
-    typedef union UxMODE_u UxMODE_t; // UxMODE: UARTx CONFIGURATION REGISTER data type
-    typedef union UxMODEH_u UxMODEH_t; // UxMODEH: UARTx CONFIGURATION REGISTER HIGH data type
-    typedef union UxSTA_u UxSTA_t; // UxSTA: UARTx STATUS REGISTER data type
-    typedef union UxSTAH_u UxSTAH_t; // UxSTAH: UARTx STATUS REGISTER HIGH data type
-    typedef union UxBRG_u UxBRG_t; // UxBRG: UARTx BAUD RATE REGISTER data type
-    typedef union UxBRGH_u UxBRGH_t; // UxBRG: UARTx BAUD RATE REGISTER HIGH data type
-    typedef union UxRXREG_u UxRXREG_t; // UxRXREG: UARTx RECEIVE BUFFER REGISTER data type
-    typedef union UxTXREG_u UxTXREG_t; // UxTXREG: UARTx TRANSMIT BUFFER REGISTER data type
-    typedef union UxP1_u UxP1_t; // UxP1: UARTx TIMING PARAMETER 1 REGISTER data type
-    typedef union UxP2_u UxP2_t; // UxP2: UARTx TIMING PARAMETER 2 REGISTER data type
-    typedef union UxP3_u UxP3_t; // UxP3: UARTx TIMING PARAMETER 3 REGISTER data type
-    typedef union UxP3H_u UxP3H_t; // UxP3H: UARTx TIMING PARAMETER 3 REGISTER HIGH data type
-    typedef union UxTXCHK_u UxTXCHK_t; // UxTXCHK: UARTx TRANSMIT CHECKSUM REGISTER data type
-    typedef union UxRXCHK_u UxRXCHK_t; // UxRXCHK: UARTx RECEIVE CHECKSUM REGISTER data type
-    typedef union UxSCCON_u UxSCCON_t; // UxSCCON: UARTx SMART CARD CONFIGURATION REGISTER data type
-    typedef union UxSCINT_u UxSCINT_t; // UxSCINT: UARTx SMART CARD INTERRUPT REGISTER data type
-    typedef union UxINT_u UxINT_t; // UxINT: UARTx INTERRUPT REGISTER data type
+    typedef union UxCON_u   UxCON_t;      // UxCON: UARTx CONFIGURATION REGISTER data type
+    typedef union UxSTAT_u  UxSTAT_t;    // UxSTA: UARTx STATUS REGISTER data type
+    typedef union UxBRG_u   UxBRG_t;      // UxBRG: UARTx BAUD RATE REGISTER data type
+    typedef union UxRXB_u   UxRXB_t;      // UxRXB: UARTx RECEIVE BUFFER REGISTER data type
+    typedef union UxTXB_u   UxTXB_t;      // UxTXB: UARTx TRANSMIT BUFFER REGISTER data type
+    typedef union UxPA_u    UxPA_t;        // UxPA: UARTx TIMING PARAMETER A REGISTER data type
+    typedef union UxPB_u    UxPB_t;        // UxPB: UARTx TIMING PARAMETER B REGISTER data type
+    typedef union UxCHK_u   UxCHK_t;      // UxCHK: UARTx TRANSMIT CHECKSUM RESULT REGISTER data type
+    typedef union UxSCCON_u UxSCCON_t;  // UxSCCON: UARTx SMART CARD CONFIGURATION REGISTER data type
+    typedef union UxUIR_u   UxUIR_t;      // UxUIR: UARTx INTERRUPT REGISTER data type
     
     /***********************************************************************************
      * @struct  P33A_UART_INSTANCE_s
@@ -286,28 +223,19 @@
      **********************************************************************************/
     struct P33A_UART_INSTANCE_s {
         
-        UxMODE_t  UxMODE;  ///< UxMODE: UARTx CONFIGURATION REGISTER
-        UxMODEH_t UxMODEH; ///< UxMODEH: UARTx CONFIGURATION REGISTER HIGH
-        UxSTA_t   UxSTA;   ///< UxSTA: UARTx STATUS REGISTER
-        UxSTAH_t  UxSTAH;  ///< UxSTAH: UARTx STATUS REGISTER HIGH
-        UxBRG_t   UxBRG;   ///< UxBRG: UARTx BAUD RATE REGISTER
-        UxBRGH_t  UxBRGH;  ///< UxBRGH: UARTx BAUD RATE REGISTER HIGH
-        UxRXREG_t UxRXREG; ///< UxRXREG: UARTx RECEIVE BUFFER REGISTER
-        unsigned  : 32;    ///< (reserved/unused memory section)
-        UxTXREG_t UxTXREG; ///< UxTXREG: UARTx TRANSMIT BUFFER REGISTER
-        unsigned  : 32;    ///< (reserved/unused memory section)
-        UxP1_t    UxP1;    ///< UxP1: UARTx TIMING PARAMETER 1 REGISTER
-        UxP2_t    UxP2;    ///< UxP2: UARTx TIMING PARAMETER 2 REGISTER
-        UxP3_t    UxP3;    ///< UxP3: UARTx TIMING PARAMETER 3 REGISTER
-        UxP3H_t   UxP3H;   ///< UxP3H: UARTx TIMING PARAMETER 3 REGISTER HIGH
-        UxTXCHK_t UxTXCHK; ///< UxTXCHK: UARTx TRANSMIT CHECKSUM REGISTER
-        UxRXCHK_t UxRXCHK; ///< UxRXCHK: UARTx RECEIVE CHECKSUM REGISTER
-        UxSCCON_t UxSCCON; ///< UxSCCON: UARTx SMART CARD CONFIGURATION REGISTER
-        UxSCINT_t UxSCINT; ///< UxSCINT: UARTx SMART CARD INTERRUPT REGISTER
-        UxINT_t   UxINT;   ///< UxINT: UARTx INTERRUPT REGISTER
+        UxCON_t   UxCON;        //< UxCON: UARTx CONFIGURATION REGISTER
+        UxSTAT_t  UxSTAT;       //< UxSTA: UARTx STATUS REGISTER
+        UxBRG_t   UxBRG;        //< UxBRG: UARTx BAUD RATE REGISTER
+        UxRXB_t   UxRXB;        //< UxRXB: UARTx RECEIVE BUFFER REGISTER
+        UxTXB_t   UxTXB;        //< UxTXB: UARTx TRANSMIT BUFFER REGISTER
+        UxPA_t    UxPA;         //< UxPA: UARTx TIMING PARAMETER A REGISTER
+        UxPB_t    UxPB;         //< UxPB: UARTx TIMING PARAMETER B REGISTER
+        UxCHK_t   UxCHK;        //< UxCHK: UARTx TRANSMIT CHECKSUM RESULT REGISTER
+        UxSCCON_t UxSCCON;      //< UxSCCON: UARTx SMART CARD CONFIGURATION REGISTER
+        UxUIR_t   UxUIR;        //< UxUIR: UARTx INTERRUPT REGISTER
 
     }; ///< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET
-    typedef struct P33A_UART_INSTANCE_s P33A_UART_INSTANCE_t; ///< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
+    typedef struct P33A_UART_INSTANCE_s P33A_UART_INSTANCE_t; //< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
 		
     /*********************************************************************************
      * @ingroup p33a-pral-uart-methods

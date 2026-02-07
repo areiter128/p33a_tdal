@@ -49,16 +49,68 @@
 #endif
 
 // Private arrays of register set start addresses
-#if defined (PG8CON)
-static volatile uint32_t* p33_PwmInstance_Handles[8] = {
+#if defined (APG8CON)
+static volatile uint32_t* p33_APwmInstance_Handles[] = {
+    &APG1CON, &APG2CON, &APG3CON, &APG4CON, 
+    &APG5CON, &APG6CON, &APG7CON, &APG8CON 
+};
+#elif defined (APG7CON)
+static volatile uint32_t* p33_APwmInstance_Handles[] = {
+    &APG1CON, &APG2CON, &APG3CON, &APG4CON, 
+    &APG5CON, &APG6CON, &APG7CON
+};
+#elif defined (APG6CON)
+static volatile uint32_t* p33_APwmInstance_Handles[] = {
+    &APG1CON, &APG2CON, &APG3CON, &APG4CON, 
+    &APG5CON, &APG6CON
+};
+#elif defined (APG5CON)
+static volatile uint32_t* p33_APwmInstance_Handles[] = {
+    &APG1CON, &APG2CON, &APG3CON, &APG4CON, 
+    &APG5CON
+};
+#elif defined (APG4CON)
+static volatile uint32_t* p33_APwmInstance_Handles[]={
+    &APG1CON, &APG2CON, &APG3CON, &APG4CON 
+};
+#elif defined (APG3CON)
+static volatile uint32_t* p33_APwmInstance_Handles[]={
+    &APG1CON, &APG2CON, &APG3CON
+};
+#elif defined (APG2CON)
+static volatile uint32_t* p33_APwmInstance_Handles[]={
+    &APG1CON, &APG2CON
+};
+#elif defined (APG1CON)
+static volatile uint32_t* p33_APwmInstance_Handles[]={
+    &APG1CON
+};
+#endif
+
+#if defined (PG16CON)
+static volatile uint32_t* p33_PwmInstance_Handles[] = {
+    &PG1CON, &PG2CON, &PG3CON, &PG4CON, 
+    &PG5CON, &PG6CON, &PG7CON, &PG8CON,
+    &PG9CON, &PG10CON, &PG11CON, &PG12CON,
+    &PG13CON, &PG14CON, &PG15CON, &PG16CON
+};
+#elif defined (PG12CON)
+static volatile uint32_t* p33_PwmInstance_Handles[] = {
+    &PG1CON, &PG2CON, &PG3CON, &PG4CON, 
+    &PG5CON, &PG6CON, &PG7CON, &PG8CON,
+    &PG9CON, &PG10CON, &PG11CON, &PG12CON
+};
+#elif defined (PG8CON)
+static volatile uint32_t* p33_PwmInstance_Handles[] = {
     &PG1CON, &PG2CON, &PG3CON, &PG4CON, 
     &PG5CON, &PG6CON, &PG7CON, &PG8CON 
 };
 #elif defined (PG4CON)
-static volatile uint32_t* p33_PwmInstance_Handles[4]={
+static volatile uint32_t* p33_PwmInstance_Handles[]={
     &PG1CON, &PG2CON, &PG3CON, &PG4CON 
 };
 #else
+static volatile uint32_t* p33_PwmInstance_Handles[0];
 #pragma message "selected device has no supported PWM generators"
 #endif
 
@@ -110,7 +162,7 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      * @brief   PWM Frequency Scaling Register inherited from device header file
      */
     union FSCL_u {
-        struct { uint32_t FSCL : 32; } bits; ///< Register bit-field
+        struct tagFSCLBITS bits; ///< Register bit-field
         uint32_t value;         ///< 32-bit wide register value
     } __attribute__((packed));  ///< FSCL: FREQUENCY SCALE REGISTER
 
@@ -118,7 +170,7 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      * @brief   PWM Frequency Scaling Minimum Period Register inherited from device header file
      */
     union FSMINPER_u {   
-        struct { uint32_t FSMINPER : 32; } bits; ///< Register bit-field
+        struct tagFSMINPERBITS bits; ///< Register bit-field
         uint32_t value;         ///< 32-bit wide register value
     } __attribute__((packed));  ///< FSMINPER: FREQUENCY SCALING MINIMUM PERIOD REGISTER
 
@@ -126,7 +178,7 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      * @brief   PWM Master Phase Register inherited from device header file
      */
     union MPHASE_u {   
-        struct { uint32_t MPHASE : 32; } bits; ///< Register bit-field
+        struct tagMPHASEBITS bits; ///< Register bit-field
         uint32_t value;         ///< 32-bit wide register value
     } __attribute__((packed));  ///< MPHASE: MASTER PHASE REGISTER
 
@@ -134,7 +186,7 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      * @brief   PWM Master Duty Cycle Register inherited from device header file
      */
     union MDC_u {   
-        struct { uint32_t MDC : 32; } bits; ///< Register bit-field
+        struct tagMDCBITS bits; ///< Register bit-field
         uint32_t value;         ///< 32-bit wide register value
     } __attribute__((packed));  ///< MDC: MASTER DUTY CYCLE REGISTER
 
@@ -142,7 +194,7 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      * @brief   PWM Master Period Register inherited from device header file
      */
     union MPER_u {   
-        struct { uint32_t MPER : 32; } bits; ///< Register bit-field
+        struct tagMPERBITS bits; ///< Register bit-field
         uint32_t value;         ///< 32-bit wide register value
     } __attribute__((packed));  ///< MPER: MASTER PERIOD REGISTER
 
@@ -274,6 +326,7 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
         uint32_t value;             ///< 32-bit wide register value
     } __attribute__((packed));      ///< PGxSTAT: PWM GENERATOR x STATUS REGISTER
 
+#if defined (__P33A_PERSEUS__)
     /** 
      * @brief   PWM Generator x Input/Output Control Register inherited from device header file
      */
@@ -297,6 +350,133 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
         struct tagPG1FPCIBITS bits; ///< Register bit-field
         uint32_t value;             ///< 32-bit wide register value
     } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+
+#elif defined (__P33A_PEGASUS__)
+    /** 
+     * @brief   PWM Generator x Input/Output Control Register inherited from device header file
+     */
+    union PGxIOCON1_u {
+        struct tagPG1IOCON1BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxIOCON: PWM GENERATOR x I/O CONTROL REGISTER
+    
+    /** 
+     * @brief   PWM Generator x Input/Output Control Register inherited from device header file
+     */
+    union PGxIOCON2_u {
+        struct tagPG1IOCON2BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxIOCON: PWM GENERATOR x I/O CONTROL REGISTER
+
+    /** 
+     * @brief   PWM Generator x Event Register inherited from device header file
+     */
+    union PGxEVT1_u {
+        struct tagPG1EVT1BITS bits;  ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxEVT: PWM GENERATOR x EVENT REGISTER
+    
+    /** 
+     * @brief   PWM Generator x Event Register inherited from device header file
+     */
+    union PGxEVT2_u {
+        struct tagPG1EVT2BITS bits;  ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxEVT: PWM GENERATOR x EVENT REGISTER
+
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxy1PCI1_u {
+        struct tagPG1F1PCI1BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+    
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxy1PCI2_u {
+        struct tagPG1F1PCI2BITS {
+        uint32_t PSS :32;
+        } bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxy2PCI1_u {
+        struct tagPG1F2PCI1BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+    
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxy2PCI2_u {
+        struct tagPG1F2PCI2BITS {
+        uint32_t PPS :32;
+        } bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+
+     /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxyLPCI1_u {
+        struct tagPG1CLPCI1BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+    
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxyLPCI2_u {
+        struct tagPG1CLPCI2BITS {
+        uint32_t PPS :32;
+        } bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+
+     /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxyFPCI1_u {
+        struct tagPG1FFPCI1BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+    
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxyFPCI2_u {
+        struct tagPG1FFPCI2BITS {
+        uint32_t PPS :32;
+        } bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+
+         /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxSPCI1_u {
+        struct tagPG1SPCI1BITS bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+    
+    /** 
+     * @brief   PWM Generator x PWM Control Input Register inherited from device header file
+     */
+    union PGxSPCI2_u {
+        struct tagPG1SPCI2BITS {
+        uint32_t PSS :32;
+        } bits; ///< Register bit-field
+        uint32_t value;             ///< 32-bit wide register value
+    } __attribute__((packed));      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER
+
+#else
+    #pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
 
     /** 
      * @brief   PWM Generator x Leading Edge Blanking Registerinherited from device header file
@@ -366,9 +546,28 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
 
     typedef union PGxCON_u PGxCON_t;        ///< PGxCON: PWM GENERATOR x CONTROL REGISTER data type
     typedef union PGxSTAT_u PGxSTAT_t;      ///< PGxSTAT: PWM GENERATOR x STATUS REGISTER data type
+#if defined (__P33A_PERSEUS__)
     typedef union PGxIOCON_u PGxIOCON_t;    ///< PGxIOCON: PWM GENERATOR x I/O CONTROL REGISTER data type
     typedef union PGxEVT_u PGxEVT_t;        ///< PGxEVT: PWM GENERATOR x EVENT REGISTER data type
     typedef union PGxyPCI_u PGxyPCI_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+#elif defined (__P33A_PEGASUS__)
+    typedef union PGxIOCON1_u PGxIOCON1_t;    ///< PGxIOCON: PWM GENERATOR x I/O CONTROL REGISTER data type
+    typedef union PGxIOCON2_u PGxIOCON2_t;    ///< PGxIOCON: PWM GENERATOR x I/O CONTROL REGISTER data type
+    typedef union PGxEVT1_u PGxEVT1_t;        ///< PGxEVT: PWM GENERATOR x EVENT REGISTER data type
+    typedef union PGxEVT2_u PGxEVT2_t;        ///< PGxEVT: PWM GENERATOR x EVENT REGISTER data type
+    typedef union PGxy1PCI1_u PGxy1PCI1_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxy1PCI2_u PGxy1PCI2_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxy2PCI1_u PGxy2PCI1_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxy2PCI2_u PGxy2PCI2_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxyLPCI1_u PGxyLPCI1_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxyLPCI2_u PGxyLPCI2_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxyFPCI1_u PGxyFPCI1_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxyFPCI2_u PGxyFPCI2_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxSPCI1_u PGxSPCI1_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+    typedef union PGxSPCI2_u PGxSPCI2_t;      ///< PGxFPCI: PWM GENERATOR x PCI REGISTER data type
+#else
+    #pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
     typedef union PGxLEB_u PGxLEB_t;        ///< PGxLEB: PWM GENERATOR x LEADING-EDGE BLANKING REGISTER data type
     typedef union PGxPHASE_u PGxPHASE_t;    ///< PGxPHASE: PWM GENERATOR x PHASE REGISTER data type
     typedef union PGxDC_u PGxDC_t;          ///< PGxDC: PWM GENERATOR x DUTY CYCLE REGISTER data type
@@ -392,25 +591,50 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
 
     struct P33A_PWM_INSTANCE_s {
         
-        PGxCON_t   PGxCON;      ///< PGxCON:   PWM GENERATOR x CONTROL REGISTER 
-        PGxSTAT_t  PGxSTAT;     ///< PGxSTAT:   PWM GENERATOR x STATUS REGISTER
+        PGxCON_t     PGxCON;      ///< PGxCON:   PWM GENERATOR x CONTROL REGISTER 
+        PGxSTAT_t    PGxSTAT;     ///< PGxSTAT:   PWM GENERATOR x STATUS REGISTER
+#if defined (__P33A_PERSEUS__)
         PGxIOCON_t PGxIOCON;    ///< PGxIOCON: PWM GENERATOR x I/O CONTROL REGISTER
         PGxEVT_t   PGxEVT;      ///< PGxEVT:   PWM GENERATOR x EVENT REGISTER
         PGxyPCI_t  PGxFPCI;     ///< PGxFPCI:  PWM GENERATOR x FAULT PCI REGISTER
         PGxyPCI_t  PGxCLPCI;    ///< PGxCLPCI: PWM GENERATOR x CURRENT LIMIT PCI REGISTER
         PGxyPCI_t  PGxFFPCI;    ///< PGxFFPCI: PWM GENERATOR x FEED FORWARD PCI REGISTER
         PGxyPCI_t  PGxSPCI;     ///< PGxSPCI:  PWM GENERATOR x SOFTWARE PCI REGISTER 
-        PGxLEB_t   PGxLEB;      ///< PGxLEB:   PWM GENERATOR x LEADING-EDGE BLANKING REGISTER 
-        PGxPHASE_t PGxPHASE;    ///< PGxPHASE:  PWM GENERATOR x PHASE REGISTER
-        PGxDC_t    PGxDC;       ///< PGxDC:     PWM GENERATOR x DUTY CYCLE REGISTER
-        PGxDCA_t   PGxDCA;      ///< PGxDCA:    PWM GENERATOR x DUTY CYCLE ADJUSTMENT REGISTER
-        PGxPER_t   PGxPER;      ///< PGxPER:    PWM GENERATOR x PERIOD REGISTER
-        PGxTRIGy_t PGxTRIGA;    ///< PGxTRIGA:  PWM GENERATOR x TRIGGER A REGISTER
-        PGxTRIGy_t PGxTRIGB;    ///< PGxTRIGB:  PWM GENERATOR x TRIGGER B REGISTER
-        PGxTRIGy_t PGxTRIGC;    ///< PGxTRIGC:  PWM GENERATOR x TRIGGER C REGISTER
-        PGxDT_t    PGxDT;       ///< PGxDT:    PWM GENERATOR x DEAD-TIME REGISTER 
-        PGxCAP_t   PGxCAP;      ///< PGxCAP:    PWM GENERATOR x CAPTURE REGISTER
+#elif defined (__P33A_PEGASUS__)
+        PGxIOCON1_t PGxIOCON1;    ///< PGxIOCON1: PWM GENERATOR x I/O CONTROL REGISTER
+        PGxIOCON2_t PGxIOCON2;    ///< PGxIOCON2: PWM GENERATOR x I/O CONTROL REGISTER
+        PGxEVT1_t   PGxEVT1;      ///< PGxEVT:   PWM GENERATOR x EVENT REGISTER
+        PGxEVT2_t   PGxEVT2;      ///< PGxEVT:   PWM GENERATOR x EVENT REGISTER
+        PGxy1PCI1_t PGxF1PCI1;     ///< PGxFPCI:  PWM GENERATOR x FAULT PCI REGISTER
+        PGxy1PCI2_t PGxF1PCI2;     ///< PGxFPCI:  PWM GENERATOR x FAULT PCI REGISTER
+        PGxy2PCI1_t PGxF2PCI1;     ///< PGxFPCI:  PWM GENERATOR x FAULT PCI REGISTER
+        PGxy2PCI2_t PGxF2PCI2;     ///< PGxFPCI:  PWM GENERATOR x FAULT PCI REGISTER
         
+        PGxyLPCI1_t PGxCLPCI1;    ///< PGxCLPCI: PWM GENERATOR x CURRENT LIMIT PCI REGISTER
+        PGxyLPCI2_t PGxCLPCI2;    ///< PGxCLPCI: PWM GENERATOR x CURRENT LIMIT PCI REGISTER
+        
+        PGxyFPCI1_t PGxFFPCI1;    ///< PGxFFPCI: PWM GENERATOR x FEED FORWARD PCI REGISTER
+        PGxyFPCI2_t PGxFFPCI2;    ///< PGxFFPCI: PWM GENERATOR x FEED FORWARD PCI REGISTER
+        
+        PGxSPCI1_t  PGxSPCI1;     ///< PGxSPCI:  PWM GENERATOR x SOFTWARE PCI REGISTER 
+        PGxSPCI2_t  PGxSPCI2;     ///< PGxSPCI:  PWM GENERATOR x SOFTWARE PCI REGISTER 
+#else
+    #pragma message "-- error: selected device not supported by PWM module peripheral register abstraction layer libraries"
+#endif
+        PGxLEB_t    PGxLEB;      ///< PGxLEB:   PWM GENERATOR x LEADING-EDGE BLANKING REGISTER 
+        PGxPHASE_t  PGxPHASE;    ///< PGxPHASE:  PWM GENERATOR x PHASE REGISTER
+        PGxDC_t     PGxDC;       ///< PGxDC:     PWM GENERATOR x DUTY CYCLE REGISTER
+        PGxDCA_t    PGxDCA;      ///< PGxDCA:    PWM GENERATOR x DUTY CYCLE ADJUSTMENT REGISTER
+        PGxPER_t    PGxPER;      ///< PGxPER:    PWM GENERATOR x PERIOD REGISTER
+        PGxTRIGy_t  PGxTRIGA;    ///< PGxTRIGA:  PWM GENERATOR x TRIGGER A REGISTER
+        PGxTRIGy_t  PGxTRIGB;    ///< PGxTRIGB:  PWM GENERATOR x TRIGGER B REGISTER
+        PGxTRIGy_t  PGxTRIGC;    ///< PGxTRIGC:  PWM GENERATOR x TRIGGER C REGISTER
+        PGxTRIGy_t  PGxTRIGD;    ///< PGxTRIGD:  PWM GENERATOR x TRIGGER A REGISTER
+        PGxTRIGy_t  PGxTRIGE;    ///< PGxTRIGE:  PWM GENERATOR x TRIGGER B REGISTER
+        PGxTRIGy_t  PGxTRIGF;    ///< PGxTRIGF:  PWM GENERATOR x TRIGGER C REGISTER
+        PGxDT_t     PGxDT;       ///< PGxDT:    PWM GENERATOR x DEAD-TIME REGISTER 
+        PGxCAP_t    PGxCAP;      ///< PGxCAP:    PWM GENERATOR x CAPTURE REGISTER
+           
     } __attribute__((aligned)); ///< PWM GENERATOR INSTANCE SPECIAL FUNCTION REGISTER SET
     
     typedef struct P33A_PWM_INSTANCE_s P33A_PWM_INSTANCE_t; ///< PWM GENERATOR INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
@@ -436,13 +660,14 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
     *  peripheral by returning the number of array elements of the instance handle
     *  list.
     **********************************************************************************/
-    static const uint32_t p33_PwmInstances = (sizeof(p33_PwmInstance_Handles)/sizeof(p33_PwmInstance_Handles[0]));
+    static const uint32_t p33_PwmInstances  = (sizeof(p33_PwmInstance_Handles)/sizeof(p33_PwmInstance_Handles[0]));
+    static const uint32_t p33_APwmInstances = (sizeof(p33_APwmInstance_Handles)/sizeof(p33_APwmInstance_Handles[0]));
 
     /*********************************************************************************
      * @ingroup p33a-pral-pwm-instance-methods
      * @brief   Gets a pointer to the start address of a PWM generator SFR block
      * @param   pInstance: Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
-     * @return  Pointer address to PWM generator instance of type P33A_PWM_GENERATOR_t specified by parameter pgInstance
+     * @return  Pointer address to PWM generator instance of type P33A_PWM_INSTANCE_t specified by parameter pgInstance
      *  
      * @details
      *  This function returns the pointer to a peripheral instance register set
@@ -461,7 +686,8 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      *  p33_PwmInstance_Exists()
      * 
      *********************************************************************************/
-    #define p33_PwmInstance_GetHandle(pInstance) (volatile P33A_PWM_INSTANCE_t*)p33_PwmInstance_Handles[(pInstance-1)]
+    #define p33_PwmInstance_GetHandle(pInstance)  (volatile P33A_PWM_INSTANCE_t*)p33_PwmInstance_Handles[(pInstance-1)]
+    #define p33_APwmInstance_GetHandle(pInstance) (volatile P33A_PWM_INSTANCE_t*)p33_APwmInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
      * @ingroup p33a-pral-pwm-instance-methods
@@ -474,7 +700,8 @@ static volatile uint32_t* p33_PwmInstance_Handles[4]={
      *  This function provides a guarding condition test to verify if a specific 
      *  peripheral instance exists before accessing it. 
      *********************************************************************************/
-    #define p33_PwmInstance_Exists(pInstance) (bool)(((0 < pInstance) && (pInstance <= p33_PwmInstances)) ? true : false)
+    #define p33_PwmInstance_Exists(pInstance)  (bool)(((0 < pInstance) && (pInstance <= p33_PwmInstances)) ? true : false)
+    #define p33_APwmInstance_Exists(pInstance) (bool)(((0 < pInstance) && (pInstance <= p33_APwmInstances)) ? true : false)
     
 #endif /* End of P33A_PWM_INSTANCE_s */
 #endif /* End of P33A_PWM_SFR_DECLARATIONS_H */

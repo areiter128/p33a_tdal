@@ -1,6 +1,6 @@
 /**
- * @file    p33_i2c.h
- * @see     p33_i2c-d.h
+ * @file    p33a_i2c.h
+ * @see     p33a_i2c-d.h
  * @author  A14426
  */
 
@@ -10,7 +10,7 @@
 #define	P33A_I2C_SFR_INTERFACE_H
 
 // Include header files
-#include "p33_i2c-d.h" // Include I2C peripheral abstraction driver header file
+#include "p33a_i2c-d.h" // Include I2C peripheral abstraction driver header file
 
 /********************************************************************************************** * 
  * I2C PORT CONFIGURATION TEMPLATES
@@ -30,14 +30,23 @@
  ********************************************************************************/
 static const P33A_I2C_INSTANCE_t i2cConfigClear = 
 {
-    .I2CxCONL.value  = 0x0000,   // I2CEN=0,[15]=UI,I2CSIDL=0, SCLREL=0, STRICT=0, A10M=0, DISSLW=0, SMEN=0, GCEN=0, STREN=0, ACKDT=0, ACKEN=0,RCEN=0,PEN= 0; RSEN=0,SEN=0
-    .I2CxCONH.value  = 0x0000,   // [15:7]=UI , PCIE=0, SCIE=0, SDAHT=0, SBCDE=0, AHEN=0, DHEN=0
-    .I2CxSTAT.value  = 0x0000,   // ACKSTAT=0, TRSTAT=0, ACKTIM=0, [12:11]=UI, BCL=0, GCSTAT=0, ADD10=0, IWCOL=0, I2COV=0, D/A=0, P=0, S=0, R/W=0, RBF=0, TBF=0
-    .I2CxADD.value   = 0x0000,   // [15:10]=UI, ADD[9:0]=0; 
-    .I2CxMSK.value   = 0x0000,   // [15:10]=UI, MSK[9:0]=0;
-    .I2CxBRG.value   = 0x0000,   // BRG[15:0]=0
-    .I2CxTRN.value   = 0x0000,   // [15:8]=UI, TXDATA[7:0]=0
-    .I2CxRCV.value   = 0x0000,   // [15:8]=UI, RXDATA[7:0]=0
+    .I2CxCON1.value   = 0x00000000,   // [31:26]=UI, SMBEN[25:24]=0, [23]=UI, PCIE=0, SCIE=0, BOEN=0, SDAHT=0, SBCDE=0, AHEN=0, DHEN=0, ON=0, [14]=UI, I2CSIDL=0, SCLREL=0, STRICT=0, A10M=0, DISSLW=0, [8]=UI, GCEN=0, STREN=0, ACKDT=0, ACKEN=0, RCEN=0, PEN=0, RSEN=0, SEN=0
+    .I2CxSTAT1.value  = 0x00000000,   // [31:16]=UI, ACKSTAT=0, TRSTAT=0, ACKTIM=0, [12:11]=UI, BCL=0, GCSTAT=0, ADD10=0, IWCOL=0, 12COV=0, D/A=0, P=0, S=0, R/W=0, RBF=0, TBF=0
+    .I2CxADD.value    = 0x00000000,   // [31:10]=UI, ADD[9:0]=0
+    .I2CxMSK.value    = 0x00000000,   // [31:10]=UI, MSK[9:0]=0
+    .I2CxHBRG.value   = 0x00000000,   // [31:24]=UI, I2CXHBRG[23:0]=0
+    .I2CxTRN.value    = 0x00000000,   // [31:8]=UI, I2CXTXDATA[7:0]=0
+    .I2CxRCV.value    = 0x00000000,   // [31:8]=UI, I2CRXDATA[7:0]=0
+    .I2CxCON2.value   = 0x00000000,   // AMODE[31:30]=0, PECC[29:28]=0, BSCLTE=0, HBCTE=0, CBCTE=0, EPSZE=0, ACKC[23:22]=0, HNACKIGN=0, EOPSC[20:19]=0, ND/A=0, SMEN=0, BITE=0, PSZ[15:0]=0
+    .I2CxLBRG.value   = 0x00000000,   // [31:24]=UI, I2CXLBRG[23:0]=0
+    .I2CxINTC.value   = 0x00000000,   // I2CEIE=0, [30]=UI, CBCLIE=0, HPCIE=0, HSCIE=0, HBCLIE=0, EOPIE=0, [24]=UI, BSCLTIE=0, HBCTIE=0, CBCTIE=0, BITIE=0, FRMEIE=0, NACKIE=0, [17]=0, CRCIE=0, BCLDIE=0, HSBCLIE=0, HSTIE=0, CLTIE=0, HACKSIE=0, CADDRIE=0, [9:8]=UI, RXIE=0, TXIE=0, [5]=UI, CDRXIE=0, CDTXIE=0, [2]=UI, HDTXIE=0, HDRXIE=0
+    .I2CxSTAT2.value  = 0x00000000,   // SSPND=0, CLTACT=0, HSTACT=0, [28:26]=UI, HSBCL=0, EOP=0, BSCLTO=0, HBCLTO=0, CBCLTO=0, BITO=0, FRME=0, NACKE=0, [17]=UI, CRC=0, STOPE=0, STARTE=0, HSTIF=0, CLTIF=0, ERR=0, [10:4]=UI, SCLCNT[3:0]=0
+    .I2CxPEC.value    = 0x00000000,   // [31:16]=UI, CCRC[15:8]=0, RCRC[7:0]=0
+    .I2CxBTO.value    = 0x00000000,   // BTOCLSEL=0, [30:24]=UI, BSCLTOTMR[23:0]=0
+    .I2CxHBCTO.value  = 0x00000000,   // [31:24]=UI, HBCTOTMR[23:0]=0
+    .I2CxCBCTO.value  = 0x00000000,   // [31:24]=UI, CBCTOTMR[23:0]=0
+    .I2CxBITO.value   = 0x00000000,   // [31:24]=UI, BITOTMR[23:0]=0
+    .I2CxSDASUT.value = 0x00000000,   // SDASUTEN-0, [30:16]=UI, SDASUT[15:0]=0
 };
 
 /* ============================================================================== */
@@ -74,9 +83,9 @@ static const uint32_t p33_i2cInstances = (sizeof(p33_i2cInstance_Handles)/sizeof
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_i2cInstance_PowerOn(uint32_t i2cInstance)    
+static inline int p33_i2cInstance_PowerOn(uint32_t i2cInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -120,9 +129,9 @@ static inline uint32_t p33_i2cInstance_PowerOn(uint32_t i2cInstance)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_i2cInstance_PowerOff(uint32_t i2cInstance)    
+static inline int p33_i2cInstance_PowerOff(uint32_t i2cInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -159,9 +168,9 @@ static inline uint32_t p33_i2cInstance_PowerOff(uint32_t i2cInstance)
  *  This function enables the peripheral of desired I2C instance.
  * 
  *********************************************************************************/
-static inline uint32_t p33_i2cInstance_Enable(uint32_t i2cInstance) 
+static inline int p33_i2cInstance_Enable(uint32_t i2cInstance) 
 {
-    uint32_t retval = 1;
+    int retval = 1;
     volatile P33A_I2C_INSTANCE_t* i2c;   
     
     // Check if addressed instance is within valid range
@@ -169,10 +178,10 @@ static inline uint32_t p33_i2cInstance_Enable(uint32_t i2cInstance)
     {
         // Set pointer to memory address of desired I2C instance
         i2c = p33_i2cInstance_GetHandle(i2cInstance);
-        i2c->I2CxCONL.bits.I2CEN = 1; // I2C module is enabled
+        i2c->I2CxCON1.bits.ON = 1; // I2C module is enabled
         
          // Verifying configuration process
-         retval &= (bool)(i2c->I2CxCONL.bits.I2CEN == 1);
+         retval &= (bool)(i2c->I2CxCON1.bits.ON == 1);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
 
@@ -190,9 +199,9 @@ static inline uint32_t p33_i2cInstance_Enable(uint32_t i2cInstance)
  *  This function disables the peripheral of desired I2C instance. 
  * 
  *********************************************************************************/
-static inline uint32_t p33_i2cInstance_Disable(uint32_t i2cInstance)
+static inline int p33_i2cInstance_Disable(uint32_t i2cInstance)
 {
-    uint32_t retval = 1;
+    int retval = 1;
     volatile P33A_I2C_INSTANCE_t* i2c;    
     
     // Check if addressed instance is within valid range
@@ -200,10 +209,10 @@ static inline uint32_t p33_i2cInstance_Disable(uint32_t i2cInstance)
     {
         // Set pointer to memory address of desired I2C instance
         i2c = p33_i2cInstance_GetHandle(i2cInstance);
-        i2c->I2CxCONL.bits.I2CEN = 0;  // I2C module is disabled
+        i2c->I2CxCON1.bits.ON = 0;  // I2C module is disabled
         
          // Verifying configuration process
-         retval &= (bool)(i2c->I2CxCONL.bits.I2CEN == 0);
+         retval &= (bool)(i2c->I2CxCON1.bits.ON == 0);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
 
@@ -253,9 +262,9 @@ static inline P33A_I2C_INSTANCE_t p33_i2cInstance_GetConfig(uint32_t i2cInstance
  *  P33A_I2C_INSTANCE_t to the given I2C port peripheral instance (e.g. I2C2). 
  * 
  *********************************************************************************/
-static inline uint32_t p33_i2cInstance_SetConfig(uint32_t i2cInstance, P33A_I2C_INSTANCE_t i2cConfig)
+static inline int p33_i2cInstance_SetConfig(uint32_t i2cInstance, P33A_I2C_INSTANCE_t i2cConfig)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_I2C_INSTANCE_t* i2c;    
     
     // Check if addressed instance is within valid range
@@ -266,7 +275,7 @@ static inline uint32_t p33_i2cInstance_SetConfig(uint32_t i2cInstance, P33A_I2C_
         *i2c = i2cConfig;
         
         // Verifying configuration process
-        retval &= (bool)(i2c->I2CxCONL.value == i2cConfig.I2CxCONL.value);
+        retval &= (bool)(i2c->I2CxCON1.value == i2cConfig.I2CxCON1.value);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
     

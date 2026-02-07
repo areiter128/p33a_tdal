@@ -140,9 +140,9 @@ static inline int p33_Timer_Enable(void)
 
     _T1IF = 0;                  // Clear interrupt flag bit
     tmr->TMRx.value = 0;        // Clear timer counter register
-    tmr->TxCON.bits.TON = 1;    // Timer1 On: Starts 16-bit Timer1 during configuration
+    tmr->TxCON.bits.ON = 1;     // Timer1 On: Starts 16-bit Timer1 during configuration
 
-    return (tmr->TxCON.bits.TON);
+    return (tmr->TxCON.bits.ON);
 }
 
 /*********************************************************************************
@@ -162,11 +162,11 @@ static inline int p33_Timer_Disable(void)
 
     tmr = p33_Timer_GetHandle(); // Capture memory address of Timer peripheral Special Function Register block
     
-    tmr->TxCON.bits.TON = 0;    // Timer1 On: Stops 16-bit Timer1 during configuration
+    tmr->TxCON.bits.ON = 0;     // Timer1 On: Stops 16-bit Timer1 during configuration
     tmr->TMRx.value = 0;        // Clear timer counter register
     _T1IF = 0;                  // Clear interrupt flag bit
 
-    return (1 - tmr->TxCON.bits.TON);
+    return (1 - tmr->TxCON.bits.ON);
 }
 
 /*********************************************************************************
@@ -207,7 +207,7 @@ static inline TIMER_t p33_Timer_GetConfig(void)
  *********************************************************************************/
 static inline int p33_Timer_SetConfig(TIMER_t tmrConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile TIMER_t* tmr;    
 
     // Set pointer to memory address of desired Timer 
@@ -247,7 +247,7 @@ static inline int p33_Timer_SetConfig(TIMER_t tmrConfig)
  **********************************************************************************/
 static inline int p33_Timer_DefaultInitialize(uint32_t tmrPeriod, bool isrEnable, uint32_t isrPriority)
 {
-    int retval=1;
+    int retval = 1;
     volatile TIMER_t* tmr;
     
     p33_Timer_PowerOn();               // Make sure power to peripheral is enabled
@@ -323,7 +323,7 @@ static inline int p33_Timer_SetPeriod(uint32_t tmrPeriod)
  **********************************************************************************/
 static inline int p33_Timer_IsrInitialize(bool isrEnable, uint32_t isrPriority)
 {
-    int retval=1;
+    int retval = 1;
     
     // Reset interrupt and interrupt flag bit
     _T1IP = isrPriority;    // Set interrupt priority to DEFAULT

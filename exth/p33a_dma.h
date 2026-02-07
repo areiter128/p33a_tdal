@@ -11,7 +11,7 @@
 #define	P33A_DMA_SFR_INTERFACE_H
 
 // Include standard header files
-#include "p33_dma-d.h" // include Direct Memory Access peripheral register abstraction declarations header file
+#include "p33a_dma-d.h" // include Direct Memory Access peripheral register abstraction declarations header file
 
 /*********************************************************************************
  * @ingroup p33a-pral-dma-module-templates
@@ -31,8 +31,8 @@
  ********************************************************************************/
 static const P33A_DMA_MODULE_t dmaModuleConfigClear = 
 {
-    .DMACON.value = 0x0000, ///< DMA Module disabled, DMA Stop In Idle Mode, Channel FIxed Priority Scheme Selection
-    .DMABUF.value = 0x0000, ///< DMA buffer is Read Only (Writes are performed with zeros)
+    .DMACON.value = 0x00000000, ///< DMA Module disabled, DMA Stop In Idle Mode, Channel FIxed Priority Scheme Selection
+    .DMABUF.value = 0x00000000, ///< DMA buffer is Read Only (Writes are performed with zeros)
     .DMAL.value   = P33A_DACL_DEFAULT, ///< DMA address range minimum is reset to Default
     .DMAH.value   = P33A_DACH_DEFAULT, ///< DMA address range maximum is reset to Default
 };
@@ -52,26 +52,40 @@ static const P33A_DMA_MODULE_t dmaModuleConfigClear =
  * *******************************************************************************/
 static const P33A_DMA_INSTANCE_t dmaInstanceConfigClear = 
 {
-    .DMACHx.value  = 0x0000,    // Clear DMA Channel n Control Register
-    .DMAINTx.value = 0x0000,    // Clear DMA Channel n Interrupt Control Register
-    .DMASRCx.value = 0x0000,    // Clear DMA Channel n Source Address Register
-    .DMADSTx.value = 0x0000,    // DMA Channel n Destination Address Register
-    .DMACNTx.value = 0x0000     // DMA Channel n Count Register
+    .DMAxCH.value   = 0x00000000,    // Clear DMA Channel n Control Register
+    .DMAxSEL.value  = 0x00000000,    // Clear DMA Channel n Control Register
+    .DMAxSTAT.value = 0x00000000,    // Clear DMA Channel n Interrupt Control Register
+    .DMAxSRC.value  = 0x00000000,    // Clear DMA Channel n Source Address Register
+    .DMAxDST.value  = 0x00000000,    // DMA Channel n Destination Address Register
+    .DMAxCNT.value  = 0x00000000,    // Clear DMA Channel n Count Register
+    .DMAxCLR.value  = 0x00000000,    // Clear DMA Channel n Clear Register
+    .DMAxSET.value  = 0x00000000,    // Clear DMA Channel n Set Register
+    .DMAxINV.value  = 0x00000000,    // Clear DMA Channel n Invert Register
+    .DMAxMSK.value  = 0x00000000,    // Clear DMA Channel n Mask Register
+    .DMAxPAT.value  = 0x00000000     // Clear DMA Channel n Pattern Register
 };
 
+// Private function prototypes
+static inline int p33_DmaInstance_PowerOn(uint32_t dmaInstance);
+static inline int p33_DmaInstance_PowerOff(uint32_t dmaInstance);
+
 /* ============================================================================== */
 /* ============================================================================== */
 /* ============================================================================== */
 
-/*********************************************************************************
- * @ingroup p33a-pral-dma-properties
- * @brief   Gets the number of available peripheral instances
- * @details
- *  This variable is used to determine the number of available instances of the
- *  peripheral by returning the number of array elements of the instance handle
- *  list.
- **********************************************************************************/
-static const uint32_t p33_DmaInstances = (sizeof(p33_DmaChannel_Handles)/sizeof(p33_DmaChannel_Handles[0]));
+static inline int p33_DmaModule_PowerOn(void)
+{
+    #ifdef _DMAMD
+    return(p33_DmaInstance_PowerOn(0));
+    #endif   
+}
+
+static inline int p33_DmaModule_PowerOff(void)
+{
+    #ifdef _DMAMD
+    return(p33_DmaInstance_PowerOn(0));
+    #endif   
+}
 
 /*********************************************************************************
  * @ingroup p33a-pral-dma-module-methods
@@ -112,11 +126,16 @@ static inline P33A_DMA_MODULE_t p33_DmaModule_GetConfig(void)
  *     loaded and written directly.
  * 
  *********************************************************************************/
-static inline uint32_t p33_DmaModule_SetConfig(P33A_DMA_MODULE_t dmaModuleConfig)
+static inline int p33_DmaModule_SetConfig(P33A_DMA_MODULE_t dmaModuleConfig)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_DMA_MODULE_t* dmac;    
 
+    // On devices with single PMD register bit, turn on power
+    #ifdef _DMAMD
+    retval &= p33_DmaModule_PowerOn();
+    #endif
+    
     // Set pointer to memory address of the DMA module base registers
     dmac = p33_DmaModule_GetHandle();
     *dmac = dmaModuleConfig;
@@ -148,17 +167,22 @@ static inline uint32_t p33_DmaModule_SetConfig(P33A_DMA_MODULE_t dmaModuleConfig
  *  @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_DmaInstance_PowerOn(uint32_t dmaInstance)    
+static inline int p33_DmaInstance_PowerOn(uint32_t dmaInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
+    #ifdef _DMAMD
+    _DMAMD = 0;             // Enable power to DMA peripheral module
+    dmaInstance = 0;        // Clear instance parameter
+    retval = (1-_DMAMD);    // Test value of register bit
+    #else
     switch (dmaInstance)
     { 
         #ifdef _DMA0MD
-        case 0: _DMA0MD = 0; break; // Enable power to DMA1 peripheral Instance
+        case 1: _DMA0MD = 0; break; // Enable power to DMA1 peripheral Instance
         #endif
         #ifdef _DMA1MD
         case 1: _DMA1MD = 0; break; // Enable power to DMA1 peripheral Instance
@@ -183,6 +207,8 @@ static inline uint32_t p33_DmaInstance_PowerOn(uint32_t dmaInstance)
         #endif
         default: retval=0; break;
     }
+    #endif
+
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 1; // Lock PMD registers
     #endif
@@ -209,17 +235,22 @@ static inline uint32_t p33_DmaInstance_PowerOn(uint32_t dmaInstance)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_DmaInstance_PowerOff(uint32_t dmaInstance)    
+static inline int p33_DmaInstance_PowerOff(uint32_t dmaInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
+    #ifdef _DMAMD
+    _DMAMD = 1;         // Disable power to DMA peripheral module
+    dmaInstance = 0;    // Clear instance parameter
+    retval = (_DMAMD);  // Test value of register bit
+    #else
     switch (dmaInstance)
     { 
         #ifdef _DMA0MD
-        case 0: _DMA0MD = 1; break; // Disable power to DMA1 peripheral Instance
+        case 0: _DMA0MD = 1; break; // Disable power to DMA0 peripheral Instance
         #endif
         #ifdef _DMA1MD
         case 1: _DMA1MD = 1; break; // Disable power to DMA1 peripheral Instance
@@ -244,6 +275,7 @@ static inline uint32_t p33_DmaInstance_PowerOff(uint32_t dmaInstance)
         #endif
         default: retval=0; break;
     }
+    #endif
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 1; // Lock PMD registers
     #endif
@@ -295,9 +327,9 @@ static inline P33A_DMA_INSTANCE_t p33_DmaInstance_GetConfig(uint32_t dmaInstance
  *  loaded and written directly.
  * 
  *********************************************************************************/
-static inline uint32_t p33_DmaInstance_SetConfig(uint32_t dmaInstance, P33A_DMA_INSTANCE_t dmaConfig)
+static inline int p33_DmaInstance_SetConfig(uint32_t dmaInstance, P33A_DMA_INSTANCE_t dmaConfig)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_DMA_INSTANCE_t* dma;    
 
     if (p33_DmaInstance_Exists(dmaInstance))
@@ -323,7 +355,7 @@ static inline uint32_t p33_DmaInstance_SetConfig(uint32_t dmaInstance, P33A_DMA_
  *  Enables the DMA peripheral instance with its most recent configuration.
  *
  **********************************************************************************/
-static inline uint32_t p33_DmaInstance_Enable(uint32_t dmaInstance)
+static inline int p33_DmaInstance_Enable(uint32_t dmaInstance)
 {
     uint32_t _retval = 1;
     volatile P33A_DMA_INSTANCE_t* _dma;    
@@ -334,8 +366,8 @@ static inline uint32_t p33_DmaInstance_Enable(uint32_t dmaInstance)
         // Capture memory address of DMA peripheral instance Special Function Register block
         _dma = p33_DmaInstance_GetHandle(dmaInstance); 
 
-        _dma->DMACHx.bits.CHEN = 1; // DMA CHEN: Module instance is enabled 
-        _retval = _dma->DMACHx.bits.CHEN; // Read register bit to verify success/failure
+        _dma->DMAxCH.bits.CHEN = 1; // DMA CHEN: Module instance is enabled 
+        _retval = _dma->DMAxCH.bits.CHEN; // Read register bit to verify success/failure
     
     }
     else { _retval = 0; } // Return error code when addressed instance is out-of-range
@@ -354,7 +386,7 @@ static inline uint32_t p33_DmaInstance_Enable(uint32_t dmaInstance)
  *  Disables the DMA peripheral instance with its most recent configuration.
  *
  **********************************************************************************/
-static inline uint32_t p33_DmaInstance_Disable(uint32_t dmaInstance)
+static inline int p33_DmaInstance_Disable(uint32_t dmaInstance)
 {
     uint32_t _retval = 1;
     volatile P33A_DMA_INSTANCE_t* _dma;
@@ -365,8 +397,8 @@ static inline uint32_t p33_DmaInstance_Disable(uint32_t dmaInstance)
         // Capture memory address of DMA peripheral instance Special Function Register block
         _dma = p33_DmaInstance_GetHandle(dmaInstance); 
 
-        _dma->DMACHx.bits.CHEN = 0; // DMA CHEN: Module instance is disabled 
-        _retval -= _dma->DMACHx.bits.CHEN; // Read register bit to verify success/failure
+        _dma->DMAxCH.bits.CHEN = 0; // DMA CHEN: Module instance is disabled 
+        _retval -= _dma->DMAxCH.bits.CHEN; // Read register bit to verify success/failure
         
     }
     else { _retval = 0; } // Return error code when addressed instance is out-of-range

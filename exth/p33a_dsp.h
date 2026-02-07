@@ -92,9 +92,9 @@ static const P33A_DSP_CONFIG_t dspConfigExtendedFixedPoint =
  * This routine writes a DSP user-configuration into the core configuration register and verifies
  * the data has been written correctly.
  ******************************************************************************************************/
-static inline uint32_t p33_Dsp_SetConfig(P33A_DSP_CONFIG_t dspConfig)
+static inline int p33_Dsp_SetConfig(P33A_DSP_CONFIG_t dspConfig)
 {
-	int retval=1;
+	int retval = 1;
     volatile P33A_DSP_CONFIG_t* dsp = p33_Dsp_GetHandle();
     *dsp = dspConfig;
     

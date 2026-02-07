@@ -156,9 +156,9 @@ static inline P33A_ISR_MODULE_t p33_Isr_GetConfig(void)
  *     provides templates, which can be loaded and written directly.
  * 
  *********************************************************************************/
-static inline uint32_t p33_Isr_SetConfig(P33A_ISR_MODULE_t isrConfig)
+static inline int p33_Isr_SetConfig(P33A_ISR_MODULE_t isrConfig)
 {
-    int retval=1;
+    int retval = 1;
     volatile P33A_ISR_MODULE_t* isr;    
 
     // Set pointer to memory address of desired Timer 

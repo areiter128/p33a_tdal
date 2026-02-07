@@ -10,80 +10,41 @@
 #define P33A_OPA_SFR_INTERFACE_H
 
 // Include header files
+#include "p33a_devices.h" // include SMPS device family abstraction declarations
+
+#if (P33A_OPA_COUNT > 0) // Only include if peripheral exists
+
+// Include module header files
 #include "p33a_opa-d.h" // Include op-amp peripheral abstraction driver header file
-
-#if defined (__P33SMPS_CK__) // Hide file contents for dual core devices
-
-/*********************************************************************************
- * @ingroup p33a-pral-opa-module-templates
- * @brief   Default RESET configuration of the op-amp module base SFRs
- * @return  OpAmp module special function register data object of type P33A_OPA_MODULE_t
- *
- * @details
- *  Default configuration of the op-amp module SFRs with all its registers 
- *  being reset to their default state when the device comes out of RESET.
- *  Programmers can use this template to reset (dispose) a previously used
- *  op-amp module when it's not used anymore or to ensure a known startup
- *  condition before writing individual configurations to its SFRs.
- * 
- ********************************************************************************/
-static const P33A_OPA_MODULE_t opaModuleConfigClear = 
-{
-    .AMPCON1L.value = 0x0000,
-    .AMPCON1H.value = 0x0000
-};
-
-/*********************************************************************************
- * @ingroup p33a-pral-opa-module-templates
- * @brief   Default configuration of the op-amp module base SFRs
- *
- * @details
- *  Default configuration of the op-amp module SFRs with all its registers 
- *  being reset to their default state when the device comes out of RESET.
- * 
- *  Programmers can use this template to reset a previously set op-amp module
- *  configuration when it's not used anymore or to ensure a known startup
- *  condition before writing individual configurations to its SFRs.
- * 
- ********************************************************************************/
-static const P33A_OPA_MODULE_t opaModuleDefault = 
-{
-    .AMPCON1L.value = 0x0000,
-    .AMPCON1H.value = 0x0007,
-};
 
 /*********************************************************************************
  * @ingroup p33a-pral-opa-instance-templates
- * @brief   Default configuration of the op-amp instance configuration bits in the op-amp module base SFRs
+ * @brief   Default configuration of the op-amp instance configuration bits
  *
  * @details
- *  Default configuration of the op-amp instance SFR bits of the base module
- *  registers being reset to their default state when the device comes out of RESET.
+ *  Default configuration of the op-amp instance SFR bits being reset to their 
+ *  default state when the device comes out of RESET.
  * 
- *  Programmers can use this template to reset a previously set op-amp instance
- *  configuration when it's not used anymore or to ensure a known startup
- *  condition before writing individual configurations to its SFRs.
+ *  Programmers can use this template to reset a previously initialized op-amp 
+ *  instance configuration when it is not used anymore or to ensure a known 
+ *  startup condition before writing individual configurations to its SFRs.
  * 
  ********************************************************************************/
+static const P33A_OPA_INSTANCE_t opaInstanceClear = 
+{
+    .AMPxCON1.value = 0x00000000, // Clear all configurations
+    .AMPxCON2.value = 0x00000000  // Clear all offset correction
+};
+
 static const P33A_OPA_INSTANCE_t opaInstanceDefault = 
 {
-    .AMPEN = 0,
-    .NCHDIS = 0
+    .AMPxCON1.value = 0x0000F000, // AMPEN=1, HPEN=1, UGE=1, DIFFCON=0b10
+    .AMPxCON2.value = 0x00000000  // Clear all offset correction
 };
 
 /* ============================================================================== */
 /* ============================================================================== */
 /* ============================================================================== */
-
-/*********************************************************************************
- * @ingroup p33a-pral-opa-module-properties
- * @brief   Gets the number of available peripheral instances
- * @details
- *  This variable is used to determine the number of available instances of the
- *  peripheral by returning the number of array elements of the instance handle
- *  list.
- **********************************************************************************/
-static const uint32_t p33_OpaInstances = P33A_OPA_COUNT;
 
 /*********************************************************************************
  * @ingroup p33a-pral-opa-module-methods
@@ -103,14 +64,20 @@ static const uint32_t p33_OpaInstances = P33A_OPA_COUNT;
  *  @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_OpaModule_PowerOn(void)
+static inline int p33_Opa_PowerOn(void)
 {
-    uint32_t retval=1;
+    int retval = 1;
 
     #ifdef PMDCON
     _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
     #endif
-    _OPAMPMD = 0; // Turn on power to operational amplifier peripheral
+#if defined (__P33A_PERSEUS__)
+    _OPAMPMD = 1; // Turn off power to all operational amplifier peripheral instances
+#elif defined (__P33A_PEGASUS__)
+    _OPAMD = 1; // Turn off power to all operational amplifier peripheral instances
+#else
+    #pragma message "-- error: selected device not supported by OPA module peripheral register abstraction layer libraries"
+#endif
     #ifdef PMDCON
     _PMDLOCK = 0; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
     #endif
@@ -135,71 +102,26 @@ static inline uint32_t p33_OpaModule_PowerOn(void)
  *  @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_OpaModule_PowerOff(void)
+static inline int p33_Opa_PowerOff(void)
 {
-    uint32_t retval=1;
+    int retval = 1;
 
     #ifdef PMDCON
     _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
     #endif
-    _OPAMPMD = 1; // Turn off power to operational amplifier peripheral
+#if defined (__P33A_PERSEUS__)
+    _OPAMPMD = 1; // Turn off power to all operational amplifier peripheral instances
+#elif defined (__P33A_PEGASUS__)
+    _OPAMD = 1; // Turn off power to all operational amplifier peripheral instances
+#else
+    #pragma message "-- error: selected device not supported by OPA module peripheral register abstraction layer libraries"
+#endif
     #ifdef PMDCON
     _PMDLOCK = 0; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
     #endif
 
     return(retval);
 } 
-
-/*********************************************************************************
- * @ingroup p33a-pral-opa-module-methods
- * @brief   Gets the current configuration from the Operational Amplifier peripheral module base registers
- * @return  P33A_OPA_MODULE_t
- * 
- * @details
- *  This function reads all registers with their current configuration into
- *  a data structure of type P33A_OPA_MODULE_t. Users can read and
- *  verify or modify the configuration to write it back to the op-amp
- *  module registers.
- * 
- *********************************************************************************/
-static inline P33A_OPA_MODULE_t p33_OpaModule_GetConfig(void)
-{
-    volatile P33A_OPA_MODULE_t* opa;
-
-    // Set pointer to memory address of desired Op-Amp instance
-    opa = p33_OpaModule_GetHandle();
-
-    return(*opa);
-}
-
-/*********************************************************************************
- * @ingroup p33a-pral-opa-module-methods
- * @brief   Writes a user-defined configuration to the op-amp module base registers
- * @param   opaModuleConfig Operation Amplifier Peripheral SFR data object of type P33A_OPA_MODULE_t
- * @return  0 = failure, writing op-amp module was not successful
- * @return  1 = success, writing op-amp module was successful
- * 
- * @details
- *  This function writes a user-defined op-amp module configuration of
- *  type P33A_OPA_MODULE_s to the op-amp module base registers. The 
- *  individual register configurations have to be set in user-code 
- *  before calling this function. To simplify the configuration process
- *  of standard functions, this driver provides templates, which can be 
- *  loaded and written directly.
- * 
- *********************************************************************************/
-static inline uint32_t p33_OpaModule_SetConfig(P33A_OPA_MODULE_t opaModuleConfig)
-{
-    uint32_t retval=1;
-    volatile P33A_OPA_MODULE_t* opa;    
-
-    // Set pointer to memory address of the op-amp module base registers
-    opa = p33_OpaModule_GetHandle();
-    *opa = opaModuleConfig;
-    
-    return(retval);
-}
-
 
 /*********************************************************************************
  * @ingroup p33a-pral-opa-instance-methods
@@ -213,94 +135,108 @@ static inline uint32_t p33_OpaModule_SetConfig(P33A_OPA_MODULE_t opaModuleConfig
  *  verify or modify the configuration to write it back to the op-amp
  *  instance register bit locations.
  * 
- * @note
- *  The Operational Amplifier peripheral module incorporates the individual 
- *  op-amp configuration bits into its base registers. The OpaInstance-related
- *  API functions provided by this interface module emulate op-amp instancing 
- *  to simplify instance management in user-code. Op-amp instance configurations
- *  cannot be directly written to the respective registers and must be applied
- *  by using the respective Instance_GetConfig and Instance_SetConfig function
- *  calls.
- * 
 *********************************************************************************/
 static inline P33A_OPA_INSTANCE_t p33_OpaInstance_GetConfig(uint32_t opaInstance)
 {
-    uint32_t instMask = (0x0001 << (opaInstance-1));
-    volatile P33A_OPA_MODULE_t* opa;
-    P33A_OPA_INSTANCE_t regBuffer;
-    
-    // Guard against operations outside available instances
-    if ((0 < opaInstance) && (opaInstance <= P33A_OPA_COUNT))
+    // Set pointer to memory address of the op-amp instance register set
+    if (p33_OpaInstance_Exists(opaInstance))
     {
-        // Set pointer to memory address of desired Op-Amp instance
-        opa = p33_OpaModule_GetHandle();
-
-        // Shift Op-Amp Instance settings to the correct bit position, 
-        // preserving existing settings and the Op-Amp Module Enable bit
-        regBuffer.AMPEN  = ((opa->AMPCON1L.value & instMask) >> (opaInstance-1));
-
-        // Shift Op-Amp Instance settings to the correct bit position, 
-        // preserving existing settings
-        regBuffer.NCHDIS  = ((opa->AMPCON1H.value & instMask) >> (opaInstance-1));
-        return(regBuffer);
+        // Set pointer to memory address of the op-amp instance register set
+        volatile P33A_OPA_INSTANCE_t* opa = p33_OpaInstance_GetHandle(opaInstance);
+        return(*opa);
     }
-    else { return(opaInstanceDefault); }
+    else 
+    { 
+        volatile P33A_OPA_INSTANCE_t opa;
+        return(opa); 
+    }
 }
 
 /*********************************************************************************
  * @ingroup p33a-pral-opa-instance-methods
- * @brief   Writes a user-defined configuration to the op-amp instance register bit locations
- * @param   opaInstance       Instance of the op-amp module of type unsigned integer
- * @param   opaInstanceConfig Operation Amplifier Peripheral Instance SFR data object of type P33A_OPA_INSTANCE_t
- * @return  0 = failure, writing op-amp module was not successful
- * @return  1 = success, writing op-amp module was successful
+ * @brief   Sets the current configuration from the op-amp instance register bits
+ * @param   opaInstance Instance of the op-amp module of type unsigned integer
+ * @return  P33A_OPA_INSTANCE_t
  * 
  * @details
- *  This function writes a user-defined op-amp instance configuration of
- *  type P33A_OPA_INSTANCE_t to the op-amp instance register bits inside 
- *  the op-amp base registers. The individual register configurations have 
- *  to be set in user-code before calling this function. To simplify the 
- *  configuration process of standard functions, this driver provides templates, 
- *  which can be loaded and written directly.
+ *  This function writes user-configured configurations of type P33A_OPA_INSTANCE_t
+ *  to the specified operational amplifier instance configuration register set.
  * 
- * @note
- *  The Operational Amplifier peripheral module incorporates the individual 
- *  op-amp configuration bits into its base registers. The OpeInstance-related
- *  API functions provided by this interface module emulate op-amp instancing 
- *  to simplify instance management in user-code. Op-amp instance configurations
- *  cannot be directly written to the respective registers and must be applied
- *  by using the respective Instance_GetConfig and Instance_SetConfig function
- *  calls.
- * 
- *********************************************************************************/
-static inline uint32_t p33_OpaInstance_SetConfig(uint32_t opaInstance, P33A_OPA_INSTANCE_t opaInstanceConfig)
+*********************************************************************************/
+static inline int p33_OpaInstance_SetConfig(uint32_t opaInstance, P33A_OPA_INSTANCE_t opaConfig)
 {
-    uint32_t retval=1;
-    uint32_t instMask = (0x0001 << (opaInstance-1));
-    uint32_t regBuffer=0;
+    int retval = 1;
 
-    // Guard against operations outside available instances
-    if (opaInstance > P33A_OPA_COUNT) return(0);
-    
-    // Set pointer to memory address of the op-amp module base registers
-    volatile P33A_OPA_MODULE_t* opa = p33_OpaModule_GetHandle();
-    
-    // Shift Op-Amp Instance settings to the correct bit position, 
-    // preserving existing settings and the Op-Amp Module Enable bit
-    regBuffer  = (opa->AMPCON1L.value & ~(instMask & opaInstanceConfig.AMPEN));
-    regBuffer |= instMask;
-    opa->AMPCON1L.value |= regBuffer;
-
-    // Shift Op-Amp Instance settings to the correct bit position, 
-    // preserving existing settings
-    regBuffer  = (opa->AMPCON1H.value & ~(instMask & opaInstanceConfig.NCHDIS));
-    regBuffer |= instMask;
-    opa->AMPCON1H.value |= regBuffer;
-    
+    // Check if instance exists
+    if (p33_OpaInstance_Exists(opaInstance))
+    {
+        // Set pointer to memory address of the op-amp instance register set
+        volatile P33A_OPA_INSTANCE_t* opa = p33_OpaInstance_GetHandle(opaInstance);
+        *opa = opaConfig;
+    }
+    else { retval = 0; }
+        
     return(retval);
 }
 
-#endif /* #if defined (__P33SMPS_CK__) */
+/*********************************************************************************
+ * @ingroup p33a-pral-opa-instance-methods
+ * @brief   Enables a given op-amp instance 
+ * @param   pgInstance Instance of the op-amp instance of type unsigned integer (e.g. 1=OA1, 2=OA2, etc.)
+ * @return  0 = failure, enabling PWM generator was not successful
+ * @return  1 = success, enabling PWM generator was successful
+ * 
+ * @details
+ *  This function enables the specified op-amp instance without modifying
+ *  any other configuration settings. Please ensure that the desired configuration  
+ *  is set before calling this function.
+ * 
+ *********************************************************************************/
+static inline int p33_OpaInstance_Enable(uint32_t opaInstance)
+{
+    int retval = 1;
+
+    // Check if instance exists
+    if (p33_OpaInstance_Exists(opaInstance))
+    {
+        // Set pointer to memory address of the op-amp instance register set
+        volatile P33A_OPA_INSTANCE_t* opa = p33_OpaInstance_GetHandle(opaInstance);
+        opa->AMPxCON1.bits.AMPEN = true;
+    }
+    else { retval = 0; }
+        
+    return(retval);
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-opa-instance-methods
+ * @brief   Disables a given op-amp instance 
+ * @param   pgInstance Instance of the op-amp instance of type unsigned integer (e.g. 1=OA1, 2=OA2, etc.)
+ * @return  0 = failure, enabling PWM generator was not successful
+ * @return  1 = success, enabling PWM generator was successful
+ * 
+ * @details
+ *  This function disables the specified op-amp instance without modifying
+ *  any other configuration settings. 
+ * 
+ *********************************************************************************/
+static inline int p33_OpaInstance_Disable(uint32_t opaInstance)
+{
+    int retval = 1;
+
+    // Check if instance exists
+    if (p33_OpaInstance_Exists(opaInstance))
+    {
+        // Set pointer to memory address of the op-amp instance register set
+        volatile P33A_OPA_INSTANCE_t* opa = p33_OpaInstance_GetHandle(opaInstance);
+        opa->AMPxCON1.bits.AMPEN = false;
+    }
+    else { retval = 0; }
+        
+    return(retval);
+}
+
+#endif /* #if (P33A_OPA_COUNT > 0) */
 #endif /* End of P33A_OPA_SFR_INTERFACE_H */
 
 // __________________________

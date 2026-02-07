@@ -1,9 +1,8 @@
 /**
- * @file    p33_adc.h
- * @see     p33_adc-d.h, p33_adc-f.h
+ * @file    p33a_adc.h
+ * @see     p33a_adc-d.h
  * @brief   Analog-To-Digital Converter (ADC) peripheral register access functions
- * @author  M91406
- * @date    September 4, 2022
+ * @author  A71596
  */
 
 // This is a guard condition so that contents of this file are not included
@@ -14,272 +13,321 @@
 // Include Header Files
 #include <stdint.h>
 
-#include "p33_adc-d.h" // include ADC declarations header file
-#include "p33_port-d.h"
-#include "p33_gpio.h" // include port declarations header file
-#include "p33_adcan.h" // include ADC input access functions header file
+#include "p33a_adc-d.h" // include ADC declarations header file
+#include "p33a_port-d.h"
+#include "p33a_gpio.h" // include port declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-module-templates
- * @brief   Reset configuration of the ADC module base SFRs
+ * @ingroup p33a-pral-adc-core-templates
+ * @brief   Reset configuration of the ADC core base SFRs
  *
  * @details
- *  Default configuration of the ADC module SFRs with all its registers 
+ *  Default configuration of the ADC core SFRs with all its registers 
  *  being reset to their default state when the device comes out of RESET.
  * 
- *  Programmers can use this template to reset a previously set ADC module
+ *  Programmers can use this template to reset a previously set ADC core
  *  configuration when it's not used anymore or to ensure a known startup
  *  condition before writing individual configurations to its SFRs.
  * 
  ********************************************************************************/
-static const P33A_ADC_MODULE_t adcModuleConfigClear = 
+static const P33A_ADC_INSTANCE_t adcConfigClear = 
 {
-   // ADC Module Base Configuration
-    .ADCON.ADON = 0,        ///< ADC module is off
-    .ADCON.ADSIDL = 0,      ///< ADC module continues module operation in Idle mode
-    .ADCON.CLKDIV = 1,      ///< ADC Module Clock Source Divider = 2 Source Clock Periods
-    .ADCON.CLKSEL = 0b00,   ///< ADC Module Clock Source Selection = Fp (Peripheral Clock)
-    .ADCON.EIEN = 0,        ///< Early Interrupts Enable is off (individual interrupts are generated when conversion is done)
-    .ADCON.FORM = 0,        ///< Data Output Format is Integer (right-justified)
-    .ADCON.WARMTIME = 0b1111, ///< ADC Core Enable Delay period is 32,768 Source Clock Periods (maximum)
-    
-    // ADC Module Bandgap Reference Configuration
-    .REFCON.REFCIE = 0,     ///< Band Gap and Reference Voltage Ready Common Interrupt disabled
-    .REFCON.REFERCIE = 0,   ///< Band Gap or Reference Voltage Error Common Interrupt disabled
-    .REFCON.REFSEL = 0,     ///< ADC Reference Voltage Selection: AVDD (only avaialble option)
-    
-    // ADC Module Trigger Configuration
-    .TRGCON.PTGEN = 0,      ///< External Conversion Request Interface (PTG-Trigger Input) disabled 
-    .TRGCON.SHRSAMP = 0,    ///< Clear Shared ADC Core Sampling Direct Control bit
-    .TRGCON.SWCTRG = 0,     ///< Clear Software Common Trigger bit
-    .TRGCON.SUSPEND = 0,    ///< Clear All ADC Core Triggers Disable bit
-    .TRGCON.SUSPCIE = 0,    ///< Clear Suspend All ADC Cores Common Interrupt Enable bit
-
-    .TRGCON.CNVCHSEL = 0,   ///< Clear Channel Number Selection for Software Individual Channel Conversion Trigger
-    .TRGCON.CNVRTCH = 0,    ///< Clear Software Individual Channel Conversion Trigger bit
-    .TRGCON.SWLCTRG = 0     ///< Clear Software Level-Sensitive Common Trigger bit
-};
-
-/*********************************************************************************
- * @ingroup p33a-pral-adc-module-templates
- * @brief   Default configuration of the ADC module base SFRs
- *
- * @details
- *  Default configuration of the ADC module SFRs with all its registers 
- *  being set to their recommended default state for maximum performance.
- *  The overall settings are assumed to be:
- *    - Main Oscillator Frequency = 100 MHz with Fvco = 800 MHz
- *    - Auxiliary PLL Frequency = 500 MHz with AVFCO = 1000 MHz
- *    - Auxiliary PLL VCO Output = AFVCO/4 = 250 MHz
- *    - ADC Input Clock Source = AFVCO/4 = 250 MHz
- *    - ADC Module Clock Divider = 1/2 = 125 MHz
- *    - Prepared to configure ADC Core Input Clock Divider = 1/2 = 62.5 MHz for Tad = 16 ns
- * 
- *  Programmers can use this template to reset a previously set ADC module
- *  configuration when it's not used anymore or to ensure a known startup
- *  condition before writing individual configurations to its SFRs.
- * 
- ********************************************************************************/
-static const P33A_ADC_MODULE_t adcModuleConfigDefault = 
-{
-    // ADC Module Base Configuration
-    .ADCON.ADON = 0,        ///< ADC module is off
-    .ADCON.ADSIDL = 0,      ///< ADC module continues module operation in Idle mode
-    .ADCON.CLKDIV = 1,      ///< ADC Module Clock Source Divider = 2 Source Clock Periods (assuming AVCO = 250 MHz = 125 MHz)
-    .ADCON.CLKSEL = 0b10,   ///< ADC Module Clock Source Selection = AFVCO/4 (assuming 1 GHz AVCO = 250 MHz)
-    .ADCON.EIEN = 1,        ///< Early Interrupts Enable is on (individual interrupts are generated EISEL clock periods prior to conversion being done)
-    .ADCON.FORM = 0,        ///< Data Output Format is Integer (right-justified)
-    .ADCON.WARMTIME = 0b1011, ///< ADC Core Enable Delay period is 2,048 Source Clock Periods
-    
-    // ADC Module Bandgap Reference Configuration
-    .REFCON.REFCIE = 0,     ///< Band Gap and Reference Voltage Ready Common Interrupt disabled
-    .REFCON.REFERCIE = 0,   ///< Band Gap or Reference Voltage Error Common Interrupt disabled
-    .REFCON.REFSEL = 0,     ///< ADC Reference Voltage Selection: AVDD (only available option)
-    
-    // ADC Module Trigger Configuration
-    .TRGCON.PTGEN = 0,      ///< External Conversion Request Interface (PTG-Trigger Input) disabled 
-    .TRGCON.SHRSAMP = 0,    ///< Clear Shared ADC Core Sampling Direct Control bit
-    .TRGCON.SWCTRG = 0,     ///< Clear Software Common Trigger bit
-    .TRGCON.SWLCTRG = 0,    ///< Clear Software Level-Sensitive Common Trigger bit
-    .TRGCON.SUSPEND = 0,    ///< Clear All ADC Core Triggers Disable bit
-    .TRGCON.SUSPCIE = 0,    ///< Clear Suspend All ADC Cores Common Interrupt Enable bit
-    .TRGCON.SUSPRDY = 0,    ///< Clear All ADC Cores Suspended Flag bit
-    .TRGCON.CNVCHSEL = 0,   ///< Clear Channel Number Selection for Software Individual Channel Conversion Trigger
-    .TRGCON.CNVRTCH = 0     ///< Clear Software Individual Channel Conversion Trigger bit
-
+    .ADnCON.value     = 0x00000060,
+    .ADnDATAOVR.value = 0x00000000,
+    .ADnSTAT.value    = 0x00000000,
+    .ADnCMPSTAT.value = 0x00000000,
+    .ADnSWTRG.value   = 0x00000000
 };
 
 /*********************************************************************************
  * @ingroup p33a-pral-adcan-templates
- * @brief   Default RESET configuration of any ADC Core instance SFRs
+ * @brief   Reset configuration of the ADC input channel base SFRs
  *
  * @details
- *  Default configuration to reset any ADC Core SFR set to its default
- *  configuration present after device is coming out of RESET.
- * 
- *  Programmers can use this template to reset a previously set ADC module
- *  configuration when it's not used anymore or to ensure a known startup
- *  condition before writing individual configurations to its SFRs.
- * 
- ********************************************************************************/
-static const P33A_ADCORE_INSTANCE_t adcCoreConfigClear = 
-{
-    .CxEN = false,    ///< ADC Core Enable Bit: disabled
-    .ADCS = 0,        ///< ADC Core Input Clock Divider = 1/2 (= 62.5 MHz, Tad = 16 ns)
-    .CHS = 0,         ///< Default ADC Input Pin
-    .CIE = false,     ///< ADC Core REady Interrupt disabled
-    .CxPWR = false,   ///< ADC Core Power Bit: disabled
-    .EISEL = 0b111,   ///< ADC Core Early Interrupt Period: Interrupts are triggered 8 Tad early
-    .RES = 0b11,      ///< ADC Core Resolution: 12 bit
-    .SAMC = 0,        ///< ADC Core Conversion Delay Selection bits: 2 Tad
-    .SAMCxEN = false  ///< ADC Core 1 Conversion Delay Enable bit
-};
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
- * @brief   Default configuration of the Dedicated ADC Core instance SFRs
- *
- * @details
- *  Default configuration of an Dedicated ADC Core SFR set with all its settings
- *  being set to their recommended defaults for maximum performance when driven
- *  by 125 MHz input clock.
- * 
- ********************************************************************************/
-static const P33A_ADCORE_INSTANCE_t adcDedicatedCoreConfigDefault = 
-{
-    .CxEN = false,    ///< ADC Core Enable Bit: disabled
-    .ADCS = 1,        ///< ADC Core Input Clock Divider = 1/2 (= 62.5 MHz, Tad = 16 ns)
-    .CHS = 0,         ///< Default ADC Input Pin
-    .CIE = false,     ///< ADC Core Ready Interrupt disabled
-    .CxPWR = false,   ///< ADC Core Power Bit: disabled
-    .EISEL = 0b111,   ///< ADC Core Early Interrupt Period: Interrupts are triggered 8 Tad early
-    .RES = 0b11,      ///< ADC Core Resolution: 12 bit
-    .SAMC = 0,        ///< ADC Core Conversion Delay Selection bits: 2 Tad
-    .SAMCxEN = true   ///< ADC Core Conversion Delay Enable bit
-};
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
- * @brief   Default configuration of the Shared ADC Core instance SFRs
- *
- * @details
- *  Default configuration of the Shared ADC Core SFR set with all its settings
- *  being set to their recommended defaults for maximum performance when driven
- *  by 125 MHz input clock.
- * 
- ********************************************************************************/
-static const P33A_ADCORE_INSTANCE_t adcSharedCoreConfigDefault = 
-{
-    .CxEN = false,    ///< ADC Core Enable Bit: disabled
-    .ADCS = 1,        ///< ADC Core Input Clock Divider = 1/2 (= 62.5 MHz, Tad = 16 ns)
-    .CHS = 0,         ///< Default ADC Input Pin (can be ignored, not applicable for shared ADC core)
-    .CIE = false,     ///< ADC Core Ready Interrupt disabled
-    .CxPWR = false,   ///< ADC Core Power Bit: disabled
-    .EISEL = 0b111,   ///< ADC Core Early Interrupt Period: Interrupts are triggered 8 Tad early
-    .RES = 0b11,      ///< ADC Core Resolution: 12 bit
-    .SAMC = 6,        ///< ADC Core Conversion Delay Selection bits: 8x Tad = 128ns @ Tad=16ns
-    .SAMCxEN = true   ///< ADC Core Conversion Delay Enable bit
-};
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
- * @brief   Default configuration of the ADC input instance SFRs
- *
- * @details
- *  Default configuration of an ADC Input Instance SFR set with all its settings
+ *  Default configuration of the ADC input channel SFRs with all its registers 
  *  being reset to their default state when the device comes out of RESET.
  * 
  *  Programmers can use this template to reset a previously set ADC input 
- *  instance configuration when it's not used anymore or to ensure a known 
+ *  channel configuration when it's not used anymore or to ensure a known 
  *  startup condition before writing individual configurations to its SFRs.
  * 
  ********************************************************************************/
 static const P33A_ADCAN_INSTANCE_t adcAnConfigClear = 
 {
-    .Enable = false, ///< Disable analog functions of analog input pin
-    .DIFF = 0,       ///< Set pin to Single Ended mode
-    .SIGN = 0,       ///< Set data output to Unsigned
-    .TRGSRC = 0,     ///< Clear trigger source selection
-    .IE = 0,         ///< Disable interrupt generation
-    .EIE = 0,        ///< Disable early interrupt generation
-    .LVLEN = 0       ///> Disable level trigger mode
+#if defined (__P33A_PERSEUS__)
+    .CON.value   = 0x00000000,
+#elif defined (__P33A_PEGASUS__)
+    .CON1.value   = 0x00000000,
+    .CON2.value   = 0x00000000,
+#else
+#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#endif
+    .DATA.value  = 0x00000000,
+    .CNT.value   = 0x00000000,
+    .ACC.value   = 0x00000000,
+    .CMPLO.value = 0x00000000,
+    .CMPHI.value = 0x00000000
 };
 
-static const P33A_ADCAN_INSTANCE_t adcAnConfigDefault = 
+/*********************************************************************************
+ * @ingroup p33a-pral-adcan-templates
+ * @brief   Single conversion mode configuration of ADC input channel
+ *
+ * @details
+ *  Basic configuration of an ADC input channel that sets the register to single
+ *  conversion mode with result format set to single ended input mode and unsigned
+ *  data, sampling time set to 6.5 TAD (81.25nS), and trigger source 1 set to 
+ *  software trigger.
+ * 
+ *  Programmers can use this template to easily configure a previously set ADC 
+ *  channel to single sample mode. Other register members configured in this
+ *  template can still be modified as single bits in the user interface depending
+ *  on the user application.
+ * 
+ ********************************************************************************/
+static const P33A_ADCAN_INSTANCE_t adcAnConfigSingle = 
 {
-    .Enable = false, ///< Enable analog functions of analog input pin
-    .DIFF = 0,       ///< Set pin to Single Ended mode
-    .SIGN = 0,       ///< Set data output to Unsigned
-    .TRGSRC = 0,     ///< Clear trigger source selection
-    .IE = 0,         ///< Disable interrupt generation
-    .EIE = 1,        ///< Enable early interrupt generation
-    .LVLEN = 0       ///> Disable level trigger mode
+    /* Initialize register for ADC channel single conversion mode
+     * Sampling Mode Selection bit:     [00] Single sample
+     * Signed Result Format Enable bit: [0] Single ended input mode, data is output as unsigned
+     * Sampling Time Selection bit:     [011] 6.5 TAD (81.25nS)
+     * Trigger Source Selection bit:    [00001] Software trigger
+     */
+#if defined (__P33A_PERSEUS__)
+    .CON.bits.MODE = 0b00,
+    .CON.bits.DIFF = 0b0,
+    .CON.bits.SAMC = 0b011,
+    .CON.bits.TRG1SRC = 0b00001
+#elif defined (__P33A_PEGASUS__)
+    .CON1.bits.MODE = 0b00,
+    .CON1.bits.DIFF = 0b0,
+    .CON1.bits.SAMC = 0b011,
+    .CON1.bits.TRG1SRC = 0b00001
+#else
+#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#endif            
+};
+
+/*********************************************************************************
+ * @ingroup p33a-pral-adcan-templates
+ * @brief   Window conversion mode configuration of ADC input channel
+ *
+ * @details
+ *  Basic configuration of an ADC input channel that sets the register to window
+ *  conversion mode with result format set to single ended input mode and unsigned
+ *  data, sampling time set to 6.5 TAD (81.25nS), and trigger source 1 would be 
+ *  from an external pin, trigger source 2 set to conversion repeat timer triggered
+ *  by RPTCNT register, and the maximum number of samples is set to 0xFFFF.
+ * 
+ *  Programmers can use this template to easily configure a previously set ADC 
+ *  channel to window sampling mode. Other register members configured in this
+ *  template can still be modified as single bits in the user interface depending
+ *  on the user application.
+ * 
+ ********************************************************************************/
+static const P33A_ADCAN_INSTANCE_t adcAnConfigWindow = 
+{
+    /* Initialize register for ADC channel window conversion mode
+     * Sampling Mode Selection bit:     [01] Window conversion
+     * Signed Result Format Enable bit: [0] Single ended input mode, data is output as unsigned
+     * Sampling Time Selection bit:     [011] 6.5 TAD (81.25nS)
+     * Trigger Source 1 Selection bit:  [11111] ADTRG31
+     * Trigger Source 2 Selection bit:  [00011] Conversion repeat timer triggered by RPTCNT register
+     */
+#if defined (__P33A_PERSEUS__)
+    .CON.bits.MODE = 0b01,
+    .CON.bits.DIFF = 0b0,
+    .CON.bits.SAMC = 0b011,
+    .CON.bits.TRG1SRC = 0b11111,
+    .CON.bits.TRG2SRC = 0b00011,
+#elif defined (__P33A_PEGASUS__)
+    .CON1.bits.MODE = 0b01,
+    .CON1.bits.DIFF = 0b0,
+    .CON1.bits.SAMC = 0b011,
+    .CON1.bits.TRG1SRC = 0b11111,
+    .CON1.bits.TRG2SRC = 0b00011,
+#else
+#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#endif   
+    /* Initialize the limit for the accumulated samples number
+     * Maximum number of samples = 0xFFFF
+     */
+    .CNT.bits.CNT = 0xFFFF
+};
+
+/*********************************************************************************
+ * @ingroup p33a-pral-adcan-templates
+ * @brief   Integration conversion mode configuration of ADC input channel
+ *
+ * @details
+ *  Basic configuration of an ADC input channel that sets the register to integration
+ *  conversion mode with sampling time set to 6.5 TAD (81.25nS), trigger source 1 
+ *  set to software trigger, trigger source 2 set to conversion repeat timer triggered
+ *  by RPTCNT register, and the number of samples is set to 123.
+ * 
+ *  Programmers can use this template to easily configure a previously set ADC 
+ *  channel to integration sampling mode. Other register members configured in this
+ *  template can still be modified as single bits in the user interface depending
+ *  on the user application.
+ * 
+ ********************************************************************************/
+static const P33A_ADCAN_INSTANCE_t adcAnConfigIntegration = 
+{
+    /* Initialize register for ADC channel integration of multiple samples
+     * Sampling Mode Selection bit:     [10] Integration conversion
+     * Signed Result Format Enable bit: [0] Single ended input mode, data is output as unsigned
+     * Sampling Time Selection bit:     [011] 6.5 TAD (81.25nS)
+     * Trigger Source 1 Selection bit:  [00001] Software trigger
+     * Trigger Source 2 Selection bit:  [00011] Conversion repeat timer triggered by RPTCNT register
+     */
+#if defined (__P33A_PERSEUS__)
+    .CON.bits.MODE = 0b10,
+    .CON.bits.SAMC = 0b011,
+    .CON.bits.DIFF = 0b0,
+    .CON.bits.TRG1SRC = 0b00001,
+    .CON.bits.TRG2SRC = 0b00011,
+#elif defined (__P33A_PEGASUS__)
+    .CON1.bits.MODE = 0b10,
+    .CON1.bits.SAMC = 0b011,
+    .CON1.bits.DIFF = 0b0,
+    .CON1.bits.TRG1SRC = 0b00001,
+    .CON1.bits.TRG2SRC = 0b00011,
+#else
+#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#endif  
+    /* Initialize the number of samples
+     * Number of samples = 123
+     */
+    .CNT.bits.CNT = 123
+};
+
+/*********************************************************************************
+ * @ingroup p33a-pral-adcan-templates
+ * @brief   Oversampling conversion mode configuration of ADC input channel
+ *
+ * @details
+ *  Basic configuration of an ADC input channel that sets the register to oversampling
+ *  conversion mode with number of samples set to 16 (14 bits result in ADnDATAx 
+ *  register), oversampling burst mode is enabled, sampling time set to 6.5 TAD 
+ *  (81.25nS), trigger source 1 set to software trigger, and trigger source 2 
+ *  set to immediate re-trigger request.
+ * 
+ *  Programmers can use this template to easily configure a previously set ADC 
+ *  channel to oversampling conversion mode. Other register members configured in this
+ *  template can still be modified as single bits in the user interface depending
+ *  on the user application.
+ * 
+ ********************************************************************************/
+static const P33A_ADCAN_INSTANCE_t adcAnConfigOversampling = 
+{
+    /* Initialize register for ADC channel integration of multiple samples
+     * Sampling Mode Selection bit:     [11] Oversampling conversion
+     * Number of Samples Selection bit: [01] 16 samples, 14 bits result in ADnDATAx register
+     * Burst Mode Enable bit:           [1] Conversion cannot be interrupted by high priority channels conversion requests
+     * Sampling Time Selection bit:     [011] 6.5 TAD (81.25nS)
+     * Trigger Source 1 Selection bit:  [00001] Software trigger
+     * Trigger Source 2 Selection bit:  [00010] Immediate re-trigger request
+     */
+#if defined (__P33A_PERSEUS__)
+    .CON.bits.MODE = 0b11,
+    .CON.bits.SAMC = 0b011,
+    .CON.bits.ACCNUM = 0b01,
+    .CON.bits.ACCBRST = 0b1,
+    .CON.bits.TRG1SRC = 0b00001,
+    .CON.bits.TRG2SRC = 0b00010
+#elif defined (__P33A_PEGASUS__)
+    .CON1.bits.MODE = 0b11,
+    .CON1.bits.SAMC = 0b011,
+    .CON1.bits.ACCNUM = 0b01,
+    .CON2.bits.ACCBRST = 0b1,
+    .CON1.bits.TRG1SRC = 0b00001,
+    .CON1.bits.TRG2SRC = 0b00010
+#else
+#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#endif  
+    
 };
 
 /* ============================================================================== */
 /* ============================================================================== */
 /* ============================================================================== */
-
-/* PRIVATE DECLARATIONS */
-static uint32_t adcAnMask=0;  // Tracking mask for all utilized ADC inputs
-static uint16_t adcCoreMask=0; // Tracking mask for all utilized ADC Cores
 
 // ==================================================================================
-// ADC MODULE BASE CONFIGURATION HANDLERS
+// ADC CORE BASE CONFIGURATION HANDLERS
 // ==================================================================================
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-module-methods
+ * @ingroup p33a-pral-adc-core-methods
  * @brief   Enables power to an ADC peripheral instance
- * @return  0 = failure, turning on power to ADC module was not successful
- * @return  1 = success, turning on power to ADC module was successful
+ * @return  0 = failure, turning on power to ADC core was not successful
+ * @return  1 = success, turning on power to ADC core was successful
  * @details
  *  Peripheral Module Disable (PMD) registers allow to cut power to 
  *  unused peripherals to reduce power consumption. This routine turns
- *  on the power supply to the ADC peripheral module.
+ *  on the power supply to the specified ADC core peripheral.
  *
  * @note
  *  When power to the peripheral is turned on, all registers are reset
  *  to their default values, requiring the peripheral to be reconfigured
- *  in user code.
+ *  in user code. 
+ * 
+ *  While power to the peripheral is off, any read or write to its special
+ *  function registers will fail.
  *
  *  @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint16_t p33_AdcModule_PowerOn(void)
+static inline int p33_AdcInstance_PowerOn(uint32_t adcInstance)
 {
-    uint32_t retval=1;
+    int retval = 1U;
 
     #ifdef PMDCON
-    _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
+    PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
-    #if defined (_ABGMD)
-    _ABGMD = 0;         // Turn on power to analog bandgap reference
-    retval &= (1-_ABGMD);
-    #endif
-    #if defined (_ADCMD)
-    _ADCMD = 0; 		// Turn on power to ADC module
-    retval &= (1-_ADCMD);
-    #elif defined (_ADC1MD)
-    _ADC1MD = 0;        // Turn on power to ADC module
-    retval &= (1-_ADC1MD);
-    #endif
+    switch (adcInstance)
+    {
+        #ifdef _ADC1MD
+        case 1: _ADC1MD = 0; break; // Enable power to ADC core 1 peripheral
+        #endif
+        #ifdef _ADC1MD
+        case 2: _ADC2MD = 0; break; // Enable power to ADC core 2 peripheral
+        #endif
+        #ifdef _ADC3MD
+        case 3: _ADC3MD = 0; break; // Enable power to ADC core 3 peripheral 
+        #endif
+        #ifdef _ADC4MD
+        case 4: _ADC4MD = 0; break; // Enable power to ADC core 4 peripheral 
+        #endif
+        #ifdef _ADC5MD
+        case 5: _ADC5MD = 0; break; // Enable power to ADC core 5 peripheral 
+        #endif
+        #ifdef _ADC6MD
+        case 6: _ADC6MD = 0; break; // Enable power to ADC core 6 peripheral 
+        #endif
+        #ifdef _ADC7MD
+        case 7: _ADC7MD = 0; break; // Enable power to ADC core 7 peripheral 
+        #endif
+        #ifdef _ADC8MD
+        case 8: _ADC8MD = 0; break; // Enable power to ADC core 8 peripheral 
+        #endif
+        default: retval = 0;        // return error
+    }
     #ifdef PMDCON
-    _PMDLOCK = 0;// Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
+    PMDCONbits.PMDLOCK = 1; // Lock PMD registers
     #endif
 
     return(retval);
 } 
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-module-methods
+ * @ingroup p33a-pral-adc-core-methods
  * @brief   Disables power to an ADC peripheral instance
- * @return  0 = failure, turning off power to ADC module was not successful
- * @return  1 = success, turning off power to ADC module was successful
+ * @return  0 = failure, turning off power to ADC core was not successful
+ * @return  1 = success, turning off power to ADC core was successful
  * @details
  *  Peripheral Module Disable (PMD) registers allow to cut power to 
  *  unused peripherals to reduce power consumption. This routine turns
- *  off the power supply to the ADC peripheral module.
+ *  off the power supply to the ADC peripheral core.
  *
  * @note
  *  When power to the peripheral is turned off, all registers get inaccessible
@@ -288,193 +336,172 @@ static inline uint16_t p33_AdcModule_PowerOn(void)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint16_t p33_AdcModule_PowerOff(void)
+static inline int p33_AdcInstance_PowerOff(uint32_t adcInstance)
 {
-    uint32_t retval=1;
-    
-    #ifdef PMDCON
-    _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
-    #endif
-    #if defined (_ABGMD)
-    _ABGMD = 1;         // Turn off power to analog bandgap reference
-    retval &= (_ABGMD);
-    #endif
-    #if defined (_ADCMD)
-    _ADCMD = 1; 		// Turn off power to ADC module
-    retval &= (_ADCMD);
-    #elif defined (_ADC1MD)
-    _ADC1MD = 1; 		// Turn off power to ADC module
-    retval &= (_ADC1MD);
-    #else
-    retval = 0;
-    #endif
-    #ifdef PMDCON
-    _PMDLOCK = 0; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
-    #endif
-    return(retval);
-}
+    int retval = 1U;
 
-/***********************************************************************************
- * @ingroup p33a-pral-adc-module-methods
- * @brief   Enables the ADC module and all utilized ADC cores
- * @return  0 = failure, enabling ADC peripheral module was not successful
- * @return  1 = success, enabling ADC peripheral module was successful
- * 
- * @details
- *  Enables all utilized ADC cores by respecting warm-up time and READY status 
- *  bits before enabling the ADC module.
- *
- **********************************************************************************/
-static inline uint16_t p33_AdcModule_Enable(void)
-{
-    uint32_t retval=1;
-    uint16_t _bitmsk=0;
-    uint16_t _timeout=0;
-    
-	_ADON = true;      // Enable ADC module
-    retval &= _ADON;   // Check if ADC module is enabled
-    
-    // Enable sequence for all utilized ADC cores
-    ADCON3H |= adcCoreMask; // Enable all utilized ADC cores
-    ADCON5L |= adcCoreMask; // Enable power to all utilized ADC cores
-    
-    _bitmsk = ((adcCoreMask << 8) | adcCoreMask);
-    while(!(ADCON5L & _bitmsk) && (_timeout++ < 0xFFFE) );
-    retval &= (bool)(ADCON5L & _bitmsk);
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
+    #endif
+    switch (adcInstance)
+    {
+        #ifdef _ADC1MD
+        case 1: _ADC1MD = 1; break; // Disable power to ADC core 1 peripheral
+        #endif
+        #ifdef _ADC1MD
+        case 2: _ADC2MD = 1; break; // Disable power to ADC core 2 peripheral
+        #endif
+        #ifdef _ADC3MD
+        case 3: _ADC3MD = 1; break; // Disable power to ADC core 3 peripheral
+        #endif
+        #ifdef _ADC4MD
+        case 4: _ADC4MD = 1; break; // Disable power to ADC core 4 peripheral 
+        #endif
+        #ifdef _ADC5MD
+        case 5: _ADC5MD = 1; break; // Disable power to ADC core 5 peripheral 
+        #endif
+        #ifdef _ADC6MD
+        case 6: _ADC6MD = 1; break; // Disable power to ADC core 6 peripheral 
+        #endif
+        #ifdef _ADC7MD
+        case 7: _ADC7MD = 1; break; // Disable power to ADC core 7 peripheral 
+        #endif
+        #ifdef _ADC8MD
+        case 8: _ADC8MD = 1; break; // Disable power to ADC core 8 peripheral 
+        #endif
+        default: retval = 0;        // return error
+    }
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 1; // Lock PMD registers
+    #endif
 
     return(retval);
 }
 
 /***********************************************************************************
- * @ingroup p33a-pral-adc-module-methods
- * @brief   Disables the ADC module and all utilized ADC cores
- * @return  0 = failure, disabling ADC peripheral module was not successful
- * @return  1 = success, disabling ADC peripheral module was successful
+ * @ingroup p33a-pral-adc-core-methods
+ * @brief   Enables the specified ADC core instance
+ * @return  0 = failure, enabling ADC core peripheral was not successful
+ * @return  1 = success, enabling ADC core peripheral was successful
  * 
  * @details
- *  Disables all utilized ADC cores, turns off power to all ADC cores and 
- *  disables the ADC module.
+ *  Enables the specified ADC instance by respecting warm-up time and READY status 
+ *  bits and calibration status before enabling the ADC core. If the core is not
+ *  powered, call p33_AdcInstance_PowerOn() before calling this function.
  *
  **********************************************************************************/
-static inline uint16_t p33_AdcModule_Disable(void)
+static inline int p33_AdcInstance_Enable(uint32_t adcInstance)
 {
-    uint32_t retval=1;
+    int retval = 1U;
+    
+    if(p33_AdcInstance_Exists(adcInstance))
+    {
+        volatile P33A_ADC_INSTANCE_t* adc = p33_AdcInstance_GetHandle(adcInstance);
+        adc->ADnCON.bits.ON = 1;        // ADC core is enabled
+        retval = adc->ADnCON.bits.ON;   // Check if ADC core has been enabled
+    }
+    else {return(0);}
+    
+    return(retval);
+}
 
-    // Enable sequence for all utilized ADC cores
-    ADCON3H &= 0xFF00;  // Disable all utilized ADC cores
-    ADCON5L &= 0xFF00;  // Disable power to all utilized ADC cores
-	_ADON = false;      // Disable ADC module
-    retval &= (bool)(_ADON == false);
+/***********************************************************************************
+ * @ingroup p33a-pral-adc-core-methods
+ * @brief   Disables the specified ADC core instance
+ * @return  0 = failure, disabling ADC core peripheral was not successful
+ * @return  1 = success, disabling ADC core peripheral was successful
+ * 
+ * @details
+ *  Disables the specified ADC instance but keeps them powered. To 
+ *  turn power to the ADC core off, call p33_AdcInstance_PowerOff()
+ *  after the ADC core has successfully been disabled.
+ *
+ **********************************************************************************/
+static inline int p33_AdcInstance_Disable(uint32_t adcInstance)
+{
+    int retval = 1U;
+    volatile P33A_ADC_INSTANCE_t* adc;
+    
+    // Check if addressed instance is within valid range
+    if (p33_AdcInstance_Exists(adcInstance))
+    {
+        // Set pointer to memory address of desired ADC instance
+        adc = p33_AdcInstance_GetHandle(adcInstance);
+        adc->ADnCON.bits.ON = 0;  // ADC core is disabled
 
+        // Verifying configuration process
+        retval &= (bool)(adc->ADnCON.bits.ON == 0);
+    }
+    else {return(0);}  // Return error code when addressed instance is out-of-range
+    
     return(retval);    // Returns success/failure of ADC enable state
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-module-methods
- * @brief   Read the current configuration from the ADC module base registers
- * @return  ADC module special function register data object of type P33A_ADC_MODULE_t
+ * @ingroup p33a-pral-adc-methods
+ * @brief   Getting the contents of all ADC ports registers to the desired ADC instance
+ * @param   adcInstance - Instance of the ADC port (e.g. 1=ADC1, 2=ADC2, etc.) of type unsigned integer
+ * @return  Generic ADC port Special Function Register set of type P33A_ADC_INSTANCE_t
  * 
  * @details
- *  This function reads all registers with their current configuration into
- *  a data structure of type P33A_ADC_MODULE_t. Users can read and 
- *  verify or modify the configuration to write it back to the ADC 
- *  peripheral module base registers.
+ *  This function copies the contents of all ADC core registers of the 
+ *  specified generator instance (e.g. AD1) to a user variable of type 
+ *  P33A_ADC_CORE_t. This 'virtual' ADC configuration can then, for  
+ *  example, be analyzed and/or modified in user code and applied to  
+ *  another ADC core using function p33_AdcInstance_SetConfig(...). 
  * 
  *********************************************************************************/
-static inline P33A_ADC_MODULE_t p33_AdcModule_GetConfig(void)
+static inline P33A_ADC_INSTANCE_t p33_AdcInstance_GetConfig(uint32_t adcInstance)
 {
-    P33A_ADC_MODULE_t adcConfig;
+    volatile P33A_ADC_INSTANCE_t* adc;
     
-    // Capture ADC module base register settings
-    adcConfig.ADCON.ADON = _ADON; 
-    adcConfig.ADCON.ADSIDL = _ADSIDL;
-    adcConfig.ADCON.CLKSEL = ADCON3Hbits.CLKSEL;
-    adcConfig.ADCON.CLKDIV = ADCON3Hbits.CLKDIV;
-    adcConfig.ADCON.EIEN = ADCON2Lbits.EIEN;
-    adcConfig.ADCON.FORM = ADCON1Hbits.FORM;
-    
-    #ifdef ADCON5H // only applicable for multi-ADC devices 
-    adcConfig.ADCON.WARMTIME = ADCON5Hbits.WARMTIME;
-    #endif
-    
-    // Capture ADC module bandgap reference register settings
-    adcConfig.REFCON.REFSEL = _REFSEL; 
-    adcConfig.REFCON.REFERCIE = _REFERCIE;
-    adcConfig.REFCON.REFCIE = _REFCIE;
-    adcConfig.REFCON.REFERR = _REFERR;
-    adcConfig.REFCON.REFRDY = _REFRDY;
-    
-    // Capture ADC module trigger configuration register settings
-    adcConfig.TRGCON.PTGEN = ADCON2Lbits.PTGEN; 
-    adcConfig.TRGCON.CNVRTCH = _CNVRTCH;
-    adcConfig.TRGCON.CNVCHSEL = _CNVCHSEL;
-    adcConfig.TRGCON.SWCTRG = _SWCTRG;
-    adcConfig.TRGCON.SWLCTRG = _SWLCTRG;
-    adcConfig.TRGCON.SHRSAMP = _SHRSAMP;
-    adcConfig.TRGCON.SUSPEND = _SUSPEND;
-    adcConfig.TRGCON.SUSPCIE = _SUSPCIE;
-    adcConfig.TRGCON.SUSPRDY = _SUSPRDY;
-    
-    return(adcConfig);
+    // Check if addressed instance is within valid range
+    if (p33_AdcInstance_Exists(adcInstance))
+    {
+        // Set pointer to memory address of desired ADC instance
+        adc = p33_AdcInstance_GetHandle(adcInstance);
+        
+        return(*adc);
+    }
+    else {return(adcConfigClear);}  // Return clear configuration when addressed instance is out-of-range
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-adc-module-methods
- * @brief   Writes a user-defined configuration to the ADC module base registers
- * @param   adcConfig: ADC module special function register data object of type P33A_ADC_MODULE_t
- * @return  0 = failure, writing to ADC module base registers was not successful
- * @return  1 = success, writing to ADC module base registers was successful
+ * @ingroup p33a-pral-adc-core-methods
+ * @brief   Writes a user-defined configuration to the ADC core base registers
+ * @param   adcConfig: ADC core special function register data object of type P33A_ADC_INSTANCE_t
+ * @return  0 = failure, writing to ADC core base registers was not successful
+ * @return  1 = success, writing to ADC core base registers was successful
  * 
  * @details
- *  This function writes a user-defined ADC module configuration of 
- *  type P33A_ADC_MODULE_t to the ADC module base registers. The individual
+ *  This function writes a user-defined ADC core configuration of 
+ *  type P33A_ADC_INSTANCE_t to the ADC core base registers. The individual
  *  configurations must be set in user-code before calling this function. 
  *  To simplify the configuration process of standard functions, this 
- *  abstraction module provides templates, which can be loaded and 
+ *  abstraction core provides templates, which can be loaded and 
  *  written directly.
  * 
  * @note
- *  When a new configuration is written to the ADC module, the ADC module 
+ *  When a new configuration is written to the ADC core, the ADC core 
  *  will be disabled by default before the WRITE action is performed. The
- *  ADC module is NOT re-enabled automatically. Instead, please call the
- *  dedicated p33_AdcModule_Enable() function to ensure ADC cores and ADC
- *  module passes the enable sequence in a deterministic order, preventing 
+ *  ADC core is NOT re-enabled automatically. Instead, please call the
+ *  dedicated p33_AdcInstance_Enable() function to ensure ADC cores passes 
+ *  the enable sequence in a deterministic order, preventing 
  *  undesired behavior during the reconfiguration process.
  * 
  *********************************************************************************/
-static inline uint16_t p33_AdcModule_SetConfig(P33A_ADC_MODULE_t adcConfig)
+static inline int p33_AdcInstance_SetConfig(uint32_t adcInstance, P33A_ADC_INSTANCE_t adcConfig)
 {
-    uint32_t retval=1;
+    int retval = 1U;
     
-    // Force Enable bit state to FALSE during block-update of register settings
-    _ADON = 0; 
-    
-    // Capture ADC module base register settings
-    _ADSIDL = adcConfig.ADCON.ADSIDL;
-    ADCON3Hbits.CLKSEL = adcConfig.ADCON.CLKSEL;
-    ADCON3Hbits.CLKDIV = adcConfig.ADCON.CLKDIV;
-    ADCON2Lbits.EIEN = adcConfig.ADCON.EIEN;
-    ADCON1Hbits.FORM = adcConfig.ADCON.FORM;
-    
-    #ifdef ADCON5H // only applicable for multi-ADC devices 
-    ADCON5Hbits.WARMTIME = adcConfig.ADCON.WARMTIME;
-    #endif
-    
-    // Capture ADC module bandgap reference register settings
-    _REFSEL = adcConfig.REFCON.REFSEL; 
-    _REFERCIE = adcConfig.REFCON.REFERCIE;
-    _REFCIE = adcConfig.REFCON.REFCIE;
-    
-    // Capture ADC module trigger configuration register settings
-    ADCON2Lbits.PTGEN = adcConfig.TRGCON.PTGEN; 
-    _CNVCHSEL = adcConfig.TRGCON.CNVCHSEL;
-    _SWLCTRG = adcConfig.TRGCON.SWLCTRG;
-    _SHRSAMP = adcConfig.TRGCON.SHRSAMP;
-    _SUSPEND = adcConfig.TRGCON.SUSPEND;
-    _SUSPCIE = adcConfig.TRGCON.SUSPCIE;
-    
-    // ADC module remains to be turned off. 
-    // Please use function p33_AdcModule_Enable() to re-enable the ADC module)
+    if(p33_AdcInstance_Exists(adcInstance))
+    {
+        volatile P33A_ADC_INSTANCE_t* adc = p33_AdcInstance_GetHandle(adcInstance);
+        if (adc == NULL)
+            return(0);
+        *adc = adcConfig;
+    }
+    else {retval=0;}
     
     return(retval);
 }
@@ -484,481 +511,67 @@ static inline uint16_t p33_AdcModule_SetConfig(P33A_ADC_MODULE_t adcConfig)
 /* ============================================================================== */
 
 // ==================================================================================
-// ADC CORE INSTANCE HANDLERS
-// ==================================================================================
-
-//static uint16_t p33_SharedAdcCore_SetConfig(P33A_ADCORE_INSTANCE_t adcCoreConfig);
-//static uint16_t p33_DedicatedAdcCore_SetConfig(uint16_t adcCoreInstance, P33A_ADCORE_INSTANCE_t adcCoreConfig);
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcore-methods
- * @brief   Gets the current configuration from the ADC core instance registers
- * @param   adcCoreInstance: Index of the ADC core of type unsigned integer
- * @return  ADC core instance configuration data object of type P33A_ADCORE_INSTANCE_t
- *
- * @details
- *  Gets the most recent configuration from the registers of the ADC core 
- *  instance specified and returns a ADC core instance configuration data 
- *  object.
- * 
- ********************************************************************************/
-static inline P33A_ADCORE_INSTANCE_t p33_AdcCoreInstance_GetConfig(uint16_t adcCoreInstance)
-{
-    P33A_ADCORE_INSTANCE_t adcCoreConfig;
-    
-    // If shared ADC core is selected...
-    if (adcCoreInstance > 6)
-    {
-        // Shared core configuration may be addressed with indices
-        // greater than or equal #7 as no index-based register access
-        // is used. However, correct indexing is recommended.
-
-        adcCoreConfig.RES = _SHRRES;
-        adcCoreConfig.SAMC = _SHRSAMC;
-        adcCoreConfig.ADCS = _SHRADCS;
-        adcCoreConfig.EISEL = _SHREISEL;
-        
-        adcCoreConfig.CIE = _SHRCIE;
-        adcCoreConfig.CxEN = _SHREN;
-        adcCoreConfig.CxPWR = _SHRPWR;
-
-        return(adcCoreConfig);
-    }
-    else
-    {
-        // Dedicated ADC core configuration requires proper indexing
-        // of the addressed ADC core instance. ADC core instances are
-        // enumerated by 0, 1, 2, 3, ..., 6
-        #if (P33A_ADC_CORE_COUNT > 1)
-
-        ADCORExH_t ADCORExH;
-        volatile uint16_t* _regPtr;
-
-        // Capture pointer to ADCORExL register
-        _regPtr = p33_AdcCoreInstance_Handles[adcCoreInstance];
-        adcCoreConfig.SAMC = (uint16_t)*_regPtr++;
-        ADCORExH.value = *_regPtr;
-        adcCoreConfig.RES = ADCORExH.bits.RES;
-        adcCoreConfig.ADCS = ADCORExH.bits.ADCS;
-        adcCoreConfig.EISEL = ADCORExH.bits.EISEL;
-        
-        adcCoreConfig.CIE = ((ADCON5H >> adcCoreInstance) & 0x0001);
-        adcCoreConfig.SAMCxEN = ((ADCON4L >> adcCoreInstance) & 0x0001);
-        adcCoreConfig.CHS = ((ADCON4H >> (adcCoreInstance << 1)) & 0x0003);
-        adcCoreConfig.CxEN = ((ADCON3H >> adcCoreInstance) & 0x0001);
-        adcCoreConfig.CxPWR = ((ADCON5L & adcCoreInstance) & 0x0003);
-        
-        #else
-        
-        adcCoreConfig = adcCoreConfigClear; // Return empty configuration
-
-        #endif
-    }
-    
-    return(adcCoreConfig);
-}
-
-/********************************************************************************/
-/********************************************************************************/
-/********************************************************************************/
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcore-methods
- * @brief   Verifies most recent ADC configuration is valid
- * @param   adcCoreConfig: ADC Core Configuration of type P33A_ADCORE_INSTANCE_t
- ********************************************************************************/
-static P33A_ADCORE_INSTANCE_t p33_AdcCoreSettingsCheck(P33A_ADCORE_INSTANCE_t adcCoreConfig)
-{
-    // Force Power and Enable bits to false before block-write of configuration
-    adcCoreConfig.CxPWR = 0;
-    adcCoreConfig.CxEN = 0;
-    
-    if (adcCoreConfig.EISEL > 6) adcCoreConfig.EISEL = 7;
-    if (adcCoreConfig.ADCS > 62) adcCoreConfig.ADCS = 63;
-    if (adcCoreConfig.SAMC > 1022) adcCoreConfig.SAMC = 1023;
-    if (adcCoreConfig.RES > 2) adcCoreConfig.RES = 3;
-    
-    return(adcCoreConfig);
-}
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcore-methods
- * @brief   Writes a new ADC core configuration to the specified ADC core instance registers
- * @param   adcCoreInstance: Index of the ADC core of type unsigned integer
- * @param   adcCoreConfig:   ADC core configuration data object of type P33A_ADCORE_INSTANCE_t
- * @return  0 = failure, writing to ADC core instance base registers was not successful
- * @return  1 = success, writing to ADC core instance base registers was successful
- *
- * @details
- *  This function writes a user-defined ADC core instance configuration of 
- *  type P33A_ADCORE_INSTANCE_t to the ADC core instance configuration registers. 
- *  The individual configurations must be set in user-code before calling this 
- *   function. 
- *  To simplify the configuration process of standard functions, this 
- *  abstraction module provides templates, which can be block written
- *  at runtime.
- * 
- * @note
- *  When a new configuration is written to a ADC core instance, the ADC core
- *  instance will be disabled by default before the WRITE action is performed. 
- *  The ADC core instance is NOT re-enabled automatically. Instead, please call 
- *  the dedicated p33_AdcModule_Enable() function to ensure ADC cores and ADC
- *  module passes the enable sequence in a deterministic order, preventing 
- *  undesired behavior during the reconfiguration process.
- * 
- ********************************************************************************/
-static inline uint16_t p33_AdcCoreInstance_SetConfig(uint16_t adcCoreInstance, P33A_ADCORE_INSTANCE_t adcCoreConfig)
-{
-    uint32_t retval=1;
-    
-    // If shared ADC core is selected...
-    if (adcCoreInstance > 6)
-    {
-        // Shared core configuration may be addressed with indices
-        // greater than or equal #7 as no index-based register access
-        // is used. However, correct indexing is recommended.
-
-        // Perform parameter check on ADC core settings
-        adcCoreConfig = p33_AdcCoreSettingsCheck(adcCoreConfig);
-        
-        // Block-write configuration
-        _SHRRES = adcCoreConfig.RES;
-        _SHRSAMC = adcCoreConfig.SAMC;
-        _SHRADCS = adcCoreConfig.ADCS;
-        _SHREISEL = adcCoreConfig.EISEL;
-        
-        _SHRCIE = adcCoreConfig.CIE;
-        _SHREN = adcCoreConfig.CxEN;
-        _SHRPWR = adcCoreConfig.CxPWR;
-
-    }
-    else
-    {
-        // Dedicated ADC core configuration requires proper indexing
-        // of the addressed ADC core instance. ADC core instances are
-        // enumerated by 0, 1, 2, 3, ..., 6
-
-        #if (P33A_ADC_CORE_COUNT > 1)
-
-        volatile uint16_t* _regPtr;
-        uint16_t _bmsk=0;
-        uint16_t _bset=0;
-        ADCORExH_t ADCORExH;
-        
-        // Perform parameter check on ADC core settings
-        adcCoreConfig = p33_AdcCoreSettingsCheck(adcCoreConfig);
-        
-        // Set ADC Core Control Low Register
-        _regPtr = p33_AdcCoreInstance_Handles[adcCoreInstance];
-        *_regPtr++ = adcCoreConfig.SAMC;
-
-        // Set ADC Core Control High Register
-        ADCORExH.bits.RES = adcCoreConfig.RES;
-        ADCORExH.bits.ADCS = adcCoreConfig.ADCS;
-        ADCORExH.bits.EISEL = adcCoreConfig.EISEL;
-        *_regPtr = (uint16_t)ADCORExH.value;
-        
-        // Distribute control bit settings across registers
-        _bmsk = ADCON5H; // Read destination register
-        _bset = ~(0x0001 << adcCoreInstance); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcCoreConfig.CIE << adcCoreInstance);
-        ADCON5H = _bmsk;
-        
-        _bmsk = ADCON4L; // Read destination register
-        _bset = ~(0x0001 << adcCoreInstance); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcCoreConfig.SAMCxEN << adcCoreInstance);
-        ADCON4L = _bmsk;
-
-        _bmsk = ADCON4H; // Read destination register
-        _bset = ~(0x0003 << (adcCoreInstance << 1)); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcCoreConfig.CHS << (adcCoreInstance << 1));
-        ADCON4H = _bmsk;
-
-        _bmsk = ADCON3H; // Read destination register
-        _bset = ~(0x0001 << adcCoreInstance); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcCoreConfig.CxEN << adcCoreInstance);
-        ADCON3H = _bmsk;
-        
-        _bmsk = ADCON5L; // Read destination register
-        _bset = ~(0x0001 << adcCoreInstance); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcCoreConfig.CxPWR << adcCoreInstance);
-        ADCON5L = _bmsk;
-
-        #else
-        retval = 0; // return error code
-        #endif
-    }
-    
-    return(retval);
-}
-
-/********************************************************************************/
-/********************************************************************************/
-/********************************************************************************/
-
-// ==================================================================================
-// ADC INPUT INSTANCE HANDLERS
+// ADC INPUT CHANNEL CONFIGURATION HANDLERS
 // ==================================================================================
 
 /*********************************************************************************
  * @ingroup p33a-pral-adcan-methods
- * @brief   Sets the respective input port configuration register bits of the ADC input instance
- * @param   adcAnInstance: ADC input instance index of type unsigned integer (e.g. 0 for AN0, 1 for AN1, etc.)
- * @param   enableState:   Enable/disable the analog input functions of the device pin of type Boolean
- * @return  0 = failure, writing to GPIO port registers was not successful
- * @return  1 = success, writing to GPIO port registers was successful
- *********************************************************************************/
-static uint16_t p33_AdcAnInput_Enable(uint16_t adcAnInstance, bool enableState)
-{
-    uint32_t retval=1;
-    uint16_t _bmsk=0;
-    uint16_t _bset=0;
-    
-    // Set GPIO of analog input pin to ANALOG
-    P33A_GPIO_t* anGpio = p33_Gpio_GetAnalogInputGpio(adcAnInstance);
-    int16_t _portNo = anGpio->Properties.Port;
-    P33A_PORT_INSTANCE_t* gpioPort = p33_PortInstance_GetHandle(_portNo);
-    int16_t _pinNo = anGpio->Properties.Pin;
-    _bmsk = ((uint16_t)enableState << (_pinNo));
-
-    // Set GPIO of analog input pin to ANALOG
-    _bset = gpioPort->ANSELx.value;
-    _bset &= ~(_bmsk);
-    _bset |= _bmsk;
-    gpioPort->ANSELx.value = _bset;
-    
-    // Set GPIO of analog input pin as INPUT (high impedance)
-    _bset = gpioPort->TRISx.value;
-    _bset &= ~(_bmsk);
-    _bset |= _bmsk;
-    gpioPort->TRISx.value = _bset;
-    
-    // Set GPIO of analog input pin to LOW
-    _bset = gpioPort->LATx.value;
-    _bset &= ~(_bmsk);
-    gpioPort->LATx.value = _bset;
-
-    return(retval);
-}
-
-/*********************************************************************************
- * @ingroup p33a-pral-adcan-methods
- * @brief   Read the current configuration from an ADC input instance 
- * @param   adcAnInstance: Index of the analog input of type unsigned integer (e.g. 0 for AN0, 1 for AN1, etc.)
- * @return  ADC input instance configuration data object of type P33A_ADCAN_INSTANCE_t
+ * @brief   Getting the contents of all ADC input channel registers of the desired ADC input channel instance
+ * @param   adcAnInstance - Instance of the ADC input channel (e.g. 1=ADxCH1, 2=ADxCH2, etc.) of type unsigned integer
+ * @return  Generic ADC input channel Special Function Register set of type P33A_ADCAN_INSTANCE_t
  * 
  * @details
- *  This function reads the most recent configuration of the specified ADC input
- *  from the ADC registers and returns the results in a data structure of type 
- *  P33A_ADCAN_INSTANCE_t. 
- *   
- * @note
- *  The ADC input configuration is not a direct replica of the actual Special
- *  Function Register set memory organization. The data type P33A_ADCAN_INSTANCE_t
- *  compiles all related ADC input configurations from across multiple, distributed 
- *  of registers.
+ *  This function copies the contents of all ADC input channel registers 
+ *  of the specified instance (e.g. ADxCHn) to a user variable of type 
+ *  P33A_ADCAN_INSTANCE_t. This 'virtual' ADC input channel configuration  
+ *  can then, for example, be analyzed and/or modified in user code and  
+ *  applied to another ADC input channel using function 
+ *  p33_AdcAnInstance_SetConfig(...). 
  * 
  *********************************************************************************/
-static inline P33A_ADCAN_INSTANCE_t p33_AdcAnInstance_GetConfig(uint16_t adcAnInstance)
+static inline P33A_ADCAN_INSTANCE_t p33_AdcAnInstance_GetConfig(int adcCore, int adcAnInstance)
 {
-//    P33A_ADC_MODULE_t* adc;
-    P33A_ADCAN_INSTANCE_t adcan;
-    uint16_t _bmsk;
-    uint16_t _bpos;
+    volatile P33A_ADCAN_INSTANCE_t* adcan;
     
-    // Capture Handle: set pointer to start memory address of the ADC module base registers
-//    adc = p33_AdcModule_GetHandle(); 
-    
-    // Capture ADC Differential and Signed Input configuration bits from ADC module registers
-    if (adcAnInstance < 8)
+    // Check if addressed instance is within valid range
+    if (p33_AdcAnInstance_Exists(adcCore, adcAnInstance))
     {
-        _bpos = (adcAnInstance << 1); // Set bit position of ADC input index
-        _bmsk = (0x0001 << _bpos); // Build ADC input filter bit mask
-        adcan.SIGN = (bool)(ADMOD0L & _bmsk); // Get state of SIGN register bit
-        _bmsk = (0x0001 << (_bpos+1)); // Build ADC input filter bit mask
-        adcan.DIFF = (bool)(ADMOD0L & _bmsk); // Get state of DIFF register bit
+        // Set pointer to memory address of desired ADC input channel instance
+        adcan = p33_AdcAnInstance_GetHandle(adcCore, adcAnInstance);
+        
+        return(*adcan);
     }
-    else if (adcAnInstance < 16)
-    {
-        _bpos = ((adcAnInstance - 8) << 1); // Set bit position of ADC input index
-        _bmsk = (0x0001 << _bpos); // Build ADC input filter bit mask
-        adcan.SIGN = (bool)(ADMOD0H & _bmsk); // Get state of SIGN register bit
-        _bmsk = (0x0001 << (_bpos+1)); // Build ADC input filter bit mask
-        adcan.DIFF = (bool)(ADMOD0H & _bmsk); // Get state of DIFF register bit
-    }
-    else if (adcAnInstance < 24)
-    {
-        #ifdef ADMOD1L
-        _bpos = ((adcAnInstance - 16) << 1); // Set bit position of ADC input index
-        _bmsk = (0x0001 << _bpos); // Build ADC input filter bit mask
-        adcan.SIGN = (bool)(ADMOD1L & _bmsk); // Get state of SIGN register bit
-        _bmsk = (0x0001 << (_bpos+1)); // Build ADC input filter bit mask
-        adcan.DIFF = (bool)(ADMOD1L & _bmsk); // Get state of DIFF register bit
-        #endif
-    }
-    else if (adcAnInstance < 32)
-    {
-        #ifdef ADMOD1H
-        _bpos = (adcAnInstance - 24); // Set bit position of ADC input index
-        _bmsk = (0x0001 << _bpos); // Build ADC input filter bit mask
-        adcan.SIGN = (bool)(ADMOD1H & _bmsk); // Get state of SIGN register bit
-        _bmsk = (0x0001 << (_bpos+1)); // Build ADC input filter bit mask
-        adcan.DIFF = (bool)(ADMOD1H & _bmsk); // Get state of DIFF register bit
-        #endif
-    }
-
-    // Capture ADC Input Interrupt and Level Trigger configuration bits from ADC module registers
-    if (adcAnInstance < 16)
-    {
-        _bpos = adcAnInstance; // Set bit position of ADC input index
-        _bmsk = (0x0001 << _bpos); // Build ADC input filter bit mask
-        adcan.IE = (bool)(ADIEL & _bmsk); // Get state of Interrupt Enable register bit
-        adcan.EIE = (bool)(ADEIEL & _bmsk); // Get state of Early Interrupt Enable register bit
-        adcan.LVLEN = (bool)(ADLVLTRGL & _bmsk); // Get state of Level Trigger Enable register bit
-        adcan.EISTAT = (bool)(ADEISTATL & _bmsk); // Get state of Early Interrupt Status register bit
-        adcan.ANxRDY = (bool)(ADSTATL & _bmsk); // Get state of Early Interrupt Status register bit
-    }
-    else if (adcAnInstance < 32)
-    {
-        _bpos = (adcAnInstance - 16); // Set bit position of ADC input index
-        _bmsk = (0x0001 << _bpos); // Build ADC input filter bit mask
-        adcan.IE = (bool)(ADIEH & _bmsk); // Get state of SIGN register bit
-        adcan.EIE = (bool)(ADEIEH & _bmsk); // Get state of Early Interrupt Enable register bit
-        adcan.LVLEN = (bool)(ADLVLTRGH & _bmsk); // Get state of Level Trigger Enable register bit
-        adcan.EISTAT = (bool)(ADEISTATH & _bmsk); // Get state of Early Interrupt Status register bit
-        adcan.ANxRDY = (bool)(ADSTATH & _bmsk); // Get state of Early Interrupt Status register bit
-    }
-
-    // Capture ADC input trigger source bits from ADC module registers
-    volatile uint8_t* _regptr = (uint8_t*)(uint16_t*)&ADTRIG0L;
-    _regptr += (uint8_t)adcAnInstance;
-    adcan.TRGSRC = (uint8_t)*_regptr;
-
-    return(adcan);
+    else {return(adcAnConfigClear);}  // Return clear configuration when addressed instance is out-of-range
 }
 
 /********************************************************************************
  * @ingroup p33a-pral-adcan-methods
- * @brief   Writes a user-defined configuration to the ADC input instance registers
- * @param   adcAnInstance: Index of the analog input of type unsigned integer (e.g. 0 for AN0, 1 for AN1, etc.)
- * @param   adcAnConfig:   ADC input module Special Function Register set of type P33A_ADCAN_INSTANCE_t
- * @return  0 = failure, writing to ADC module base registers was not successful
- * @return  1 = success, writing to ADC module base registers was successful
+ * @brief   Writes a user-defined configuration to the ADC input channel registers
+ * @param   adcAnConfig: ADC input channel special function register data object of type P33A_ADCAN_INSTANCE_t
+ * @return  0 = failure, writing to ADC input channel registers was not successful
+ * @return  1 = success, writing to ADC input channel registers was successful
  * 
  * @details
- *  This function writes a user-defined ADC input configuration of type
- *  P33A_ADCAN_INSTANCE_t to the ADC input instance registers. The individual
- *  register configurations have to be set in user-code before calling
- *  this function. To simplify the configuration process of standard 
- *  functions, this driver provides templates, which can be loaded and 
+ *  This function writes a user-defined ADC input channel configuration of 
+ *  type P33A_ADCAN_INSTANCE_t to the ADC input channel registers. The 
+ *  individual configurations must be set in user-code before calling this 
+ *  function. To simplify the configuration process of standard functions, 
+ *  this abstraction core provides templates, which can be loaded and 
  *  written directly.
  * 
  *********************************************************************************/
-static inline uint16_t p33_AdcAnInstance_SetConfig(uint16_t adcAnInstance, P33A_ADCAN_INSTANCE_t adcAnConfig)
+static inline int p33_AdcAnInstance_SetConfig(int adcCore, int adcAnInstance, P33A_ADCAN_INSTANCE_t adcAnConfig)
 {
-    uint32_t retval=1;
-    volatile uint16_t* _regPtr=0;
-    uint16_t _bmsk=0;
-    uint16_t _bset=0;
-    uint16_t _bpos=0;
-
-    // Set ADC Differential and Signed Input configuration bits from ADC module registers
-    if (adcAnInstance < 8) {
-        _bpos = (adcAnInstance << 1); // Set bit position of ADC input index
-        _regPtr = &ADMOD0L; // Set pointer to destination register
-    }
-    else if (adcAnInstance < 16) {
-        _bpos = ((adcAnInstance - 8) << 1); // Set bit position of ADC input index
-        _regPtr = &ADMOD0H; // Set pointer to destination register
-    }
-    else if (adcAnInstance < 24) {
-        #ifdef ADMOD1L
-        _bpos = ((adcAnInstance - 16) << 1); // Set bit position of ADC input index
-        _regPtr = &ADMOD1L; // Set pointer to destination register
-        #endif
-    } 
-    else if (adcAnInstance < 32) {
-        #ifdef ADMOD1H
-        _bpos = ((adcAnInstance - 24) << 1); // Set bit position of ADC input index
-        _regPtr = &ADMOD1H; // Set pointer to destination register
-        #endif
-    } 
-
-    // Read, Modify Write bit settings 
-    _bmsk = *_regPtr; // Read destination register
-    _bset = ~((0x0001 << _bpos) | (0x0001 << (_bpos+1))); // Set bit mask of bits to be set
-    _bmsk &= _bset; // Clear related bits in destination register
-    _bmsk |= (adcAnConfig.SIGN << _bpos); // Set state of SIGN bit
-    _bmsk |= (adcAnConfig.DIFF << (_bpos+1)); // Set state of DIFF bit
-    *_regPtr = _bmsk; // write new value to destination register
-
-    // Capture analog input pin 
-    if ((adcAnInstance < P33A_ADC_CORE_COUNT) && (P33A_ADC_CORE_COUNT > 1))
-        adcAnMask |= (0x01 << adcAnInstance);
-    else adcAnMask |= 0x07;
+    int retval = 1U;
     
-    // Set group of single-bit per register configurations
-    if (adcAnInstance < 16)
+    if(p33_AdcAnInstance_Exists(adcCore, adcAnInstance))
     {
-        // Capture bit-position
-        _bpos = adcAnInstance;
-        
-        // Read, Modify Write bit setting
-        _bmsk = ADIEL; // Read destination register
-        _bset = ~(0x0001 << _bpos); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcAnConfig.IE << _bpos); // Set state of SIGN bit
-        ADIEL = _bmsk; // write new value to destination register
-        
-        _bmsk = ADEIEL; // Read destination register
-        _bset = ~(0x0001 << _bpos); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcAnConfig.EIE << _bpos); // Set state of SIGN bit
-        ADEIEL = _bmsk; // write new value to destination register
-
-        _bmsk = ADLVLTRGL; // Read destination register
-        _bset = ~(0x0001 << _bpos); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcAnConfig.LVLEN << _bpos); // Set state of SIGN bit
-        ADLVLTRGL = _bmsk; // write new value to destination register
+        volatile P33A_ADCAN_INSTANCE_t* adc = p33_AdcAnInstance_GetHandle(adcCore, adcAnInstance);
+        if (adc == NULL)
+            return(0);
+        *adc = adcAnConfig;
     }
-    else if (adcAnInstance < 32)
-    {
-        // Capture bit-position
-        _bpos = (adcAnInstance - 16);
-
-        // Read, Modify Write bit setting
-        _bmsk = ADIEH; // Read destination register
-        _bset = ~(0x0001 << _bpos); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcAnConfig.IE << _bpos); // Set state of SIGN bit
-        ADIEH = _bmsk; // write new value to destination register
-        
-        _bmsk = ADEIEH; // Read destination register
-        _bset = ~(0x0001 << _bpos); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcAnConfig.EIE << _bpos); // Set state of SIGN bit
-        ADEIEH = _bmsk; // write new value to destination register
-
-        _bmsk = ADLVLTRGH; // Read destination register
-        _bset = ~(0x0001 << _bpos); // Set bit mask of bits to be set
-        _bmsk &= _bset; // Clear related bits in destination register
-        _bmsk |= (adcAnConfig.LVLEN << _bpos); // Set state of SIGN bit
-        ADLVLTRGH = _bmsk; // write new value to destination register
-    }
-
-    // Capture ADC input trigger source bits from ADC module registers
-    volatile uint8_t* _ptr = (uint8_t*)(uint16_t*)&ADTRIG0L;
-    _ptr += (uint8_t)adcAnInstance;
-    *_ptr = (uint8_t)adcAnConfig.TRGSRC;
-    
-    // Enable analog input pin by enable analog circuits of ADC input pin
-    retval &= p33_AdcAnInput_Enable(adcAnInstance, adcAnConfig.Enable);
+    else {retval=0;}
     
     return(retval);
 }

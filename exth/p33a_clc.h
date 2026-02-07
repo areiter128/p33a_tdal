@@ -1,6 +1,6 @@
 /**
- * @file    p33_clc.h
- * @see     p33_clc-d.h
+ * @file    p33a_clc.h
+ * @see     p33a_clc-d.h
  * @brief   Configurable Logic Cell (CLC) peripheral register abstraction data type declarations
  * @author  A72333
  */
@@ -10,7 +10,7 @@
 #ifndef P33A_CLC_SFR_INTERFACE_H
 #define	P33A_CLC_SFR_INTERFACE_H
 
-#include "p33_clc-d.h" // Include CLC peripheral register abstraction declarations header file
+#include "p33a_clc-d.h" // Include CLC peripheral register abstraction declarations header file
 
 /*********************************************************************************************** 
  * CLC PORT CONFIGURATION TEMPLATES
@@ -30,11 +30,9 @@
  ********************************************************************************/
 static const P33A_CLC_INSTANCE_t clcInstanceConfigClear = 
 {
-    .CLCxCONL.value   = 0x0000,   // LCEN=0, (bit 14-12 unimplemented), INTP=0, INTN=0,(bit 9-8 unimplemented), LCOE=0, LCOUT=0, LCPOL=0, (bit 4-3 unimplemented), MODE[2:0]=0  
-    .CLCxCONH.value   = 0x0000,   // (bit 15-4 unimplemented), G4POL=0, G3POL=0, G2POL=0, G1POL=0
-    .CLCxSEL.value    = 0x0000,   // (bit 15 unimplemented), DS4[2:0]=0, (bit 11 unimplemented), DS3[2:0]=0, (bit 7 unimplemented), DS2[2:0]=0, (bit 3 unimplemented), DS1[2:0]=0
-    .CLCxGLSL.value   = 0x0000,   // GxDyT=0, GxDyN=0 -- where x = 2 or 1, corresponding to Gate 2 and 1 / y = 4, 3, 2, or 1, corresponding to Data Source number / T is for True (Normal) Input Enable, N is for Negated or Inverted Input Enable / Numberings are in descending order  
-    .CLCxGLSH.value   = 0x0000    // GxDyT=0, GxDyN=0 -- where x = 4 or 3, corresponding to Gate 4 and 3 / y = 4, 3, 2, or 1, corresponding to Data Source number / T is for True (Normal) Input Enable, N is for Negated or Inverted Input Enable / Numberings are in descending order   
+    .CLCxCON.value   = 0x0000,   // MODE[2:0]=0, LCPOL=0, LCOUT=0, LCOE=0, INTN=0, INTP=0, 0N=0, G1POL=0, G2POL=0, G3POL=0, G4POL=0, (bits 20:31 unimplemented)
+    .CLCxSEL.value   = 0x0000,   // DS1[2:0]=0, (bit 3 unimplemented), DS2[2:0]=0, (bit 7 unimplemented), DS3[2:0]=0, (bit 11 unimplemented), DS4[2:0]=0, (bits 15:31 unimplemented)
+    .CLCxGLS.value   = 0x0000,   // GxDyT=0, GxDyN=0 -- where x = 2 or 1, corresponding to Gate 2 and 1 / y = 4, 3, 2, or 1, corresponding to Data Source number / T is for True (Normal) Input Enable, N is for Negated or Inverted Input Enable / Numberings are in descending order  
 };
 
 /* ============================================================================== */
@@ -70,9 +68,9 @@ static const uint32_t p33_ClcInstances = (sizeof(p33_ClcInstance_Handles)/sizeof
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)    
+static inline int p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -130,9 +128,9 @@ static inline uint32_t p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline uint32_t p33_ClcInstance_PowerOff(volatile uint32_t clcInstance)    
+static inline int p33_ClcInstance_PowerOff(volatile uint32_t clcInstance)    
 {
-    uint32_t retval=1;
+    int retval = 1;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -214,9 +212,9 @@ static inline P33A_CLC_INSTANCE_t p33_ClcInstance_GetConfig(volatile uint32_t cl
  *  P33A_CLC_INSTANCE_t to the given CLC port peripheral instance (e.g. CLC2). 
  * 
  *********************************************************************************/
-static inline uint32_t p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, volatile P33A_CLC_INSTANCE_t clcConfig)
+static inline int p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, volatile P33A_CLC_INSTANCE_t clcConfig)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_CLC_INSTANCE_t* clc;    
 
      // Check if addressed instance is within valid range
@@ -227,7 +225,7 @@ static inline uint32_t p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, 
         *clc = clcConfig;
 
         // Verifying configuration process
-        retval &= (bool)(clc->CLCxCONL.value == clcConfig.CLCxCONL.value);
+        retval &= (bool)(clc->CLCxCON.value == clcConfig.CLCxCON.value);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
 
@@ -245,9 +243,9 @@ static inline uint32_t p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, 
  *  This function enables the CLC module.  
  *     
  *********************************************************************************/
-static inline uint32_t p33_ClcInstance_Enable(volatile uint32_t clcInstance)
+static inline int p33_ClcInstance_Enable(volatile uint32_t clcInstance)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_CLC_INSTANCE_t* clc;
 	
     // Check if addressed instance is within valid range
@@ -255,10 +253,10 @@ static inline uint32_t p33_ClcInstance_Enable(volatile uint32_t clcInstance)
     {    
         // Capture memory address of CLC peripheral Special Function Register block
 		clc = p33_ClcInstance_GetHandle(clcInstance);
-        clc->CLCxCONL.bits.LCEN = 1;    // CLCx is enabled and mixing input signals
+        clc->CLCxCON.bits.ON = 1;    // CLCx is enabled and mixing input signals
 
         // Verifying configuration process
-        retval &= (bool)(clc->CLCxCONL.bits.LCEN == 1);
+        retval &= (bool)(clc->CLCxCON.bits.ON == 1);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
 
@@ -276,9 +274,9 @@ static inline uint32_t p33_ClcInstance_Enable(volatile uint32_t clcInstance)
  *  This function disables the CLC module.
  *  
  *********************************************************************************/
-static inline uint32_t p33_ClcInstance_Disable(volatile uint32_t clcInstance)
+static inline int p33_ClcInstance_Disable(volatile uint32_t clcInstance)
 {
-    uint32_t retval=1;
+    int retval = 1;
     volatile P33A_CLC_INSTANCE_t* clc;
     
     // Check if addressed instance is within valid range
@@ -286,10 +284,10 @@ static inline uint32_t p33_ClcInstance_Disable(volatile uint32_t clcInstance)
     {
         // Capture memory address of CLC peripheral Special Function Register block
 		clc = p33_ClcInstance_GetHandle(clcInstance);
-        clc->CLCxCONL.bits.LCEN = 0;    // CLCx is disabled and has logic zero outputs 
+        clc->CLCxCON.bits.ON = 0;    // CLCx is disabled and has logic zero outputs 
 
         // Verifying configuration process
-        retval &= (bool)(clc->CLCxCONL.bits.LCEN == 0);
+        retval &= (bool)(clc->CLCxCON.bits.ON == 0);
     }
     else { retval = 0; } // Return error code when addressed instance is out-of-range
 

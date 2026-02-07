@@ -30,6 +30,7 @@
  *  06/17/2021  Synchronized all function names across PRAL drivers
  *  10/18/2022  Removed driver-like functions synchronizing register abstraction methods across 
  *              PRAL drivers
+ *  03/07/2024  Updated RPOR and RPINR registers for dsPIC33A devices
  *************************************************************************************************/
 
 /*************************************************************************************************
@@ -47,8 +48,9 @@
  * @see p33_pps.h
  * 
  ************************************************************************************************/
-static inline uint32_t p33_Pps_LockIO(void)
+static inline int p33_Pps_LockIO(void)
 {
+//    PPS_NvmLock();                  // Lock PPS registers _RPCON
     RPCONbits.IOLOCK = 1;           // Lock PPS registers _RPCON
     return(RPCONbits.IOLOCK);       // Return Lock status bit result
 }
@@ -68,17 +70,18 @@ static inline uint32_t p33_Pps_LockIO(void)
  * @see p33_pps.h
  * 
  ************************************************************************************************/
-static inline uint32_t p33_Pps_UnlockIO(void)
+static inline int p33_Pps_UnlockIO(void)
 {
-    RPCONbits.IOLOCK = 1;           // Lock PPS registers _RPCON
+//    PPS_NvmUnlock();                // Unlock PPS registers _RPCON
+    RPCONbits.IOLOCK = 0;           // Unlock PPS registers _RPCON
     return(1 - RPCONbits.IOLOCK);   // Return Lock status bit result
 }
 
 /*************************************************************************************************
  * @ingroup p33a-pral-pps-methods
  * @brief   Assigns a digital function output to a selected, mappable device pin
- * @param   pinno: Index of the RP device pin of type uint8_t (e.g. 42 for RP42)
- * @param   peripheral: Peripheral/Function ID of type uint8_t (e.g. _U1TXR for UART1 TxD)
+ * @param   pinRpId: Index of the RP device pin of type uint8_t (e.g. 42 for RP42)
+ * @param   peripheralId: Peripheral/Function ID of type uint8_t (e.g. _U1TXR for UART1 TxD)
  * @return  0 = failure, writing to PPS register was not successful
  * @return  1 = success, writing to PPS register was successful
  *
@@ -104,19 +107,19 @@ static inline uint32_t p33_Pps_UnlockIO(void)
  *  p33SMPS_pps.h, p33_Pps_LockIO, p33_Pps_UnlockIO, p33_Pps_MapOutput
  * 
  *************************************************************************************************/
-static inline uint32_t p33_Pps_MapOutput(uint8_t pinno, uint8_t peripheral)
+static inline int p33_Pps_MapOutput(uint8_t pinRpId, uint8_t peripheralId)
 {
     int retval=0;
     volatile uint8_t *regptr;
     uint8_t pin_offset=0;
     
-    pin_offset = (pinno - RP_PINNO_MIN);    // determine pin-offset
-    regptr  = (volatile uint8_t*)&RPOR0;    // get register block base address
-    regptr += (volatile uint8_t)pin_offset; // add offset
-    *regptr = (volatile uint8_t)peripheral;	// copy configuration into register location
+    pin_offset = (pinRpId - RP_PINNO_MIN);      // determine pin-offset
+    regptr  = (volatile uint8_t*)&RPOR0;        // get register block base address
+    regptr += (volatile uint8_t)pin_offset;     // add offset
+    *regptr = (volatile uint8_t)peripheralId;	// copy configuration into register location
     
     // Check if contents have been written correctly
-    retval = (bool)(*regptr == (uint8_t)peripheral);	
+    retval = (bool)(*regptr == (uint8_t)peripheralId);	
     
 	return (retval);
 
@@ -125,8 +128,8 @@ static inline uint32_t p33_Pps_MapOutput(uint8_t pinno, uint8_t peripheral)
 /*************************************************************************************************
  * @ingroup p33a-pral-pps-methods
  * @brief   Assigns a selected, mappable device pin to a digital function input
- * @param   pinno: Index of the RP device pin of type uint8_t (e.g. 42 for RP42)
- * @param   peripheral: Pointer to peripheral input function register of type uint8_t* 
+ * @param   pinRpId: Index of the RP device pin of type uint8_t (e.g. 42 for RP42)
+ * @param   peripheralId: Pointer to peripheral input function register of type uint8_t* 
  *                      (e.g. _U1RXR for UART1 RxD)
  * @return  0 = failure, writing to PPS register was not successful
  * @return  1 = success, writing to PPS register was successful
@@ -152,9 +155,9 @@ static inline uint32_t p33_Pps_MapOutput(uint8_t pinno, uint8_t peripheral)
  *  p33SMPS_pps.h, p33_Pps_LockIO, p33_Pps_UnlockIO, p33_Pps_MapOutput
  * 
  * ***********************************************************************************************/
-static inline uint32_t p33_Pps_MapInput(uint8_t pinno, volatile uint8_t* peripheral)
+static inline int p33_Pps_MapInput(uint8_t pinRpId, volatile uint8_t* peripheralId)
 {
-    *peripheral = pinno; // Map selected pin function
+    *peripheralId = pinRpId; // Map selected pin function
 	return(1);
 }
 

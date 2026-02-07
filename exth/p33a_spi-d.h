@@ -36,10 +36,12 @@
 #define	P33A_SPI_SFR_DECLARATIONS_H
 
 // Include standard header files
-#include <xc.h>         // include processor files - each processor file is guarded
-#include <stdint.h>     // include standard integer data types
-#include <stdbool.h>    // include standard boolean data types
-#include <stddef.h>     // include standard definition data types
+#include <xc.h> // include processor files - each processor file is guarded.  
+#include <stdint.h> // include standard integer data types
+#include <stdbool.h> // include standard boolean data types
+#include <stddef.h> // include standard definition data types
+
+#include "p33a_devices.h"
 
 /* GENERIC SPECIAL FUNCTION REGISTER (SFR) SETS
  * ============================================
@@ -59,11 +61,15 @@
  * data sheet (e.g. spiInstance = 1 maps pre-defined configuration to SPI1)
  * 
  * The data types used for each SFR in the P33A_SPI_INSTANCE_t data structure below,
- * are data types declared in the common C-header file of the device (e.g. <d33CK256MP506.h>). 
+ * are data types declared in the common C-header file of the device (e.g. <d33AK128MC106.h>). 
  * These header files are provided with the XC16 C-Compiler installation and don't have to be
  * written nor changed manually. 
  * 
  */
+
+#ifndef __dsPIC33A__
+   #error "peripheral driver p33a_spi-d.h does not support the selected device"
+#endif
 
 // Determine the number of available SPI instances on the selected device
 #if defined (SPI8CON1)
@@ -118,70 +124,81 @@
      */
 
     /** 
-     * @brief   SPI Control Register 1 (Low) inherited from device data sheet
+     * @brief   SPI Control Register 1 inherited from device data sheet
      */
     union SPIxCON1_u {
         struct tagSPI1CON1BITS bits;    // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxCON1L: SPIx CONTROL REGISTER 1
+    } __attribute__((packed));          // SPIxCON1: SPIx CONTROL REGISTER 1
     
     /** 
-     * @brief   SPI Control Register 2 (Low) inherited from device data sheet
+     * @brief   SPI Control Register 2 inherited from device data sheet
      */
     union SPIxCON2_u {
         struct tagSPI1CON2BITS bits;    // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxCON2L: SPIx CONTROL REGISTER 2
+    } __attribute__((packed));          // SPIxCON2: SPIx CONTROL REGISTER 2
     
     /** 
-     * @brief   SPI Status Register (Low) inherited from device data sheet
+     * @brief   SPI Status Register inherited from device data sheet
      */
     union SPIxSTAT_u {
         struct tagSPI1STATBITS bits;    // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxSTATL: SPIx STATUS REGISTER
+    } __attribute__((packed));          // SPIxSTAT: SPIx STATUS REGISTER
     
+    #if defined (__P33A_PERSEUS__)
+    union SPIxBUF_u {
+        struct SPI1BUF
+    #elif defined (__P33A_PEGASUS__)
     /** 
-     * @brief   SPI Buffer Register (Low) inherited from device data sheet
+     * @brief   SPI Buffer Register inherited from device data sheet
      */
     union SPIxBUF_u {
-        struct tagSPI1BUFBITS bits;     // Register bit-field
+        struct tagSPI1BUFBITS {
+            uint32_t BUF : 32;
+        } bits;                         // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxBUFL: SPIx BUFFER REGISTER
+    } __attribute__((packed));          // SPIxBUF: SPIx BUFFER REGISTER
+    #else
+    #pragma message "SPI buffer register not declared for selected device"
+    #endif
     
     /** 
-     * @brief   SPI Baud Rate Register (Low) inherited from device data sheet
+     * @brief   SPI Baud Rate Register inherited from device data sheet
      */
     union SPIxBRG_u {
         struct tagSPI1BRGBITS bits;     // Register bit-field 
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxBRGL: SPIx BAUD RATE REGISTER
+    } __attribute__((packed));          // SPIxBRG: SPIx BAUD RATE REGISTER
     
     /** 
-     * @brief   SPI Interrupt Mask Register (Low) inherited from device data sheet
+     * @brief   SPI Interrupt Mask Register inherited from device data sheet
      */
     union SPIxIMSK_u {
         struct tagSPI1IMSKBITS bits;    // Register bit-field 
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxIMSKL: SPIx INTERRUPT MASK REGISTER
+    } __attribute__((packed));          // SPIxIMSK: SPIx INTERRUPT MASK REGISTER
     
     /** 
-     * @brief   SPI Transmit Underrun Data Register (Low) inherited from device data sheet
+     * @brief   SPI Transmit Underrun Data Register inherited from device data sheet
      */
     union SPIxURDT_u {
-        struct tagSPI1URDTBITS bits;    // Register bit-field
+        struct tagSPI1URDTBITS {
+            uint32_t URDT : 32;
+        } bits;                         // Register bit-field
         uint32_t value;                 // 32-bit wide register value
-    } __attribute__((packed));          // SPIxURDTL: SPIx TRANSMIT UNDERRUN DATA REGISTER
+    } __attribute__((packed));          // SPIxURDT: SPIx TRANSMIT UNDERRUN DATA REGISTER
     
     /** @} */ // end of inheritance declarations **************************************
     
-    typedef union SPIxCON1_u SPIxCON1L_t;   // SPIxCON1: SPIx CONTROL REGISTER 1 data type
-    typedef union SPIxCON2_u SPIxCON2L_t;   // SPIxCON2: SPIx CONTROL REGISTER 2 data type
-    typedef union SPIxSTAT_u SPIxSTATL_t;   // SPIxSTAT: SPIx STATUS REGISTER data type
-    typedef union SPIxBUF_u  SPIxBUFL_t;    // SPIxBUF:  SPIx BUFFER REGISTER data type
-    typedef union SPIxBRG_u  SPIxBRGL_t;    // SPIxBRG:  SPIx BAUD RATE REGISTER data type
-    typedef union SPIxIMSK_u SPIxIMSKL_t;   // SPIxIMSK: SPIx INTERRUPT MASK REGISTER data type
-    typedef union SPIxURDT_u SPIxURDTL_t;   // SPIxURDT: SPIx TRANSMIT UNDERRUN DATA REGISTER data type
+    typedef union SPIxCON1_u SPIxCON1_t;   // SPIxCON1: SPIx CONTROL REGISTER 1 data type
+    typedef union SPIxCON2_u SPIxCON2_t;   // SPIxCON2: SPIx CONTROL REGISTER 2 data type
+    typedef union SPIxSTAT_u SPIxSTAT_t;   // SPIxSTAT: SPIx STATUS REGISTER data type
+    typedef union SPIxBUF_u  SPIxBUF_t;    // SPIxBUF:  SPIx BUFFER REGISTER data type
+    typedef union SPIxBRG_u  SPIxBRG_t;    // SPIxBRG:  SPIx BAUD RATE REGISTER data type
+    typedef union SPIxIMSK_u SPIxIMSK_t;   // SPIxIMSK: SPIx INTERRUPT MASK REGISTER data type
+    typedef union SPIxURDT_u SPIxURDT_t;   // SPIxURDT: SPIx TRANSMIT UNDERRUN DATA REGISTER data type
 
      /***********************************************************************************
      * @struct  P33A_SPI_INSTANCE_s
@@ -196,15 +213,13 @@
      **********************************************************************************/
     struct P33A_SPI_INSTANCE_s {
         
-        SPIxCON1L_t  SPIxCON1L;   ///< SPIxCON1L: SPIx CONTROL REGISTER 1
-        SPIxCON2L_t  SPIxCON2L;   ///< SPIxCON2L: SPIx CONTROL REGISTER 2
-        uint32_t     :32;         ///< (reserved)
-        SPIxSTATL_t  SPIxSTATL;   ///< SPIxSTATL: SPIx STATUS REGISTER
-        SPIxBUFL_t   SPIxBUFL;    ///< SPIxBUFL: SPIx BUFFER REGISTER
-        SPIxBRGL_t   SPIxBRGL;    ///< SPIxBRGL: SPIx BAUD RATE REGISTER
-        uint32_t     :32;         ///< (reserved)
-        SPIxIMSKL_t  SPIxIMSKL;   ///< SPIxIMSKL: SPIx INTERRUPT MASK REGISTER
-        SPIxURDTL_t  SPIxURDTL;   ///< SPIxURDTL: SPIx TRANSMIT UNDERRUN DATA REGISTER
+        SPIxCON1_t  SPIxCON1;   ///< SPIxCON1: SPIx CONTROL REGISTER 1
+        SPIxCON2_t  SPIxCON2;   ///< SPIxCON2: SPIx CONTROL REGISTER 2
+        SPIxSTAT_t  SPIxSTAT;   ///< SPIxSTAT: SPIx STATUS REGISTER
+        SPIxBUF_t   SPIxBUF;    ///< SPIxBUF: SPIx BUFFER REGISTER
+        SPIxBRG_t   SPIxBRG;    ///< SPIxBRG: SPIx BAUD RATE REGISTER
+        SPIxIMSK_t  SPIxIMSK;   ///< SPIxIMSK: SPIx INTERRUPT MASK REGISTER
+        SPIxURDT_t  SPIxURDT;   ///< SPIxURDT: SPIx TRANSMIT UNDERRUN DATA REGISTER
 
     } __attribute__((aligned)); ///< MULTI-PROCESS SPI INSTANCE SPECIAL FUNCTION REGISTER SET
     typedef struct P33A_SPI_INSTANCE_s P33A_SPI_INSTANCE_t; ///< MULTI-PROCESS SPI INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE

@@ -12,6 +12,8 @@
 #define P33A_OSCILLATOR_SFR_INTERFACE_H
 
 // Include Header Files
+#include "../core_p33a.h" // Include core family macro header file
+#include "../extint.h"   // core-specific standard integer types
 #include "p33a_osc-d.h" // Include oscillator peripheral abstraction driver header file
 
 /*************************************************************************************************
@@ -38,7 +40,20 @@ static const P33A_OSC_MODULE_t oscDefaultConfigClear =
 static const P33A_OSC_MODULE_t oscDefaultConfigFrc = 
 {
     // Default configuration for FRC
-    .OSCCTRL.value = 0x00000001,    // DIAGLOCK=0, CLKLOCK=0, PLL2EN=0, PLL1EN=0, LPRCEN=0, POSCEN=0, BFRCEN=0; FRCEN=1 
+    .OSCCTRL.value = 0x00000000,    // DIAGLOCK=0, CLKLOCK=0, PLL2EN=0, PLL1EN=0, LPRCEN=0, POSCEN=0, BFRCEN=0; FRCEN=1 
+    .OSCCFG.value  = 0x00000000,    // FRCLPWR=0b11, POSCIOFNC=0, PXTALCFG2=0, PXTALCFG=0b00, POSCMD=0b00
+    .CLKFAIL.value = 0x00000000,    // SCSMSMCH=0, PLLFAIL2=0, PLLFAIL1=0, CLKFAIL13=0, CLKFAIL12=0, CLKFAIL11=0, CLKFAIL10=0, CLKFAIL9=0, CLKFAIL8=0, CLKFAIL7=0, CLKFAIL6=0, CLKFAIL5=0, CLKFAIL4=0, CLKFAIL3=0, CLKFAIL2=0, CLKFAIL1=0
+    .SCSFAIL.value = 0x00000000,    // PLLSCS2=0, PLLSCS1=0, CLKSCS13=0, CLKSCS12=0, CLKSCS11=0, CLKSCS10=0, CLKSCS9=0, CLKSCS8=0, CLKSCS7=0, CLKSCS6=0, CLKSCS5=0, CLKSCS4=0, CLKSCS3=0, CLKSCS2=0, CLKSCS1=0
+};
+
+/*********************************************************************************
+ * @ingroup p33a-pral-osc-templates
+ * @brief   Enables the internal LPRC oscillator mode
+ **********************************************************************************/
+static const P33A_OSC_MODULE_t oscDefaultConfigLprc = 
+{
+    // Default configuration for FRC
+    .OSCCTRL.value = 0x00000000,    // DIAGLOCK=0, CLKLOCK=0, PLL2EN=0, PLL1EN=0, LPRCEN=1, POSCEN=0, BFRCEN=0; FRCEN=0 
     .OSCCFG.value  = 0x00000000,    // FRCLPWR=0, POSCIOFNC=0, PXTALCFG2=0, PXTALCFG=0b00, POSCMD=0b00
     .CLKFAIL.value = 0x00000000,    // SCSMSMCH=0, PLLFAIL2=0, PLLFAIL1=0, CLKFAIL13=0, CLKFAIL12=0, CLKFAIL11=0, CLKFAIL10=0, CLKFAIL9=0, CLKFAIL8=0, CLKFAIL7=0, CLKFAIL6=0, CLKFAIL5=0, CLKFAIL4=0, CLKFAIL3=0, CLKFAIL2=0, CLKFAIL1=0
     .SCSFAIL.value = 0x00000000,    // PLLSCS2=0, PLLSCS1=0, CLKSCS13=0, CLKSCS12=0, CLKSCS11=0, CLKSCS10=0, CLKSCS9=0, CLKSCS8=0, CLKSCS7=0, CLKSCS6=0, CLKSCS5=0, CLKSCS4=0, CLKSCS3=0, CLKSCS2=0, CLKSCS1=0
@@ -83,11 +98,11 @@ static inline P33A_OSC_MODULE_t p33_Osc_GetConfig(void)
  *  loaded and written directly.
  *
  **********************************************************************************/
-static inline uint32_t p33_Osc_SetConfig(P33A_OSC_MODULE_t oscConfig)
+static inline int p33_Osc_SetConfig(P33A_OSC_MODULE_t oscConfig)
 {
     int retval = 1;
     
-    OSCCTRLbits.CLKLOCK = 0;    // Disabled Clock Lock bit
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
     volatile P33A_OSC_MODULE_t* osc = p33_Osc_GetHandle();
     *osc = oscConfig; // Load configuration template into oscillator registers
 
@@ -106,12 +121,13 @@ static inline uint32_t p33_Osc_SetConfig(P33A_OSC_MODULE_t oscConfig)
  *   until the FRC READY bit is set.
  * 
  *********************************************************************************/
-static inline uint32_t p33_Osc_PFrcEnable(void)
+static inline int p33_Osc_PFrcEnable(void)
 {
     uint32_t timeout = 0;
     
     // Enable FRC oscillator
-    OSCCTRLbits.FRCEN = 1;
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
+    OSCCTRLbits.FRCEN = 1;      // Enable Primary RC oscillator
     while ((0 == OSCCTRLbits.FRCRDY) && (++timeout < OSC_TIMEOUT));
     
     // Return result
@@ -125,29 +141,31 @@ static inline uint32_t p33_Osc_PFrcEnable(void)
  * @return  0 = failure, disabling Primary RC Oscillator was not successful
  * @return  1 = success, disabling Primary RC Oscillator was successful
  *********************************************************************************/
-static inline uint32_t p33_Osc_PFrcDisable(void)
+static inline int p33_Osc_PFrcDisable(void)
 {
-    OSCCTRLbits.FRCEN = 0; // Disable Primary RC oscillator
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
+    OSCCTRLbits.FRCEN = 0;      // Disable Primary RC oscillator
     return(1); // Return result
 }
 
 /*********************************************************************************
  * @ingroup p33a-pral-osc-methods
  * @brief   Enables the backup RC oscillator 
- * @return  0 = failure, enabling Primary RC Oscillator was not successful
- * @return  1 = success, enabling Primary RC Oscillator was successful
+ * @return  0 = failure, enabling Backup RC Oscillator was not successful
+ * @return  1 = success, enabling Backup RC Oscillator was successful
  * 
  * @details
  *   This function enables the Backup RC Oscillator and waits 
  *   until the BFRC READY bit is set.
  * 
  *********************************************************************************/
-static inline uint32_t p33_Osc_BFrcEnable(void)
+static inline int p33_Osc_BFrcEnable(void)
 {
     uint32_t timeout = 0;
     
     // Enable FRC oscillator
-    OSCCTRLbits.BFRCEN = 1;
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
+    OSCCTRLbits.BFRCEN = 1;     // Enable Backup RC oscillator
     while ((0 == OSCCTRLbits.BFRCRDY) && (++timeout < OSC_TIMEOUT));
     
     // Return result
@@ -158,13 +176,77 @@ static inline uint32_t p33_Osc_BFrcEnable(void)
 /*********************************************************************************
  * @ingroup p33a-pral-osc-methods
  * @brief   Disables the primary RC oscillator 
- * @return  0 = failure, disabling Primary RC Oscillator was not successful
- * @return  1 = success, disabling Primary RC Oscillator was successful
+ * @return  0 = failure, disabling Backup RC Oscillator was not successful
+ * @return  1 = success, disabling Backup RC Oscillator was successful
  *********************************************************************************/
-static inline uint32_t p33_Osc_BFrcDisable(void)
+static inline int p33_Osc_BFrcDisable(void)
 {
-    OSCCTRLbits.BFRCEN = 0; // Disable Backup RC oscillator
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
+    OSCCTRLbits.BFRCEN = 0;     // Disable Backup RC oscillator
     return(1); // Return result
+}
+
+
+/*********************************************************************************
+ * @ingroup p33a-pral-osc-methods
+ * @brief   Enables the backup low-power oscillator 
+ * @return  0 = failure, enabling low-power RC Oscillator was not successful
+ * @return  1 = success, enabling low-power RC Oscillator was successful
+ * 
+ * @details
+ *   This function enables the low-power RC Oscillator and waits 
+ *   until the LPRC READY bit is set.
+ * 
+ *********************************************************************************/
+static inline int p33_Osc_LprcEnable(void)
+{
+    uint32_t timeout = 0;
+    
+    // Enable FRC oscillator
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
+    OSCCTRLbits.LPRCEN = 1;     // Disable low-power RC oscillator
+    while ((0 == OSCCTRLbits.LPRCRDY) && (++timeout < OSC_TIMEOUT));
+    
+    // Return result
+    return(OSCCTRLbits.BFRCRDY);
+    
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-osc-methods
+ * @brief   Disables the low-power RC oscillator 
+ * @return  0 = failure, disabling low-power RC Oscillator was not successful
+ * @return  1 = success, disabling low-power RC Oscillator was successful
+ *********************************************************************************/
+static inline int p33_Osc_LprcDisable(void)
+{
+    OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
+    OSCCTRLbits.LPRCEN = 0;     // Disable low-power RC oscillator
+    return(1); // Return result
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-osc-methods
+ * @brief   Enables writes to the oscillator configuration registers
+ * @return  0 = failure, enabling Oscillator Configuration Writes was not successful
+ * @return  1 = success, enabling Oscillator Configuration Writes was successful
+ *********************************************************************************/
+static inline int p33_Osc_Unlock(void)
+{ 
+    OSCCTRLbits.CLKLOCK = 0; // Enable writes to the oscillator configuration
+    return((int)(1 - OSCCTRLbits.CLKLOCK));
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-osc-methods
+ * @brief   Disables writes to the oscillator configuration registers
+ * @return  0 = failure, disabling Oscillator Configuration Writes was not successful
+ * @return  1 = success, disabling Oscillator Configuration Writes was successful
+ *********************************************************************************/
+static inline int p33_Osc_Lock(void)
+{ 
+    OSCCTRLbits.CLKLOCK = 1; // Disable writes to the oscillator configuration
+    return((int)OSCCTRLbits.CLKLOCK);
 }
 
 #endif /* End of P33A_OSCILLATOR_SFR_INTERFACE_H */

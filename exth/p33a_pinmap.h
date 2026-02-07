@@ -47,7 +47,8 @@ static const P33A_GPIO_t PIN_NONE = {
     .Properties.RPid        = -1,       ///< (not available)
     .Properties.ADCAN       = -1,       ///< (not available)
     .Properties.ADCORE      = -1,       ///< (not available)
-    .Properties.CMPxIN      = -1,       ///< (not available)
+    .Properties.CMPxINP     = -1,       ///< (not available)
+    .Properties.CMPxINN     = -1,       ///< (not available)
     .Properties.DAC         = -1,       ///< (not available)
     .Properties.I2C         = -1,       ///< (not available)
     .Properties.OPA         = -1,       ///< (not available)
@@ -107,6 +108,22 @@ static const P33A_GPIO_t PIN_NONE = {
         #include "../devices/p33a_perseus_05.h"
     #elif (__P33A_PINCOUNT__ == 64U)
         #include "../devices/p33a_perseus_06.h"
+    #endif
+    
+#endif
+// ------------------------------------------------
+#if defined (__P33A_PEGASUS__)
+
+    #if (__P33A_PINCOUNT__ == 48U)
+        #include "../devices/p33a_pegasus_05.h"
+    #elif (__P33A_PINCOUNT__ == 64U)
+        #include "../devices/p33a_pegasus_06.h"
+    #elif (__P33A_PINCOUNT__ == 80U)
+        #include "../devices/p33a_pegasus_08.h"
+    #elif (__P33A_PINCOUNT__ == 100U)
+        #include "../devices/p33a_pegasus_10.h"
+    #elif (__P33A_PINCOUNT__ == 128U | 129U)
+        #include "../devices/p33a_pegasus_12.h"
     #endif
 
 #endif
