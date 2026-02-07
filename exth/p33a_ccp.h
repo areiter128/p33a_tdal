@@ -108,7 +108,7 @@ static const uint32_t p33_CcpInstances = (sizeof(p33_CcpInstance_Handles)/sizeof
  **********************************************************************************/
 static inline int p33_CcpInstance_PowerOn(uint32_t ccpInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -172,7 +172,7 @@ static inline int p33_CcpInstance_PowerOn(uint32_t ccpInstance)
  **********************************************************************************/
 static inline int p33_CcpInstance_PowerOff(uint32_t ccpInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -264,7 +264,7 @@ static inline P33A_CCP_INSTANCE_t p33_CcpInstance_GetConfig(uint32_t ccpInstance
  *********************************************************************************/
 static inline int p33_CcpInstance_SetConfig(uint32_t ccpInstance, P33A_CCP_INSTANCE_t ccpConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CCP_INSTANCE_t* ccp;    
 
     // Check if addressed instance is within valid range
@@ -295,7 +295,7 @@ static inline int p33_CcpInstance_SetConfig(uint32_t ccpInstance, P33A_CCP_INSTA
  **********************************************************************************/
 static inline int p33_CcpInstance_Enable(uint32_t ccpInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CCP_INSTANCE_t* ccp;    
 
     // Check if addressed instance is within valid range
@@ -325,7 +325,7 @@ static inline int p33_CcpInstance_Enable(uint32_t ccpInstance)
  **********************************************************************************/
 static inline int p33_CcpInstance_Disable(uint32_t ccpInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CCP_INSTANCE_t* ccp;
 
     // Check if addressed instance is within valid range

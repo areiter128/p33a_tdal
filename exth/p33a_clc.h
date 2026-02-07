@@ -70,7 +70,7 @@ static const uint32_t p33_ClcInstances = (sizeof(p33_ClcInstance_Handles)/sizeof
  **********************************************************************************/
 static inline int p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -130,7 +130,7 @@ static inline int p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)
  **********************************************************************************/
 static inline int p33_ClcInstance_PowerOff(volatile uint32_t clcInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -214,7 +214,7 @@ static inline P33A_CLC_INSTANCE_t p33_ClcInstance_GetConfig(volatile uint32_t cl
  *********************************************************************************/
 static inline int p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, volatile P33A_CLC_INSTANCE_t clcConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CLC_INSTANCE_t* clc;    
 
      // Check if addressed instance is within valid range
@@ -245,7 +245,7 @@ static inline int p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, volat
  *********************************************************************************/
 static inline int p33_ClcInstance_Enable(volatile uint32_t clcInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CLC_INSTANCE_t* clc;
 	
     // Check if addressed instance is within valid range
@@ -276,7 +276,7 @@ static inline int p33_ClcInstance_Enable(volatile uint32_t clcInstance)
  *********************************************************************************/
 static inline int p33_ClcInstance_Disable(volatile uint32_t clcInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CLC_INSTANCE_t* clc;
     
     // Check if addressed instance is within valid range

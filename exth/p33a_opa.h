@@ -66,7 +66,7 @@ static const P33A_OPA_INSTANCE_t opaInstanceDefault =
  **********************************************************************************/
 static inline int p33_Opa_PowerOn(void)
 {
-    int retval = 1;
+    int retval = 1U;
 
     #ifdef PMDCON
     _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
@@ -104,7 +104,7 @@ static inline int p33_Opa_PowerOn(void)
  **********************************************************************************/
 static inline int p33_Opa_PowerOff(void)
 {
-    int retval = 1;
+    int retval = 1U;
 
     #ifdef PMDCON
     _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
@@ -165,7 +165,7 @@ static inline P33A_OPA_INSTANCE_t p33_OpaInstance_GetConfig(uint32_t opaInstance
 *********************************************************************************/
 static inline int p33_OpaInstance_SetConfig(uint32_t opaInstance, P33A_OPA_INSTANCE_t opaConfig)
 {
-    int retval = 1;
+    int retval = 1U;
 
     // Check if instance exists
     if (p33_OpaInstance_Exists(opaInstance))
@@ -194,7 +194,7 @@ static inline int p33_OpaInstance_SetConfig(uint32_t opaInstance, P33A_OPA_INSTA
  *********************************************************************************/
 static inline int p33_OpaInstance_Enable(uint32_t opaInstance)
 {
-    int retval = 1;
+    int retval = 1U;
 
     // Check if instance exists
     if (p33_OpaInstance_Exists(opaInstance))
@@ -222,7 +222,7 @@ static inline int p33_OpaInstance_Enable(uint32_t opaInstance)
  *********************************************************************************/
 static inline int p33_OpaInstance_Disable(uint32_t opaInstance)
 {
-    int retval = 1;
+    int retval = 1U;
 
     // Check if instance exists
     if (p33_OpaInstance_Exists(opaInstance))

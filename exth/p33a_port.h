@@ -141,7 +141,7 @@ static inline P33A_PORT_CONFIG_t p33_PortConfig_GetConfig(uint32_t portInstance)
  *********************************************************************************/
 static inline int p33_Port_SetConfig(uint32_t portInstance, P33A_PORT_t portConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_PORT_t* port;    
 
     if (p33_Port_Exists(portInstance))
@@ -175,7 +175,7 @@ static inline int p33_Port_SetConfig(uint32_t portInstance, P33A_PORT_t portConf
  *********************************************************************************/
 static inline int p33_PortConfig_SetConfig(uint32_t portInstance, P33A_PORT_CONFIG_t portConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_PORT_CONFIG_t* port;    
 
     if (p33_PortConfig_Exists(portInstance))

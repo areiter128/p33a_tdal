@@ -128,7 +128,7 @@ static inline P33A_DMA_MODULE_t p33_DmaModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_DmaModule_SetConfig(P33A_DMA_MODULE_t dmaModuleConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_DMA_MODULE_t* dmac;    
 
     // On devices with single PMD register bit, turn on power
@@ -143,6 +143,33 @@ static inline int p33_DmaModule_SetConfig(P33A_DMA_MODULE_t dmaModuleConfig)
     return(retval);
     
 }
+
+/*********************************************************************************
+ * @ingroup p33a-pral-dma-module-methods
+ * @brief   Enable the DMA module
+ * @return  0 = failure, writing to DMA registers was not successful
+ * @return  1 = success, writing to DMA registers was successful
+ *********************************************************************************/
+static inline int p33_DmaModule_Enable(void)
+{
+    volatile P33A_DMA_MODULE_t* dmac  = p33_DmaModule_GetHandle();
+    dmac->DMACON.bits.ON = true;
+    return(dmac->DMACON.bits.ON);
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-dma-module-methods
+ * @brief   Disable the DMA module
+ * @return  0 = failure, writing to DMA registers was not successful
+ * @return  1 = success, writing to DMA registers was successful
+ *********************************************************************************/
+static inline int p33_DmaModule_Disable(void)
+{
+    volatile P33A_DMA_MODULE_t* dmac  = p33_DmaModule_GetHandle();
+    dmac->DMACON.bits.ON = false;
+    return(1 - dmac->DMACON.bits.ON);
+}
+
 
 /* ============================================================================== */
 /* ============================================================================== */
@@ -169,7 +196,7 @@ static inline int p33_DmaModule_SetConfig(P33A_DMA_MODULE_t dmaModuleConfig)
  **********************************************************************************/
 static inline int p33_DmaInstance_PowerOn(uint32_t dmaInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -237,7 +264,7 @@ static inline int p33_DmaInstance_PowerOn(uint32_t dmaInstance)
  **********************************************************************************/
 static inline int p33_DmaInstance_PowerOff(uint32_t dmaInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -329,7 +356,7 @@ static inline P33A_DMA_INSTANCE_t p33_DmaInstance_GetConfig(uint32_t dmaInstance
  *********************************************************************************/
 static inline int p33_DmaInstance_SetConfig(uint32_t dmaInstance, P33A_DMA_INSTANCE_t dmaConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_DMA_INSTANCE_t* dma;    
 
     if (p33_DmaInstance_Exists(dmaInstance))
@@ -357,7 +384,7 @@ static inline int p33_DmaInstance_SetConfig(uint32_t dmaInstance, P33A_DMA_INSTA
  **********************************************************************************/
 static inline int p33_DmaInstance_Enable(uint32_t dmaInstance)
 {
-    uint32_t _retval = 1;
+    uint32_t _retval = 1U;
     volatile P33A_DMA_INSTANCE_t* _dma;    
 
     // Check if addressed instance is within valid range
@@ -388,7 +415,7 @@ static inline int p33_DmaInstance_Enable(uint32_t dmaInstance)
  **********************************************************************************/
 static inline int p33_DmaInstance_Disable(uint32_t dmaInstance)
 {
-    uint32_t _retval = 1;
+    uint32_t _retval = 1U;
     volatile P33A_DMA_INSTANCE_t* _dma;
 
     // Check if addressed instance is within valid range
@@ -405,6 +432,36 @@ static inline int p33_DmaInstance_Disable(uint32_t dmaInstance)
      
     return (_retval);
 }
+
+/*********************************************************************************
+ * @ingroup p33a-pral-dma-instance-methods
+ * @brief   Get the DMA instance index of a known DMA instance object pointer address
+ * @param   dmaInstance  Pointer to DMA peripheral instance register set of type P33A_DMA_INSTANCE_t
+ * @return  index of DMA instance of type unsigned integer
+ *  
+ * @details
+ * This function returns the non-zero DMA instance index of the DMA instance 
+ * Special Function Register set referenced by the pointer address of 
+ * function parameter dmaInstance. If the memory address does not match any 
+ * available DMA instance start address, this function returns '-1'.
+ * 
+ *********************************************************************************/
+static inline int p33_DmaInstance_GetInstance(P33A_DMA_INSTANCE_t* dmaInstance)
+{
+    int retval = 1U;
+
+	if(dmaInstance == NULL) return(0); // NULL pointer protection
+
+    // Capture Instance: set pointer to memory address of desired PWM instance
+    retval = (uint32_t)
+        (((uint32_t)&dmaInstance->DMAxCH - (uint32_t)&DMA0CH) / P33A_DMAxCH_SFR_OFFSET) + 1;
+            
+    if (retval > p33_DmaInstances)
+        return(-1); // PWM generator not member of a valid group 
+
+    return(retval);
+}
+
 
 #endif /* End of P33A_DMA_SFR_INTERFACE_H */
 

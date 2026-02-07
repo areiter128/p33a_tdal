@@ -158,7 +158,7 @@ static inline P33A_ISR_MODULE_t p33_Isr_GetConfig(void)
  *********************************************************************************/
 static inline int p33_Isr_SetConfig(P33A_ISR_MODULE_t isrConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_ISR_MODULE_t* isr;    
 
     // Set pointer to memory address of desired Timer 

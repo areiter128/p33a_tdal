@@ -101,7 +101,7 @@ static const uint32_t p33_UartInstances = (sizeof(p33_UartInstance_Handles)/size
  **********************************************************************************/
 static inline int p33_UartInstance_PowerOn(uint32_t uartInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -162,7 +162,7 @@ static inline int p33_UartInstance_PowerOn(uint32_t uartInstance)
  **********************************************************************************/
 static inline int p33_UartInstance_PowerOff(uint32_t uartInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -245,7 +245,7 @@ static inline P33A_UART_INSTANCE_t p33_UartInstance_GetConfig(uint32_t uartInsta
  *********************************************************************************/
 static inline int p33_UartInstance_SetConfig(uint32_t uartInstance, P33A_UART_INSTANCE_t uartConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_UART_INSTANCE_t* uart;    
 
     if (p33_UartInstance_Exists(uartInstance))
@@ -283,7 +283,7 @@ static inline int p33_UartInstance_SetConfig(uint32_t uartInstance, P33A_UART_IN
  *********************************************************************************/
 static inline int p33_UartInstance_Enable(uint32_t uartInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_UART_INSTANCE_t* _uart;    
 
     if (p33_UartInstance_Exists(uartInstance))
@@ -327,7 +327,7 @@ static inline int p33_UartInstance_Enable(uint32_t uartInstance)
  *********************************************************************************/
 static inline int p33_UartInstance_Disable(uint32_t uartInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_UART_INSTANCE_t* _uart;    
 
     if (p33_UartInstance_Exists(uartInstance))

@@ -70,7 +70,7 @@ static const P33A_DMT_MODULE_t dmtModuleConfigClear =
  **********************************************************************************/
 static inline int p33_DmtModule_PowerOn(void)    
 {
-    int retval = 1;
+    int retval = 1U;
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
@@ -105,7 +105,7 @@ static inline int p33_DmtModule_PowerOn(void)
  **********************************************************************************/
 static inline int p33_DmtModule_PowerOff(void)    
 {
-    int retval = 1;
+    int retval = 1U;
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
@@ -160,7 +160,7 @@ static inline P33A_DMT_MODULE_t p33_DmtModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_DmtModule_SetConfig(volatile P33A_DMT_MODULE_t dmtModuleConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_DMT_MODULE_t* dmt;    
 
     // Set pointer to memory address of the DMT module base registers
@@ -185,7 +185,7 @@ static inline int p33_DmtModule_SetConfig(volatile P33A_DMT_MODULE_t dmtModuleCo
  **********************************************************************************/
 static inline int p33_DmtModule_Enable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_DMT_MODULE_t* dmt;
 
 	// Capture memory address of DMT peripheral Special Function Register block
@@ -210,7 +210,7 @@ static inline int p33_DmtModule_Enable(void)
  **********************************************************************************/
 static inline int p33_DmtModule_Disable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_DMT_MODULE_t* dmt;
 
 	// Capture memory address of DMT peripheral Special Function Register block

@@ -67,7 +67,7 @@ static const P33A_CRC_MODULE_t crcModuleConfigClear =
  **********************************************************************************/
 static inline int p33_CrcModule_PowerOn(void)    
 {
-    int retval = 1;
+    int retval = 1U;
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
@@ -102,7 +102,7 @@ static inline int p33_CrcModule_PowerOn(void)
  **********************************************************************************/
 static inline int p33_CrcModule_PowerOff(void)    
 {
-    int retval = 1;
+    int retval = 1U;
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
@@ -157,7 +157,7 @@ static inline P33A_CRC_MODULE_t p33_CrcModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_CrcModule_SetConfig(volatile P33A_CRC_MODULE_t crcModuleConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CRC_MODULE_t* crc;    
 
     // Set pointer to memory address of the CRC module base registers
@@ -182,7 +182,7 @@ static inline int p33_CrcModule_SetConfig(volatile P33A_CRC_MODULE_t crcModuleCo
  **********************************************************************************/
 static inline int p33_CrcModule_Enable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CRC_MODULE_t* crc;
 
 	// Capture memory address of CRC peripheral Special Function Register block
@@ -207,7 +207,7 @@ static inline int p33_CrcModule_Enable(void)
  **********************************************************************************/
 static inline int p33_CrcModule_Disable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CRC_MODULE_t* crc;
 
 	// Capture memory address of CRC peripheral Special Function Register block

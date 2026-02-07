@@ -66,7 +66,7 @@ static const P33A_PGA_INSTANCE_t pgaInstanceDefault =
  **********************************************************************************/
 static inline int p33_Pga_PowerOn(void)
 {
-    int retval = 1;
+    int retval = 1U;
 
     #ifdef PMDCON
     _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
@@ -113,7 +113,7 @@ static inline int p33_Pga_PowerOn(void)
  **********************************************************************************/
 static inline int p33_Pga_PowerOff(void)
 {
-    int retval = 1;
+    int retval = 1U;
 
     #ifdef PMDCON
     _PMDLOCK = 1; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
@@ -184,7 +184,7 @@ static inline P33A_PGA_INSTANCE_t p33_PgaInstance_GetConfig(uint32_t pgaInstance
 *********************************************************************************/
 static inline int p33_PgaInstance_SetConfig(uint32_t pgaInstance, P33A_PGA_INSTANCE_t pgaConfig)
 {
-    int retval = 1;
+    int retval = 1U;
 
     // Check if instance exists
     if (p33_PgaInstance_Exists(pgaInstance))
@@ -213,7 +213,7 @@ static inline int p33_PgaInstance_SetConfig(uint32_t pgaInstance, P33A_PGA_INSTA
  *********************************************************************************/
 static inline int p33_PgaInstance_Enable(uint32_t pgaInstance)
 {
-    int retval = 1;
+    int retval = 1U;
 
     // Check if instance exists
     if (p33_PgaInstance_Exists(pgaInstance))
@@ -241,7 +241,7 @@ static inline int p33_PgaInstance_Enable(uint32_t pgaInstance)
  *********************************************************************************/
 static inline int p33_PgaInstance_Disable(uint32_t pgaInstance)
 {
-    int retval = 1;
+    int retval = 1U;
 
     // Check if instance exists
     if (p33_PgaInstance_Exists(pgaInstance))

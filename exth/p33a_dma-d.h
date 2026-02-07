@@ -338,6 +338,19 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
 
     #define P33A_DACH_DEFAULT   0x7CFFFFFF  // Default DMA address range maximum address
 
+/*********************************************************************************
+     * @ingroup p33a-pral-dma-instance-constants
+     * @brief   Gets DMA channel instance Special Function Register set address offset
+     * @return  Memory address offset between DMA channel instances in number of bytes
+     *  
+     * @details
+     *  This macro returns the address offset between DMA channel instances Special 
+     *  Function Register (SFR) sets allowing to calculate the relative distance between 
+     *  SFR addresses of two different DMA channel.
+     * 
+     *********************************************************************************/
+    #define P33A_DMAxCH_SFR_OFFSET  ((uint32_t)&DMA1CH - (uint32_t)&DMA0CH)    
+    
     /*********************************************************************************
     * @ingroup p33a-pral-dma-instance-properties
     * @brief   Gets the number of available peripheral instances

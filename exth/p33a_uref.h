@@ -80,7 +80,7 @@ static inline P33A_WDT_MODULE_t p33_UrefModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_UrefModule_SetConfig(volatile P33A_UREF_MODULE_t urefModuleConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_UREF_MODULE_t* uref;    
 
     // Set pointer to memory address of the UREF module base registers
@@ -105,7 +105,7 @@ static inline int p33_UrefModule_SetConfig(volatile P33A_UREF_MODULE_t urefModul
  **********************************************************************************/
 static inline int p33_UrefModule_Enable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_UREF_MODULE_t* uref;
 
 	// Capture memory address of UREF peripheral Special Function Register block
@@ -130,7 +130,7 @@ static inline int p33_UrefModule_Enable(void)
  **********************************************************************************/
 static inline int p33_UrefModule_Disable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_UREF_MODULE_t* uref;
 
 	// Capture memory address of UREF peripheral Special Function Register block

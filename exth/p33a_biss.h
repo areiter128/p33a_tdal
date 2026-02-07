@@ -121,7 +121,7 @@ static const P33A_BISS_CLTCON_INSTANCE_t bissCltConfigClear =
  **********************************************************************************/
 static inline int p33_BissModule_PowerOn(uint32_t bissInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -167,7 +167,7 @@ static inline int p33_BissModule_PowerOn(uint32_t bissInstance)
  **********************************************************************************/
 static inline int p33_BissModule_PowerOff(uint32_t bissInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -238,7 +238,7 @@ static inline P33A_BISS_INSTANCE_t p33_BissModule_GetConfig(uint32_t bissInstanc
  *********************************************************************************/
 static inline int p33_BissModule_SetConfig(uint32_t bissInstance, P33A_BISS_INSTANCE_t bissConfig)
 {
-    int retval=1;
+    int retval = 1U;
     
     if(p33_BissInstance_Exists(bissInstance))
     {
@@ -265,7 +265,7 @@ static inline int p33_BissModule_SetConfig(uint32_t bissInstance, P33A_BISS_INST
  **********************************************************************************/
 static inline int p33_BissInstance_Enable(uint32_t bissInstance)
 {
-    int retval=1;
+    int retval = 1U;
     volatile P33A_BISS_INSTANCE_t* biss;
 
     // Check if addressed instance is within valid range
@@ -295,7 +295,7 @@ static inline int p33_BissInstance_Enable(uint32_t bissInstance)
  **********************************************************************************/
 static inline int p33_BissInstance_Disable(uint32_t bissInstance)
 {
-    int retval=1;
+    int retval = 1U;
     volatile P33A_BISS_INSTANCE_t* biss;
     
     // Check if addressed instance is within valid range
@@ -372,7 +372,7 @@ static inline P33A_BISSC_INSTANCE_t p33_BissClientNumber_GetConfig(uint32_t modu
  *********************************************************************************/
 static inline int p33_BissClientNumber_SetConfig(uint32_t moduleInstance, uint32_t clientNumber, P33A_BISSC_INSTANCE_t clientConfig)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_BissClientNumber_Exists(moduleInstance, clientNumber))
     {
@@ -441,7 +441,7 @@ static inline P33A_BISS_RDATA_INSTANCE_t p33_BissRdataNumber_GetConfig(uint32_t 
  *********************************************************************************/
 static inline int p33_BissRdataNumber_SetConfig(uint32_t moduleInstance, uint32_t registerNumber, P33A_BISS_RDATA_INSTANCE_t registerConfig)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_BissRdataNumber_Exists(moduleInstance, registerNumber))
     {
@@ -510,7 +510,7 @@ static inline P33A_BISS_CLTCON_INSTANCE_t p33_BissCltcon_GetConfig(uint32_t modu
  *********************************************************************************/
 static inline int p33_BissCltcon_SetConfig(uint32_t moduleInstance, uint32_t cltconInstance, P33A_BISS_CLTCON_INSTANCE_t cltConfig)
 {
-    int retval=1;
+    int retval = 1U;
     
     if (p33_BissCltcon_Exists(moduleInstance, cltconInstance))
     {

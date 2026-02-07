@@ -82,7 +82,7 @@ static inline P33A_WDT_MODULE_t p33_WdtModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_WdtModule_SetConfig(volatile P33A_WDT_MODULE_t wdtModuleConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_WDT_MODULE_t* wdt;    
 
     // Set pointer to memory address of the WDT module base registers
@@ -107,7 +107,7 @@ static inline int p33_WdtModule_SetConfig(volatile P33A_WDT_MODULE_t wdtModuleCo
  **********************************************************************************/
 static inline int p33_WdtModule_Enable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_WDT_MODULE_t* wdt;
 
 	// Capture memory address of WDT peripheral Special Function Register block
@@ -132,7 +132,7 @@ static inline int p33_WdtModule_Enable(void)
  **********************************************************************************/
 static inline int p33_WdtModule_Disable(void)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_WDT_MODULE_t* wdt;
 
 	// Capture memory address of WDT peripheral Special Function Register block

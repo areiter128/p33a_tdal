@@ -119,7 +119,7 @@ static inline PLL_t p33_Pll_GetConfig(uint32_t pllInstance)
  **********************************************************************************/
 static inline int p33_Pll_SetConfig(uint32_t pllInstance, PLL_t pllConfig)
 {
-    int retval = 1;
+    int retval = 1U;
 
     if (true == p33_PllInstance_Exists(pllInstance))
     {

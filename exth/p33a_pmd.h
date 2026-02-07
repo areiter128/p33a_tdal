@@ -134,7 +134,7 @@ static inline P33A_PMD_MODULE_t p33_Pmd_GetConfig(void)
  *********************************************************************************/
 static inline int p33_Pmd_SetConfig(P33A_PMD_MODULE_t pmdConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_PMD_MODULE_t* pmd;    
 
     // Set pointer to memory address of the Peripheral Module Disable module

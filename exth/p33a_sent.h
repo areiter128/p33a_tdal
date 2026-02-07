@@ -68,7 +68,7 @@ static const P33A_SENT_INSTANCE_t sentInstanceConfigClear =
  **********************************************************************************/
 static inline int p33_SentInstance_PowerOn(uint32_t sentInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -116,7 +116,7 @@ static inline int p33_SentInstance_PowerOn(uint32_t sentInstance)
  **********************************************************************************/
 static inline int p33_SentInstance_PowerOff(uint32_t sentInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -191,7 +191,7 @@ static inline P33A_SENT_INSTANCE_t p33_SentInstance_GetConfig(uint32_t sentInsta
  *********************************************************************************/
 static inline int p33_SentInstance_SetConfig(uint32_t sentInstance, P33A_SENT_INSTANCE_t sentConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_SENT_INSTANCE_t* sent;
 
 	// Check if addressed instance is within valid range
@@ -225,7 +225,7 @@ static inline int p33_SentInstance_SetConfig(uint32_t sentInstance, P33A_SENT_IN
  **********************************************************************************/
 static inline int p33_SentInstance_Enable(uint32_t sentInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_SENT_INSTANCE_t* sent;
 
 	// Check if addressed instance is within valid range
@@ -259,7 +259,7 @@ static inline int p33_SentInstance_Enable(uint32_t sentInstance)
  **********************************************************************************/
 static inline int p33_SentInstance_Disable(uint32_t sentInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_SENT_INSTANCE_t* sent;
 
 	// Check if addressed instance is within valid range

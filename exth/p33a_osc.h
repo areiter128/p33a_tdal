@@ -100,7 +100,7 @@ static inline P33A_OSC_MODULE_t p33_Osc_GetConfig(void)
  **********************************************************************************/
 static inline int p33_Osc_SetConfig(P33A_OSC_MODULE_t oscConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     
     OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
     volatile P33A_OSC_MODULE_t* osc = p33_Osc_GetHandle();
@@ -129,7 +129,7 @@ static inline int p33_Osc_PFrcEnable(void)
     OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
     OSCCTRLbits.FRCEN = 1;      // Enable Primary RC oscillator
     while ((0 == OSCCTRLbits.FRCRDY) && (++timeout < OSC_TIMEOUT));
-    
+
     // Return result
     return(OSCCTRLbits.FRCRDY);
     
@@ -145,7 +145,7 @@ static inline int p33_Osc_PFrcDisable(void)
 {
     OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
     OSCCTRLbits.FRCEN = 0;      // Disable Primary RC oscillator
-    return(1); // Return result
+    return(1-OSCCTRLbits.FRCEN); // Return result
 }
 
 /*********************************************************************************
@@ -183,7 +183,8 @@ static inline int p33_Osc_BFrcDisable(void)
 {
     OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
     OSCCTRLbits.BFRCEN = 0;     // Disable Backup RC oscillator
-    return(1); // Return result
+    
+    return(1-OSCCTRLbits.BFRCEN); // Return result
 }
 
 
@@ -222,7 +223,7 @@ static inline int p33_Osc_LprcDisable(void)
 {
     OSCCTRLbits.CLKLOCK = 0;    // Enable writes to clock configuration
     OSCCTRLbits.LPRCEN = 0;     // Disable low-power RC oscillator
-    return(1); // Return result
+    return(1 - OSCCTRLbits.LPRCEN); // Return result
 }
 
 /*********************************************************************************

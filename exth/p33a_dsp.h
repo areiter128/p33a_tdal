@@ -94,7 +94,7 @@ static const P33A_DSP_CONFIG_t dspConfigExtendedFixedPoint =
  ******************************************************************************************************/
 static inline int p33_Dsp_SetConfig(P33A_DSP_CONFIG_t dspConfig)
 {
-	int retval = 1;
+	int retval = 1U;
     volatile P33A_DSP_CONFIG_t* dsp = p33_Dsp_GetHandle();
     *dsp = dspConfig;
     

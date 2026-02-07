@@ -32,7 +32,7 @@ extern volatile P33A_SYSTEM_CLOCK_t p33_SystemClock;
 
 static inline int p33_SystemClock_SetDefaults(void)
 {
-    int retval = 1;
+    int retval = 1U;
     
     // Configure oscillator module for FRC 
     retval &= p33_Osc_Unlock(); // Enable changes to clock configuration

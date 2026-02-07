@@ -207,7 +207,7 @@ static inline TIMER_t p33_Timer_GetConfig(void)
  *********************************************************************************/
 static inline int p33_Timer_SetConfig(TIMER_t tmrConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile TIMER_t* tmr;    
 
     // Set pointer to memory address of desired Timer 
@@ -247,7 +247,7 @@ static inline int p33_Timer_SetConfig(TIMER_t tmrConfig)
  **********************************************************************************/
 static inline int p33_Timer_DefaultInitialize(uint32_t tmrPeriod, bool isrEnable, uint32_t isrPriority)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile TIMER_t* tmr;
     
     p33_Timer_PowerOn();               // Make sure power to peripheral is enabled
@@ -323,14 +323,14 @@ static inline int p33_Timer_SetPeriod(uint32_t tmrPeriod)
  **********************************************************************************/
 static inline int p33_Timer_IsrInitialize(bool isrEnable, uint32_t isrPriority)
 {
-    int retval = 1;
+    int retval = 1U;
     
     // Reset interrupt and interrupt flag bit
     _T1IP = isrPriority;    // Set interrupt priority to DEFAULT
     _T1IF = 0;              // Reset interrupt flag bit
     _T1IE = isrEnable;      // Enable/disable Timer1 interrupt
 
-    retval = (bool)(_T1IE == isrEnable);
+    retval = (int)(bool)(_T1IE == isrEnable);
     
     return(retval);
 }
@@ -358,7 +358,7 @@ static inline int p33_Timer_IsrInitialize(bool isrEnable, uint32_t isrPriority)
  **********************************************************************************/
 static inline int p33_Timer_WaitForOverrun(uint32_t timeout) 
 {
-    int retval = 1;  // Return value of this function
+    int retval = 1U;  // Return value of this function
     uint32_t counter = 0; // Timeout counter auxiliary variable
     
     if (_T1IE) return(retval);

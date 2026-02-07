@@ -103,7 +103,7 @@ static const P33A_SPI_INSTANCE_t spiConfigClientStandardBuffer =
  *********************************************************************************/
 static inline int p33_SpiInstance_PowerOn(uint32_t spiInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -163,7 +163,7 @@ static inline int p33_SpiInstance_PowerOn(uint32_t spiInstance)
  *********************************************************************************/   
 static inline int p33_SpiInstance_PowerOff(uint32_t spiInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -216,7 +216,7 @@ static inline int p33_SpiInstance_PowerOff(uint32_t spiInstance)
  *********************************************************************************/
 static inline int p33_SpiInstance_Enable(uint32_t spiInstance) 
 {
-    int retval = 1;
+    int retval = 1U;
     
     if(p33_SpiInstance_Exists(spiInstance))
     {
@@ -241,7 +241,7 @@ static inline int p33_SpiInstance_Enable(uint32_t spiInstance)
  *********************************************************************************/
 static inline int p33_SpiInstance_Disable(uint32_t spiInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_SPI_INSTANCE_t* spi;    
     
     // Check if addressed instance is within valid range
@@ -309,7 +309,7 @@ static inline P33A_SPI_INSTANCE_t p33_SpiInstance_GetConfig(uint32_t spiInstance
  *********************************************************************************/
 static inline int p33_SpiInstance_SetConfig(uint32_t spiInstance, P33A_SPI_INSTANCE_t spiConfig)
 {
-    int retval = 1;    
+    int retval = 1U;    
     
     if (p33_SpiInstance_Exists(spiInstance))
     {

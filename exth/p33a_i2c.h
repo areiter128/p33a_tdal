@@ -85,7 +85,7 @@ static const uint32_t p33_i2cInstances = (sizeof(p33_i2cInstance_Handles)/sizeof
  **********************************************************************************/
 static inline int p33_i2cInstance_PowerOn(uint32_t i2cInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -131,7 +131,7 @@ static inline int p33_i2cInstance_PowerOn(uint32_t i2cInstance)
  **********************************************************************************/
 static inline int p33_i2cInstance_PowerOff(uint32_t i2cInstance)    
 {
-    int retval = 1;
+    int retval = 1U;
         
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -170,7 +170,7 @@ static inline int p33_i2cInstance_PowerOff(uint32_t i2cInstance)
  *********************************************************************************/
 static inline int p33_i2cInstance_Enable(uint32_t i2cInstance) 
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_I2C_INSTANCE_t* i2c;   
     
     // Check if addressed instance is within valid range
@@ -201,7 +201,7 @@ static inline int p33_i2cInstance_Enable(uint32_t i2cInstance)
  *********************************************************************************/
 static inline int p33_i2cInstance_Disable(uint32_t i2cInstance)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_I2C_INSTANCE_t* i2c;    
     
     // Check if addressed instance is within valid range
@@ -264,7 +264,7 @@ static inline P33A_I2C_INSTANCE_t p33_i2cInstance_GetConfig(uint32_t i2cInstance
  *********************************************************************************/
 static inline int p33_i2cInstance_SetConfig(uint32_t i2cInstance, P33A_I2C_INSTANCE_t i2cConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_I2C_INSTANCE_t* i2c;    
     
     // Check if addressed instance is within valid range

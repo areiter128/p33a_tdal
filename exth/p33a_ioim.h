@@ -102,7 +102,7 @@ static inline P33A_IOIM_INSTANCE_t p33_IoimInstance_GetConfig(uint32_t ioimInsta
  *********************************************************************************/
 static inline int p33_IoimInstance_SetConfig(uint32_t ioimInstance, P33A_IOIM_INSTANCE_t ioimConfig)
 {
-    int retval=1;
+    int retval = 1U;
     
     if(p33_IoimInstance_Exists(ioimInstance))
     {
@@ -142,7 +142,7 @@ static inline int p33_IoimInstance_SetConfig(uint32_t ioimInstance, P33A_IOIM_IN
  **********************************************************************************/
 static inline int p33_IoimInstance_PowerOn(uint32_t ioimInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -198,7 +198,7 @@ static inline int p33_IoimInstance_PowerOn(uint32_t ioimInstance)
  **********************************************************************************/
 static inline int p33_IoimInstance_PowerOff(uint32_t ioimInstance)
 {
-    int retval=1;
+    int retval = 1U;
     
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -245,7 +245,7 @@ static inline int p33_IoimInstance_PowerOff(uint32_t ioimInstance)
  **********************************************************************************/
 static inline  int p33_IoimInstance_Enable(uint32_t ioimInstance)
 {
-    int retval=1;
+    int retval = 1U;
     volatile P33A_IOIM_INSTANCE_t* ioim;
     
     // Check if addressed instance is within valid range
@@ -275,7 +275,7 @@ static inline  int p33_IoimInstance_Enable(uint32_t ioimInstance)
  **********************************************************************************/
 static inline  int p33_IoimInstance_Disable(uint32_t ioimInstance)
 {
-    int retval=1;
+    int retval = 1U;
     volatile P33A_IOIM_INSTANCE_t* ioim;
     
     // Check if addressed instance is within valid range

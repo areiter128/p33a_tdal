@@ -82,7 +82,7 @@ static inline P33A_CBG_MODULE_t p33_CbgModule_GetConfig(void)
  *********************************************************************************/
 static inline int p33_CbgModule_SetConfig(volatile P33A_CBG_MODULE_t cbgModuleConfig)
 {
-    int retval = 1;
+    int retval = 1U;
     volatile P33A_CBG_MODULE_t* cbg;    
 
     // Set pointer to memory address of the CBG module base registers
