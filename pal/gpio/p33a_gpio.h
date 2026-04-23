@@ -36,7 +36,7 @@
 
 // Peripheral register abstraction layer header files are included 
 // individually to prevent circular inclusions.  
-// Do not include 'xc_pral.h' here
+// Do not include 'xc_tdal.h' here
 
 #include "../adc/p33a_adc-d.h" // include ADC register abstraction module header file
 #include "../dac/p33a_dac-d.h" // include DAC register abstraction module header file

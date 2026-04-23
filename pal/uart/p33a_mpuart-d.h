@@ -57,7 +57,7 @@
  * can be mapped on specific peripheral instance by using their index defined by the 
  * data sheet (e.g. uartInstance = 1 maps pre-defined configuration to UART1)
  * 
- * The data types used for each SFR in the UART_INSTANCE_t data structure below,
+ * The data types used for each SFR in the UART_t data structure below,
  * are data types declared in the common C-header file of the device (e.g. <d33AK128MC106.h>). 
  * These header files are provided with the XCDSC C-Compiler installation and don't have to be 
  * written nor changed manually. 
@@ -108,11 +108,11 @@
 
 // GENERIC MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET
     
-#ifndef UART_INSTANCE_s     
+#ifndef UART_s     
 
     /***********************************************************************************
      * @addtogroup  p33a-pral-uart-inheritance
-     * @extends     UART_INSTANCE_s 
+     * @extends     UART_s 
      * @{
      */
 
@@ -210,7 +210,7 @@
     typedef union UxUIR_u   UxUIR_t;      // UxUIR: UARTx INTERRUPT REGISTER data type
     
     /***********************************************************************************
-     * @struct  UART_INSTANCE_s
+     * @struct  UART_s
      * @ingroup p33a-pral-uart-properties
      * @brief   Abstracted set of Special Function Registers of an Universal Asynchronous Receiver Transmitter (UART) instance
      * @details
@@ -220,7 +220,7 @@
      *  from or write generic register settings to a specific instance of this 
      *  peripheral instance.
      **********************************************************************************/
-    struct UART_INSTANCE_s {
+    struct UART_s {
         
         UxCON_t   UxCON;        //< UxCON: UARTx CONFIGURATION REGISTER
         UxSTAT_t  UxSTAT;       //< UxSTA: UARTx STATUS REGISTER
@@ -234,12 +234,12 @@
         UxUIR_t   UxUIR;        //< UxUIR: UARTx INTERRUPT REGISTER
 
     }; ///< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET
-    typedef struct UART_INSTANCE_s UART_INSTANCE_t; //< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
+    typedef struct UART_s UART_t; //< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
 		
     /*********************************************************************************
      * @ingroup p33a-pral-uart-methods
      * @param   pInstance: Peripheral instance index of type unsigned integer
-     * @return  Pointer to start address if UART instance special function register set of type UART_INSTANCE_t 
+     * @return  Pointer to start address if UART instance special function register set of type UART_t 
      * @brief   Gets pointer to start address of UART instance SFR set
      * 
     * @details
@@ -259,7 +259,7 @@
      *  p33_UartInstance_Exists
      * 
      *********************************************************************************/
-	#define p33_UartInstance_GetHandle(pInstance) (UART_INSTANCE_t*)p33_UartInstance_Handles[(pInstance-1)]
+	#define p33_Uart_GetHandle(pInstance) (UART_t*)p33_UartInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
      * @ingroup p33a-pral-uart-methods
@@ -272,9 +272,9 @@
      *  This function provides a guarding condition test to verify if a specific 
      *  peripheral instance exists before accessing it. 
      *********************************************************************************/
-    #define p33_UartInstance_Exists(pInstance) (bool)(((0 < pInstance) && (pInstance <= p33_UartInstances)) ? true : false)
+    #define p33_Uart_Exists(pInstance) (bool)(((0 < pInstance) && (pInstance <= p33_UartInstances)) ? true : false)
     
-#endif // end of UART_INSTANCE_s
+#endif // end of UART_s
 #endif	/* End of P33A_UART_SFR_DECLARATIONS_H */
 
 // ______________________________

@@ -16,7 +16,7 @@
 #ifndef P33A_PPS_SFR_INTERFACE_H
 #define P33A_PPS_SFR_INTERFACE_H
 
-#include "p33a_pps-d.h" // include peripheral pin select PRAl driver header file
+#include "p33a_pps-f.h" // include peripheral pin select PRAl driver header file
 
 /**************************************************************************************************
  * History:

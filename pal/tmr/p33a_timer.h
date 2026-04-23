@@ -24,7 +24,7 @@
  *      - all options are reset to their default state
  * 
  *********************************************************************************/
-static const TIMER_t tmrConfigClear = 
+static const TMR_t tmrConfigClear = 
 { 
     .TxCON.value = 0x00000000,  ///> Clear timer configuration register
     .TMRx.value  = 0x00000000,  ///< Reset timer counter register
@@ -44,7 +44,7 @@ static const TIMER_t tmrConfigClear =
  *      - timer is counting at system clock period
  * 
  *********************************************************************************/
-static const TIMER_t tmrConfigDefault = 
+static const TMR_t tmrConfigDefault = 
 { 
     .TxCON.value = 0x00000000,  ///> TON=0, SIDL=0, TMWDIS=0, TMWIP=0, PRWIP=0, TECS=0b00, TGATE=0, TCKPS=0b00, TSYNC=0, TCS=0
     .TMRx.value  = 0x00000000,  ///< Reset timer counter register
@@ -73,14 +73,38 @@ static const TIMER_t tmrConfigDefault =
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline int p33_Timer_PowerOn(void) 
+static inline int p33_Timer_PowerOn(int pInstance) 
 {
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
     #endif
-    #ifdef PMD1
-    _T1MD = 0; // Enable power to Timer1 peripheral
-    #endif
+    switch(pInstance)
+    {
+        #ifdef _T1MD
+        case 1U: _T1MD = 0; break; // Enable power to Timer1 peripheral
+        #endif
+        #ifdef _T2MD
+        case 2U: _T2MD = 0; break; // Enable power to Timer2 peripheral
+        #endif
+        #ifdef _T3MD
+        case 3U: _T3MD = 0; break; // Enable power to Timer3 peripheral
+        #endif
+        #ifdef _T4MD
+        case 4U: _T4MD = 0; break; // Enable power to Timer4 peripheral
+        #endif
+        #ifdef _T5MD
+        case 5U: _T5MD = 0; break; // Enable power to Timer5 peripheral
+        #endif
+        #ifdef _T6MD
+        case 6U: _T6MD = 0; break; // Enable power to Timer6 peripheral
+        #endif
+        #ifdef _T7MD
+        case 7U: _T7MD = 0; break; // Enable power to Timer7 peripheral
+        #endif
+        #ifdef _T8MD
+        case 8U: _T8MD = 0; break; // Enable power to Timer8 peripheral
+        #endif
+    }
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 1; // Lock PMD registers
     #endif
@@ -105,7 +129,7 @@ static inline int p33_Timer_PowerOn(void)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline int p33_Timer_PowerOff(void) 
+static inline int p33_Timer_PowerOff(int pInstance) 
 {
     #ifdef PMDCON
     PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
@@ -131,13 +155,12 @@ static inline int p33_Timer_PowerOff(void)
  *  the timer counter.
  *
  **********************************************************************************/
-static inline int p33_Timer_Enable(void)
+static inline int p33_Timer_Enable(int pInstance)
 {
-    volatile TIMER_t* tmr;
+    volatile TMR_t* tmr;
 
-    tmr = p33_Timer_GetHandle(); // Capture memory address of Timer peripheral Special Function Register block
+    tmr = p33_Timer_GetHandle(pInstance); // Capture memory address of Timer peripheral Special Function Register block
 
-    _T1IF = 0;                  // Clear interrupt flag bit
     tmr->TMRx.value = 0;        // Clear timer counter register
     tmr->TxCON.bits.ON = 1;     // Timer1 On: Starts 16-bit Timer1 during configuration
 
@@ -155,15 +178,14 @@ static inline int p33_Timer_Enable(void)
  *  interrupt flag bit.
  *
  **********************************************************************************/
-static inline int p33_Timer_Disable(void)
+static inline int p33_Timer_Disable(int pInstance)
 {
-    volatile  TIMER_t* tmr;
+    volatile  TMR_t* tmr;
 
-    tmr = p33_Timer_GetHandle(); // Capture memory address of Timer peripheral Special Function Register block
+    tmr = p33_Timer_GetHandle(pInstance); // Capture memory address of Timer peripheral Special Function Register block
     
     tmr->TxCON.bits.ON = 0;     // Timer1 On: Stops 16-bit Timer1 during configuration
     tmr->TMRx.value = 0;        // Clear timer counter register
-    _T1IF = 0;                  // Clear interrupt flag bit
 
     return (1 - tmr->TxCON.bits.ON);
 }
@@ -179,12 +201,12 @@ static inline int p33_Timer_Disable(void)
  *  modify the configuration of the Timer peripheral.
  * 
  *********************************************************************************/
-static inline TIMER_t p33_Timer_GetConfig(void)
+static inline TMR_t p33_Timer_GetConfig(int pInstance)
 {
-    volatile TIMER_t* tmr;
+    volatile TMR_t* tmr;
  
     // Capture Handle: set pointer to memory address of desired Timer instance
-    tmr = p33_Timer_GetHandle();
+    tmr = p33_Timer_GetHandle(pInstance);
 
     return(*tmr);
 }
@@ -204,13 +226,13 @@ static inline TIMER_t p33_Timer_GetConfig(void)
  *  provides templates, which can be loaded and written directly.
  * 
  *********************************************************************************/
-static inline int p33_Timer_SetConfig(TIMER_t tmrConfig)
+static inline int p33_Timer_SetConfig(int pInstance, TMR_t tmrConfig)
 {
     int retval = 1U;
-    volatile TIMER_t* tmr;    
+    volatile TMR_t* tmr;    
 
     // Set pointer to memory address of desired Timer 
-    tmr = p33_Timer_GetHandle(); // Capture start address of Timer peripheral register set
+    tmr = p33_Timer_GetHandle(pInstance); // Capture start address of Timer peripheral register set
     *tmr = tmrConfig;                   // Write user configuration to peripheral registers
     
     return(retval);
@@ -244,24 +266,80 @@ static inline int p33_Timer_SetConfig(TIMER_t tmrConfig)
  * routine in their code.
  *
  **********************************************************************************/
-static inline int p33_Timer_DefaultInitialize(uint32_t tmrPeriod, bool isrEnable, uint32_t isrPriority)
+static inline int p33_Timer_DefaultInitialize(int pInstance, uint32_t tmrPeriod, bool isrEnable, uint32_t isrPriority)
 {
     int retval = 1U;
-    volatile TIMER_t* tmr;
+    volatile TMR_t* tmr;
     
-    p33_Timer_PowerOn();               // Make sure power to peripheral is enabled
-    tmr = p33_Timer_GetHandle(); // Capture memory address of Timer peripheral Special Function Register block
+    p33_Timer_PowerOn(pInstance);               // Make sure power to peripheral is enabled
+    tmr = p33_Timer_GetHandle(pInstance); // Capture memory address of Timer peripheral Special Function Register block
 
     // Load default configuration template
-    retval &= p33_Timer_SetConfig(tmrConfigDefault);
+    retval &= p33_Timer_SetConfig(pInstance, tmrConfigDefault);
     
     // Example: Period = 0.0001 s; Frequency = 100000000 Hz; PR 9999; 
     tmr->PRx.value = tmrPeriod;
     
     // Reset interrupt and interrupt flag bit
-    _T1IP = isrPriority;  // Set interrupt priority to DEFAULT
-    _T1IF = 0;            // Reset interrupt flag bit
-    _T1IE = isrEnable;    // Enable/disable Timer1 interrupt
+    switch (pInstance)
+    {
+        #ifdef T1CON
+        case 1U:
+            _T1IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T1IF = 0;            // Reset interrupt flag bit
+            _T1IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T2CON
+        case 2U:
+            _T2IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T2IF = 0;            // Reset interrupt flag bit
+            _T2IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T3CON
+        case 3U:
+            _T3IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T3IF = 0;            // Reset interrupt flag bit
+            _T3IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T4CON
+        case 4U:
+            _T4IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T4IF = 0;            // Reset interrupt flag bit
+            _T4IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T5CON
+        case 5U:
+            _T5IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T5IF = 0;            // Reset interrupt flag bit
+            _T5IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T6CON
+        case 6U:
+            _T6IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T6IF = 0;            // Reset interrupt flag bit
+            _T6IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T7CON
+        case 7U:
+            _T7IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T7IF = 0;            // Reset interrupt flag bit
+            _T7IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+        #ifdef T8CON
+        case 8U:
+            _T8IP = isrPriority;  // Set interrupt priority to DEFAULT
+            _T8IF = 0;            // Reset interrupt flag bit
+            _T8IE = isrEnable;    // Enable/disable Timer1 interrupt
+            break;
+        #endif
+    }
    
     return(retval);
 }
@@ -274,10 +352,10 @@ static inline int p33_Timer_DefaultInitialize(uint32_t tmrPeriod, bool isrEnable
  * @details
  *  This helper function returns the most recent timer period of Timer1.
  **********************************************************************************/
-static inline int p33_Timer_GetPeriod(void)
+static inline int p33_Timer_GetPeriod(int pInstance)
 {
     // Capture memory address of Timer peripheral Special Function Register block
-    volatile TIMER_t* tmr = p33_Timer_GetHandle(); 
+    volatile TMR_t* tmr = p33_Timer_GetHandle(pInstance); 
 
     // Return period value (example: Period = 0.0001 s; Frequency = 100000000 Hz; PR 9999; )
     return(tmr->PRx.value); 
@@ -294,10 +372,10 @@ static inline int p33_Timer_GetPeriod(void)
  *  This helper function sets the timer period of Timer1. It expects an integer
  *  period register value matching the expected time period.
  **********************************************************************************/
-static inline int p33_Timer_SetPeriod(uint32_t tmrPeriod)
+static inline int p33_Timer_SetPeriod(int pInstance, uint32_t tmrPeriod)
 {
     // Capture memory address of Timer peripheral Special Function Register block
-    volatile  TIMER_t* tmr = p33_Timer_GetHandle(); 
+    volatile  TMR_t* tmr = p33_Timer_GetHandle(pInstance); 
 
     // Write period value to timer period register
     tmr->PRx.value = tmrPeriod;
@@ -320,15 +398,71 @@ static inline int p33_Timer_SetPeriod(uint32_t tmrPeriod)
  * @details
  *  This helper function sets the timer interrupt properties of Timer1.
  **********************************************************************************/
-static inline int p33_Timer_IsrInitialize(bool isrEnable, uint32_t isrPriority)
+static inline int p33_Timer_IsrInitialize(int pInstance, bool isrEnable, uint32_t isrPriority)
 {
     int retval = 1U;
     
     // Reset interrupt and interrupt flag bit
-    _T1IP = isrPriority;    // Set interrupt priority to DEFAULT
-    _T1IF = 0;              // Reset interrupt flag bit
-    _T1IE = isrEnable;      // Enable/disable Timer1 interrupt
-
+    switch (pInstance)
+    {
+        #ifdef T1CON
+        case 1U:
+            _T1IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T1IF = 0;              // Reset interrupt flag bit
+            _T1IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T2CON
+        case 2U:
+            _T2IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T2IF = 0;              // Reset interrupt flag bit
+            _T2IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T3CON
+        case 3U:
+            _T3IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T3IF = 0;              // Reset interrupt flag bit
+            _T3IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T4CON
+        case 4U:
+            _T4IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T4IF = 0;              // Reset interrupt flag bit
+            _T4IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T5CON
+        case 5U:
+            _T5IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T5IF = 0;              // Reset interrupt flag bit
+            _T5IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T6CON
+        case 6U:
+            _T6IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T6IF = 0;              // Reset interrupt flag bit
+            _T6IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T7CON
+        case 7U:
+            _T7IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T7IF = 0;              // Reset interrupt flag bit
+            _T7IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+        #ifdef T8CON
+        case 8U:
+            _T8IP = isrPriority;    // Set interrupt priority to DEFAULT
+            _T8IF = 0;              // Reset interrupt flag bit
+            _T8IE = isrEnable;      // Enable/disable Timer interrupt
+            break;
+        #endif
+    }
+    
     retval = (int)(bool)(_T1IE == isrEnable);
     
     return(retval);
@@ -355,16 +489,86 @@ static inline int p33_Timer_IsrInitialize(bool isrEnable, uint32_t isrPriority)
  * @note
  *  If the timer interrupt is enabled, this function will be bypassed.
  **********************************************************************************/
-static inline int p33_Timer_WaitForOverrun(uint32_t timeout) 
+static inline int p33_Timer_WaitForOverrun(int pInstance, uint32_t timeout) 
 {
     int retval = 1U;  // Return value of this function
     uint32_t counter = 0; // Timeout counter auxiliary variable
-    
-    if (_T1IE) return(retval);
-    if(timeout == 0) timeout = 30000; // ensure minimum timeout period
-    while ((_T1IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
-    retval = _T1IF;
-    _T1IF = 0; // clear interrupt flag bit
+
+    switch (pInstance)
+    {
+        #ifdef T1CON
+        case 1U:
+            if (_T1IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T1IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T1IF;
+            _T1IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T2CON
+        case 2U:
+             if (_T2IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T2IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T2IF;
+            _T2IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T3CON
+        case 3U:
+            if (_T3IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T3IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T3IF;
+            _T3IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T4CON
+        case 4U:
+            if (_T4IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T4IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T4IF;
+            _T4IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T5CON
+        case 5U:
+            if (_T5IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T5IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T5IF;
+            _T5IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T6CON
+        case 6U:
+            if (_T6IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T6IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T6IF;
+            _T6IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T7CON
+        case 7U:
+            if (_T7IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T7IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T7IF;
+            _T7IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+        #ifdef T8CON
+        case 8U:
+            if (_T8IE) return(retval);
+            if(timeout == 0) timeout = 300000; // ensure minimum timeout period
+            while ((_T8IF == 0) && (counter++ < timeout)); // Wait for interrupt flag bit to be set
+            retval = _T8IF;
+            _T8IF = 0; // clear interrupt flag bit
+            break;
+        #endif
+    }
     
     return (retval); // return result
 

@@ -36,7 +36,8 @@
 #if defined (__P33A__)
 
     // List of helper modules
-    #include "./drivers/p33a_fmgr.h"        ///< include Device System Frequencies helper module header file
+    #include "./drivers/uart/p33a_uart.h"   ///< include UART device dirver helper module header file
+    #include "./drivers/fmgr/p33a_fmgr.h"   ///< include Device System Frequencies helper module header file
     #include "./pal/gpio/p33a_pinmap.h"     ///< include common device pin-out mapping header file
 
     // List of peripheral abstraction modules

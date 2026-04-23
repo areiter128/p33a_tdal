@@ -14,11 +14,9 @@
 #include "p33a_fmgr-d.h" // include device system clock management declarations header file
 #include "p33a_fmgr-f.h" // include device system clock management flags header file
 
-#include "../pal/osc/p33a_osc.h" // include oscillator peripheral abstraction driver header file
-#include "../pal/pll/p33a_pll.h" // include oscillator PLL peripheral abstraction driver header file
-#include "../pal/clk/p33a_clkgen.h" // include clock generator peripheral abstraction driver header file
-
-extern volatile P33A_SYSTEM_CLOCK_t p33_SystemClock;
+#include "../../pal/osc/p33a_osc.h" // include oscillator peripheral abstraction driver header file
+#include "../../pal/pll/p33a_pll.h" // include oscillator PLL peripheral abstraction driver header file
+#include "../../pal/clk/p33a_clkgen.h" // include clock generator peripheral abstraction driver header file
 
 /*************************************************************************************************/
 /*************************************************************************************************/
@@ -92,9 +90,6 @@ static inline int p33_SystemClock_SetDefaults(void)
 
     retval &= p33_Osc_Lock(); // Disable changes to clock configuration
     
-    // Update the SystemClock data object
-    //retval &= p33_SystemClock_Update(); 
-
     // Return result
     return(retval);
 }

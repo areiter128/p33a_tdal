@@ -27,18 +27,18 @@
  *   condition before writing individual configurations to its SFRs.
  * 
  ********************************************************************************/
-static const UART_INSTANCE_t uartConfigClear = 
+static const UART_t uartConfigClear = 
 {
-        .UxCON.value    = 0x00000000,   // SLPEN=0, ACTIVE=0, CLKMOD=1, CLKSEL[1:0]=0, HALFDPLX=0, RUNOVF=0, RXPOL=0, STP[1:0]=0, C0EN=0, TXPOL=0, FLO[1:0]=0, ON=0, SIDL=0, WUE=0, RXBIMD=0, BRKOVR=0, SENDB=0, BRGS=1, ABDEN=0, TXEN=0, RXEN=0, MOD[3:0]=0
-        .UxSTAT.value   = 0x00000000,   // TXWM2=0, TXWM1=0, TXWM0=0, RXWM2=0, RXWM1=0, RXWM0=0, TXWRE=0, STPMD=0, TXBE=0, TXBF=0, RCIDL=0, XON=0, RXBE=0, RXBF=0, TXMTIE=0, PERIE=0, ABDOVIE=0, CERIE=0, FERIE=0, RXBKIE=0, RXFOIE=0, TXCIE=0, TXMTIF=0, PERIF=0, ABDOVF=0, CERIF=0, FERIF=0, RXBKIF=0, RXFOIF=0, TXCIF=0
-        .UxBRG.value    = 0x00000000,   // BRG[19:16]=0, BRG[15:8]=0, BRG[7:0]
-        .UxRXB.value    = 0x00000000,   // RXB[8]=0, RXB[7:0]=0
-        .UxTXB.value    = 0x00000000,   // TXB[7:0]=0
-        .UxPA.value     = 0x00000000,   // P2[8]=0, P2[7:0]=0, P1[8]=0, P1[7:0]=0
-        .UxPB.value     = 0x00000000,   // P3[23:16]=0, P3[15:8]=0, P3[7:0]=0
-        .UxCHK.value    = 0x00000000,   // RXCHK[7:0]=0, TXCHK[7:0]=0
-        .UxSCCON.value  = 0x00000000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0, TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0
-        .UxUIR.value    = 0x00000000    // WUIF=0, ABDIF=0, ABDIE=0
+    .UxCON.value    = 0x00000000,   // SLPEN=0, ACTIVE=0, CLKMOD=1, CLKSEL[1:0]=0, HALFDPLX=0, RUNOVF=0, RXPOL=0, STP[1:0]=0, C0EN=0, TXPOL=0, FLO[1:0]=0, ON=0, SIDL=0, WUE=0, RXBIMD=0, BRKOVR=0, SENDB=0, BRGS=1, ABDEN=0, TXEN=0, RXEN=0, MOD[3:0]=0
+    .UxSTAT.value   = 0x00000000,   // TXWM2=0, TXWM1=0, TXWM0=0, RXWM2=0, RXWM1=0, RXWM0=0, TXWRE=0, STPMD=0, TXBE=0, TXBF=0, RCIDL=0, XON=0, RXBE=0, RXBF=0, TXMTIE=0, PERIE=0, ABDOVIE=0, CERIE=0, FERIE=0, RXBKIE=0, RXFOIE=0, TXCIE=0, TXMTIF=0, PERIF=0, ABDOVF=0, CERIF=0, FERIF=0, RXBKIF=0, RXFOIF=0, TXCIF=0
+    .UxBRG.value    = 0x00000000,   // BRG[19:16]=0, BRG[15:8]=0, BRG[7:0]
+    .UxRXB.value    = 0x00000000,   // RXB[8]=0, RXB[7:0]=0
+    .UxTXB.value    = 0x00000000,   // TXB[7:0]=0
+    .UxPA.value     = 0x00000000,   // P2[8]=0, P2[7:0]=0, P1[8]=0, P1[7:0]=0
+    .UxPB.value     = 0x00000000,   // P3[23:16]=0, P3[15:8]=0, P3[7:0]=0
+    .UxCHK.value    = 0x00000000,   // RXCHK[7:0]=0, TXCHK[7:0]=0
+    .UxSCCON.value  = 0x00000000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0, TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0
+    .UxUIR.value    = 0x00000000    // WUIF=0, ABDIF=0, ABDIE=0
 };
 
 /*********************************************************************************
@@ -51,18 +51,31 @@ static const UART_INSTANCE_t uartConfigClear =
  *   address detect, having its receive and transmit channel enabled.
  * 
  ********************************************************************************/
-static const UART_INSTANCE_t uartConfigDefaultUart = 
+static const UART_t uartConfigDefault = 
 {
-        .UxCON.value     = 0x08000080,   // SLPEN=0, ACTIVE=0, CLKMOD=1, CLKSEL[1:0]=0, HALFDPLX=0, RUNOVF=0, RXPOL=0, STP[1:0]=0, C0EN=0, TXPOL=0, FLO[1:0]=0, ON=0, SIDL=0, WUE=0, RXBIMD=0, BRKOVR=0, SENDB=0, BRGS=1, ABDEN=0, TXEN=0, RXEN=0, MOD[3:0]=0
-        .UxSTAT.value    = 0x00000000,   // TXWM2=0, TXWM1=0, TXWM0=0, RXWM2=0, RXWM1=0, RXWM0=0, TXWRE=0, STPMD=0, TXBE=0, TXBF=0, RCIDL=0, XON=0, RXBE=0, RXBF=0, TXMTIE=0, PERIE=0, ABDOVIE=0, CERIE=0, FERIE=0, RXBKIE=0, RXFOIE=0, TXCIE=0, TXMTIF=0, PERIF=0, ABDOVF=0, CERIF=0, FERIF=0, RXBKIF=0, RXFOIF=0, TXCIF=0
-        .UxBRG.value     = 0x00000000,   // BRG[19:16]=0, BRG[15:8]=0, BRG[7:0]
-        .UxRXB.value     = 0x00000000,   // RXB[8]=0, RXB[7:0]=0
-        .UxTXB.value     = 0x00000000,   // TXB[7:0]=0
-        .UxPA.value      = 0x00000000,   // P2[8]=0, P2[7:0]=0, P1[8]=0, P1[7:0]=0
-        .UxPB.value      = 0x00000000,   // P3[23:16]=0, P3[15:8]=0, P3[7:0]=0
-        .UxCHK.value     = 0x00000000,   // RXCHK[7:0]=0, TXCHK[7:0]=0
-        .UxSCCON.value   = 0x00000000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0, TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0
-        .UxUIR.value     = 0x00000000    // WUIF=0, ABDIF=0, ABDIE=0
+    .UxCON.value    = 0x08000000,   // SLPEN=1, ACTIVE=0, CLKMOD=1, CLKSEL[1:0]=1, HALFDPLX=0, RUNOVF=0, RXPOL=0, STP[1:0]=0, C0EN=0, TXPOL=0, FLO[1:0]=0, ON=0, SIDL=0, WUE=0, RXBIMD=0, BRKOVR=0, SENDB=0, BRGS=1, ABDEN=0, TXEN=1, RXEN=1, MOD[3:0]=0
+        .UxCON.bits.MODE = 0b0000,  // Basic Asynchronous 8-bit UART
+        .UxCON.bits.STP  = 0b0,     // 1 Stop Bit
+        .UxCON.bits.FLO  = 0b000,   // Flow Control: none
+        .UxCON.bits.SIDL = 0b0,     // Run in IDLE Mode
+        .UxCON.bits.RXEN = 0b1,     // Disable Receiver
+        .UxCON.bits.TXEN = 0b1,     // Disable Transceiver
+        .UxCON.bits.CLKMOD = 0b1,   // Select Fractional baud generator mode (Baud = FCLOCK / BAUDRATE)
+        .UxCON.bits.BRGS = 0b0,     // Legacy baud-rate scaler mode if CLKMOD=0 (BRGS=0: slow, BRGS=1: fast)
+        .UxCON.bits.CLKSEL = 0b1,   // Select Clock Generator 8 as input clock
+        .UxCON.bits.SLPEN = 0b1,    // Run in SLEEP Mode
+    .UxSTAT.value   = 0x00000000,   // TXWM2=0, TXWM1=0, TXWM0=0, RXWM2=0, RXWM1=0, RXWM0=0, TXWRE=0, STPMD=0, TXBE=0, TXBF=0, RCIDL=0, XON=0, RXBE=0, RXBF=0, TXMTIE=0, PERIE=0, ABDOVIE=0, CERIE=0, FERIE=0, RXBKIE=0, RXFOIE=0, TXCIE=0, TXMTIF=0, PERIF=0, ABDOVF=0, CERIF=0, FERIF=0, RXBKIF=0, RXFOIF=0, TXCIF=0
+        .UxSTAT.bits.RXBE = 1,      // Receive buffer is empty; writing =1 when RXEN = 0 will reset the RX FIFO pointers and counters.
+        .UxSTAT.bits.TXBE = 1,      // Transmit buffer is empty; writing =1 when TXEN = 0 will reset the TX FIFO pointers and counters.
+        .UxSTAT.bits.TXMTIE = 1,    // Enable Transmit Shifter Empty Interrupt 
+    .UxBRG.value    = 0x00000000,   // BRG[19:16]=0, BRG[15:8]=0, BRG[7:0]
+    .UxRXB.value    = 0x00000000,   // RXB[8]=0, RXB[7:0]=0
+    .UxTXB.value    = 0x00000000,   // TXB[7:0]=0
+    .UxPA.value     = 0x00000000,   // P2[8]=0, P2[7:0]=0, P1[8]=0, P1[7:0]=0
+    .UxPB.value     = 0x00000000,   // P3[23:16]=0, P3[15:8]=0, P3[7:0]=0
+    .UxCHK.value    = 0x00000000,   // RXCHK[7:0]=0, TXCHK[7:0]=0
+    .UxSCCON.value  = 0x00000000,   // RXRPTIF=0, TXRPTIF=0, BTCIF=0, WTCIF=0, GTCIF=0, RXRPTIE=0, TXRPTIE=0, BTCIE=0, WTCIE=0, GTCIE=0, TXRPT1=0, TXRPT0=0, CONV=0, T0PD=0, PRTCL=0
+    .UxUIR.value    = 0x00000000    // WUIF=0, ABDIF=0, ABDIE=0
 };
 
 /* ============================================================================== */
@@ -98,7 +111,7 @@ static const uint32_t p33_UartInstances = (sizeof(p33_UartInstance_Handles)/size
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline int p33_UartInstance_PowerOn(uint32_t uartInstance)    
+static inline int p33_Uart_PowerOn(uint32_t uartInstance)    
 {
     int retval = 1U;
         
@@ -159,7 +172,7 @@ static inline int p33_UartInstance_PowerOn(uint32_t uartInstance)
  * @see @ref p33a-pral-pmd
  * 
  **********************************************************************************/
-static inline int p33_UartInstance_PowerOff(uint32_t uartInstance)    
+static inline int p33_Uart_PowerOff(uint32_t uartInstance)    
 {
     int retval = 1U;
         
@@ -215,14 +228,14 @@ static inline int p33_UartInstance_PowerOff(uint32_t uartInstance)
  *     UART port using function p33_UartPort_SetConfig(...). 
  * 
  *********************************************************************************/
-static inline UART_INSTANCE_t p33_UartInstance_GetConfig(uint32_t uartInstance)
+static inline UART_t p33_Uart_GetConfig(uint32_t uartInstance)
 {
-    volatile UART_INSTANCE_t* _uart;    
+    volatile UART_t* _uart;    
 
-    if (p33_UartInstance_Exists(uartInstance))
+    if (p33_Uart_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
-        _uart = p33_UartInstance_GetHandle(uartInstance);
+        _uart = p33_Uart_GetHandle(uartInstance);
         return(*_uart);
     }
     else { return(uartConfigClear); }
@@ -242,15 +255,19 @@ static inline UART_INSTANCE_t p33_UartInstance_GetConfig(uint32_t uartInstance)
  *     UART_INSTANCE_t to the given UART port peripheral instance (e.g. UART2). 
  * 
  *********************************************************************************/
-static inline int p33_UartInstance_SetConfig(uint32_t uartInstance, UART_INSTANCE_t uartConfig)
+static inline int p33_Uart_SetConfig(uint32_t uartInstance, UART_t uartConfig)
 {
     int retval = 1U;
-    volatile UART_INSTANCE_t* uart;    
+    volatile UART_t* uart;    
 
-    if (p33_UartInstance_Exists(uartInstance))
+    Nop();
+    Nop();
+    Nop();
+    
+    if (p33_Uart_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
-        uart = p33_UartInstance_GetHandle(uartInstance);
+        uart = p33_Uart_GetHandle(uartInstance);
         *uart = uartConfig;
 
         // Verifying configuration process
@@ -280,24 +297,28 @@ static inline int p33_UartInstance_SetConfig(uint32_t uartInstance, UART_INSTANC
  *    as part of the peripheral configuration.
  * 
  *********************************************************************************/
-static inline int p33_UartInstance_Enable(uint32_t uartInstance)
+static inline int p33_Uart_Enable(uint32_t uartInstance)
 {
     int retval = 1U;
-    volatile UART_INSTANCE_t* _uart;    
+    volatile UART_t* uart;    
 
-    if (p33_UartInstance_Exists(uartInstance))
+    if (p33_Uart_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
-        _uart = p33_UartInstance_GetHandle(uartInstance);
+        uart = p33_Uart_GetHandle(uartInstance);
         
-        _uart->UxSTAT.bits.TXBE  = 1;    // Reset TX FIFO
-        _uart->UxSTAT.bits.RXBE  = 1;    // Reset RX FIFO
-        _uart->UxCON.bits.TXEN = 1;      // turn on transceiver
-        _uart->UxCON.bits.RXEN = 1;      // turn on receiver
-        _uart->UxCON.bits.ON = 1;        // turn on UART
+        int _txen = uart->UxCON.bits.TXEN;
+        int _rxen = uart->UxCON.bits.RXEN;
+        uart->UxCON.bits.TXEN = 0;      // turn off transceiver
+        uart->UxCON.bits.RXEN = 0;      // turn off receiver
+        uart->UxSTAT.bits.TXBE  = 1;    // Reset TX FIFO
+        uart->UxSTAT.bits.RXBE  = 1;    // Reset RX FIFO
+        uart->UxCON.bits.ON = 1;        // turn on UART
+        uart->UxCON.bits.TXEN = _txen;  // turn on transceiver
+        uart->UxCON.bits.RXEN = _rxen;  // turn on receiver
         
         // Verifying configuration process
-        retval &= (bool)(_uart->UxCON.bits.ON == 1);
+        retval &= (bool)(uart->UxCON.bits.ON == 1);
     }
     else { retval = 0; }
     
@@ -324,15 +345,15 @@ static inline int p33_UartInstance_Enable(uint32_t uartInstance)
  *    receiver can remain enabled.
  * 
  *********************************************************************************/
-static inline int p33_UartInstance_Disable(uint32_t uartInstance)
+static inline int p33_Uart_Disable(uint32_t uartInstance)
 {
     int retval = 1U;
-    volatile UART_INSTANCE_t* _uart;    
+    volatile UART_t* _uart;    
 
-    if (p33_UartInstance_Exists(uartInstance))
+    if (p33_Uart_Exists(uartInstance))
     {
         // Set pointer to memory address of desired UART instance
-        _uart = p33_UartInstance_GetHandle(uartInstance);
+        _uart = p33_Uart_GetHandle(uartInstance);
         _uart->UxCON.bits.ON = 0;
 
         // Verifying configuration process

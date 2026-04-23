@@ -35,6 +35,14 @@
 #ifndef P33A_DMA_SFR_FLAGS_H
 #define P33A_DMA_SFR_FLAGS_H
 
+#define DMA_AMODE_NC        0x00    // Keep source/destination address after data transfer
+#define DMA_AMODE_INC       0b01    // Increment source/destination address after data transfer
+#define DMA_AMODE_DEC       0b10    // Decrement source/destination address after data transfer
+
+#define DMA_SIZE_8b         0b00    // Data package is 8-bit wide
+#define DMA_SIZE_16b        0b01    // Data package is 16-bit wide
+#define DMA_SIZE_32b        0b10    // Data package is 32-bit wide
+
 #if defined (__P33AKMC1__)
 #define DMATRG_INT0         0x00    // External Interrupt 0
 #define DMATRG_INT1         0x01    // External Interrupt 1

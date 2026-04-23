@@ -593,7 +593,7 @@ static inline int p33_PgInstance_Dispose(uint32_t pgInstance)
  *     occurs synchronously to the PWM period. 
  * 
  *********************************************************************************/
-static inline int p33_PghInstance_Resume(uint32_t pgInstance)
+static inline int p33_PgInstance_Resume(uint32_t pgInstance)
 {
     int retval = 1U;
     

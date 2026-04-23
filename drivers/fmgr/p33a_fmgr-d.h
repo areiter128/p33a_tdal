@@ -34,7 +34,7 @@
 #include <xc.h> // include processor files - each processor file is guarded.  
 #include <stdint.h> // include standard integer types header file
 #include <stdbool.h> // include standard boolean types header file
-#include "../pal/clk/p33a_clkgen.h" // include clock generator definitions
+#include "../../pal/clk/p33a_clkgen.h" // include clock generator definitions
 
 /***********************************************************************************
  * @ingroup p33a-pral-fmgr-properties
@@ -66,6 +66,10 @@ struct P33A_SYSTEM_CLOCK_s {
 }; ///< Data set of global system clock domain frequencies and periods
 
 typedef struct P33A_SYSTEM_CLOCK_s P33A_SYSTEM_CLOCK_t; ///< Data set of global system clock domain frequencies and periods data type
+
+// include the global SYSTEM CLOCK object 
+extern volatile P33A_SYSTEM_CLOCK_t p33_SystemClock;
+
 
 #endif  /* End of P33A_SYSTEM_CLOCK_DECLARATIONS_H */
 

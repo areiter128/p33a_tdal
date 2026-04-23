@@ -134,7 +134,7 @@
     struct DAC_s{
 
         DACCTRL1_t DACCTRL1;  // (DACCTRL1L) DAC CONTROL 1 REGISTER
-        unsigned : 32;          // (reserved)
+        unsigned : 32;        // (reserved)
         DACCTRL2_t DACCTRL2;  // (DACCTRL2L) DAC CONTROL 2 REGISTER
     
     };

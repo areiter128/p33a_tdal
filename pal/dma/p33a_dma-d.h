@@ -169,7 +169,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
 #endif // end of DMA_s
 
 // GENERIC DMA INSTANCE SPECIAL FUNCTION REGISTER SET
-#ifndef DMA_INSTANCE_s
+#ifndef DMAxCH_s
 
     /***********************************************************************************
      * @addtogroup p33a-pral-dma-instance-inheritance
@@ -180,7 +180,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     /** 
      * @brief   DMA Channel Control Register inherited from device header file
      */
-    union DMAxCH_u {
+    union DMAxCHR_u {
         struct tagDMA0CHBITS bits;  // Register bit-field
         uint32_t value;             // 32-bit wide register value
     } __attribute__((packed));      // DMAxCH: DMA Channel Control Register
@@ -277,7 +277,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     
     /** @} */ // end of inheritance declarations **************************************
     
-    typedef union DMAxCH_u   DMAxCH_t;    // DMAxCH: DMA Channel x Control Register
+    typedef union DMAxCHR_u  DMAxCHR_t;   // DMAxCHR: DMA Channel x Control Register
     typedef union DMAxSEL_u  DMAxSEL_t;   // DMAxSEL: DMA Channel x Selection Control Register
     typedef union DMAxSTAT_u DMAxSTAT_t;  // DMAxSTAT: DMA Channel x Interrupt Register
     typedef union DMAxSRC_u  DMAxSRC_t;   // DMAxSRC: DMA Channel x Source Address Register
@@ -300,8 +300,8 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
      *  generic register settings to this peripheral instance.
      * 
      **********************************************************************************/
-    struct DMA_INSTANCE_s{
-        DMAxCH_t    DMAxCH;     // DMAxCH: DMA Channel x Control Register
+    struct DMAxCH_s{
+        DMAxCHR_t   DMAxCH;     // DMAxCH: DMA Channel x Control Register
         DMAxSEL_t   DMAxSEL;    // DMAxSEL: DMA Channel x Selection Control Register
         DMAxSTAT_t  DMAxSTAT;   // DMAxSTAT: DMA Channel x Interrupt Register
         DMAxSRC_t   DMAxSRC;    // DMAxSRC: DMA Channel x Source Address Register
@@ -313,7 +313,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
         DMAxMSK_t   DMAxMSK;    // DMAxMSK: DMA Channel x Mask Register
         DMAxPAT_t   DMAxPAT;    // DMAxINV: DMA Channel x Pattern Register
     } __attribute__((aligned));
-    typedef struct DMA_INSTANCE_s DMA_INSTANCE_t; // DMA INSTANCE REGISTER SET
+    typedef struct DMAxCH_s DMAxCH_t; // DMA INSTANCE REGISTER SET
 
     /*********************************************************************************
      * @ingroup p33a-pral-dma-instance-constants
@@ -364,7 +364,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
      * @ingroup p33a-pral-dma-instance-methods
      * @brief   Gets pointer to DMA Module SFR set
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
-     * @return  DMA_INSTANCE_t* Pointer to DMA module special function register set object 
+     * @return  DMAxCH_t* Pointer to DMA module special function register set object 
      *  
      * @details
      *  This function returns the pointer to a DMA peripheral instance register 
@@ -376,13 +376,13 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
      *  To maximize code execution performance, the declared peripheral instance 
      *  index parameter is not validated. Hence, GetHandle could potentially return
      *  an invalid memory address with unclear consequences for the user firmware.
-     *  Please use @ref p33_DmaInstance_Exists to validate the given peripheral 
+     *  Please use @ref p33_DmaCh_Exists to validate the given peripheral 
      *  instance parameter before using the the returned memory address.
      * 
      * @see
-     *  p33_DmaInstance_Exists
+     *  p33_DmaCh_Exists
      *********************************************************************************/
-    #define p33_DmaInstance_GetHandle(pInstance) (DMA_INSTANCE_t*)p33_DmaInstance_Handles[(pInstance)]
+    #define p33_DmaCh_GetHandle(pInstance) (DMAxCH_t*)p33_DmaInstance_Handles[(pInstance)]
 
     /*********************************************************************************
      * @ingroup p33a-pral-dma-instance-methods
@@ -395,7 +395,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
      *  This function provides a guarding condition test to verify if a specific 
      *  peripheral instance exists before accessing it. 
      *********************************************************************************/
-    #define p33_DmaInstance_Exists(pInstance) (bool)(((0 <= pInstance) && (pInstance < p33_DmaInstances)) ? true : false)
+    #define p33_DmaCh_Exists(pInstance) (bool)(((0 <= pInstance) && (pInstance < p33_DmaInstances)) ? true : false)
 
 #endif /* End of DMA_INSTANCE_s */
 #endif /* End of P33A_DMA_SFR_DECLARATIONS_H */

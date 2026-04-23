@@ -42,7 +42,7 @@
  * @param   x: Index of new Working Register Set (Target) of type unsigned integer
  * @return  Index of previous Working Register Set (Origin) of type unsigned integer
  **********************************************************************************/
-#define ALTWREG_SWAP(x) __extension__ ({ \
+#define AltWRegSwap(x) __extension__ ({ \
     volatile uint32_t __x = (x), __v; \
     __asm__ ("ctxtswp %1;\n\t" : "=d" (__v) : "d" (__x)); __v; \
 })    
@@ -112,12 +112,36 @@
  * @param  min: Minimum clamping limit
  * @return 32-bit value. I the original number exceeded the given minimum and maximum limits, the clamped value is returned
  **********************************************************************************/
-static inline int32_t ClampMinMax(int32_t val, int32_t min, int32_t max)
+static inline int32_t ClampMinMax32(int32_t val, int32_t min, int32_t max)
 {
     int32_t result = val;
     int64_t limits = ((int64_t)min << 32) | (uint32_t)max;
     __asm__ volatile (
-        "flim %1, %0 \n"    // clamp result in place using limits (max in lower reg, min in upper)
+        "flim.l %1, %0 \n"    // clamp result in place using limits (max in lower reg, min in upper)
+        : "+r"(result)       // read-write: val input, clamped output in same register
+        : "r"(limits)
+    );
+    return result;
+}
+
+static inline int16_t ClampMinMax16(int16_t val, int16_t min, int16_t max)
+{
+    int32_t result = val;
+    int64_t limits = ((int64_t)min << 32) | (uint32_t)max;
+    __asm__ volatile (
+        "flim.w %1, %0 \n"    // clamp result in place using limits (max in lower reg, min in upper)
+        : "+r"(result)       // read-write: val input, clamped output in same register
+        : "r"(limits)
+    );
+    return result;
+}
+
+static inline int8_t ClampMinMax8(int8_t val, int8_t min, int8_t max)
+{
+    int32_t result = val;
+    int64_t limits = ((int64_t)min << 32) | (uint32_t)max;
+    __asm__ volatile (
+        "flim.b %1, %0 \n"    // clamp result in place using limits (max in lower reg, min in upper)
         : "+r"(result)       // read-write: val input, clamped output in same register
         : "r"(limits)
     );

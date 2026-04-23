@@ -40,7 +40,45 @@
 #include <stdbool.h> // include standard boolean data types
 #include <stddef.h> // include standard definition data types
 
-#ifndef TIMER_s     
+#if defined (T8CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[3]={
+        &T1CON, &T2CON, &T3CON, &T4CON, &T5CON, &T6CON, &T7CON, &T8CON
+    };
+#elif defined (T7CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[3]={
+        &T1CON, &T2CON, &T3CON, &T4CON, &T5CON, &T6CON, &T7CON
+    };
+#elif defined (T6CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[3]={
+        &T1CON, &T2CON, &T3CON, &T4CON, &T5CON, &T6CON
+    };
+#elif defined (T5CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[3]={
+        &T1CON, &T2CON, &T3CON, &T4CON, &T5CON
+    };
+#elif defined (T4CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[3]={
+        &T1CON, &T2CON, &T3CON, &T4CON
+    };
+#elif defined (T3CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[3]={
+        &T1CON, &T2CON, &T3CON
+    };
+#elif defined (T2CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[2]={
+        &T1CON, &T2CON
+    };
+#elif defined (T1CON)
+    static volatile uint32_t* p33_TmrInstance_Handles[1]={
+        &T1CON
+    };
+#else
+    static volatile uint32_t* p33_TmrInstance_Handles[0];
+    #pragma message "selected device has no supported timer modules"
+#endif
+
+
+#ifndef TMR_s     
 
     /***********************************************************************************
      * Declaration of envelope data structures abstracting device special function
@@ -104,7 +142,7 @@
      * 
      **********************************************************************************/
 
-    struct TIMER_s {
+    struct TMR_s {
 
         TxCON_t TxCON;  ///< TxCON Timer X CONTROL REGISTER
         TMRx_t  TMRx;   ///< TMR1 TIMER COUNTER REGISTER
@@ -112,9 +150,9 @@
         
     }; ///< 32-BIT TIMER INSTANCE SPECIAL FUNCTION REGISTER SET
     
-    typedef struct TIMER_s TIMER_t;  ///< 16-BIT TIMER INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
+    typedef struct TMR_s TMR_t;  ///< 16/32-BIT TIMER INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
     
-
+    
     /*********************************************************************************
      * @ingroup lib-layer-pral-functions-public-timer
      * @brief   Returns a pointer to the start address of the Timer SFR block
@@ -127,7 +165,45 @@
      *  with zero API overhead.
      * 
      *********************************************************************************/
-    #define p33_Timer_GetHandle()    (TIMER_t*)&T1CON;
+    static const uint32_t p33_TmrInstances = (sizeof(p33_TmrInstance_Handles)/sizeof(p33_TmrInstance_Handles[0]));    
+
+    /*********************************************************************************
+     * @ingroup p33a-pral-timer-methods
+     * @brief   Gets pointer to start address of Timer instance SFR set
+     * @param   pInstance - Peripheral instance index of type unsigned integer
+     * @return  Pointer address to SPI instance of type TIMER_t specified by parameter pInstance
+     * @details
+     *  This function returns the pointer to an SPI instance register set in the
+     *  Special Function Register memory space. This pointer can be used to 
+     *  directly write to/read from the Special Function Registers of the 
+     *  SPI peripheral instance configuration.
+     *
+     * @note
+     *  To maximize code execution performance, the declared peripheral instance 
+     *  index parameter is not validated. Hence, GetHandle could potentially return
+     *  an invalid memory address with unclear consequences for the user firmware.
+     *  Please use @ref p33_TmrInstance_Exists() to validate the given peripheral 
+     *  instance parameter before using the the returned memory address.
+     * 
+     * @see
+     *  p33_TmrInstance_Exists()
+     * 
+     **********************************************************************************/
+	#define p33_Timer_GetHandle(pInstance) (TMR_t*)p33_TmrInstance_Handles[(pInstance-1)]
+    
+    /*********************************************************************************
+     * @ingroup p33a-pral-timer-methods
+     * @brief   Checks if the peripheral instance specified by pInstance exists or not
+     * @param   pInstance - Peripheral instance index of type unsigned integer
+     * @return  false: requested peripheral instance index does not exist
+     * @return  true: requested peripheral instance index does exist
+     * 
+     * @details
+     *  This function provides a guarding condition test to verify if a specific 
+     *  peripheral instance exists before accessing it. 
+     *
+     *********************************************************************************/
+    #define p33_Timer_Exists(pInstance) (bool)(((0 < pInstance) && (pInstance <= p33_TmrInstances)) ? true : false)
     
 #endif /* End of TIMER_s */
 #endif /* End of P33A_TIMER16_SFR_DECLARATIONS_H */
