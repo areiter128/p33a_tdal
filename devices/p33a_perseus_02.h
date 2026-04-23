@@ -12,16 +12,16 @@
 #define P33A_PERSEUS_28PIN_H
 
 #include <xc.h> // include processor files - each processor file is guarded.
-#include "../exth/p33a_gpio.h" // include GPIO class object declaration header file
-#include "../exth/p33a_devices.h" // include dsPIC33C SMPS device families identification macros header file
+#include "../pal/gpio/p33a_gpio.h" // include GPIO class object declaration header file
+#include "../core/p33a_devices.h" // include dsPIC33A device family abstraction declarations
 #include "p33a_pin_intrinsics.h" // include device pin control intrisic functions header file
 
-#if defined (__P33A_PERSEUS__)
+#if defined (__P33AKMC1__)
 #if (__P33A_PINCOUNT__ == 28U)
 
 // Function declarations of port pin RA0
 #if defined (_TRISA0)
-static const P33A_GPIO_t PIN_RA0 = {
+static const GPIO_t PIN_RA0 = {
     .Properties.Port         = 0U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 0U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 1U,                      ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -36,12 +36,12 @@ static const P33A_GPIO_t PIN_RA0 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD2CH6CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD2CH6CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD2CH6CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD2CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -49,7 +49,7 @@ static const P33A_GPIO_t PIN_RA0 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC3CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC3CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC3CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -89,7 +89,7 @@ static const P33A_GPIO_t PIN_RA0 = {
 
 // Function declarations of port pin RA1
 #if defined (_TRISA1)
-static const P33A_GPIO_t PIN_RA1 = {
+static const GPIO_t PIN_RA1 = {
     .Properties.Port         = 0U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 1U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 2U,                      ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -104,12 +104,12 @@ static const P33A_GPIO_t PIN_RA1 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD2CH3CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD2CH3CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD2CH3CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD2CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -117,7 +117,7 @@ static const P33A_GPIO_t PIN_RA1 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC3CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC3CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC3CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -157,7 +157,7 @@ static const P33A_GPIO_t PIN_RA1 = {
 
 // Function declarations of port pin RA2
 #if defined (_TRISA2)
-static const P33A_GPIO_t PIN_RA2 = {
+static const GPIO_t PIN_RA2 = {
     .Properties.Port         = 0U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 2U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 3U,                      ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -172,12 +172,12 @@ static const P33A_GPIO_t PIN_RA2 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef ADCH0CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&ADCH0CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&ADCH0CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD1CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -185,7 +185,7 @@ static const P33A_GPIO_t PIN_RA2 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC1CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC1CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC1CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -193,7 +193,7 @@ static const P33A_GPIO_t PIN_RA2 = {
     .Objects.I2C             = NULL,                    ///< Pointer to I2C interface peripheral instance data object available at this device pin
     #endif
     #ifdef AMP1CON1
-    .Objects.OPA             = (P33A_OPA_INSTANCE_t*)&AMP1CON1, ///< Pointer to Op-Amp instance data object available at this device pin
+    .Objects.OPA             = (OPA_INSTANCE_t*)&AMP1CON1, ///< Pointer to Op-Amp instance data object available at this device pin
     #else
     .Objects.OPA             = NULL,                    ///< (not available)
     #endif
@@ -225,7 +225,7 @@ static const P33A_GPIO_t PIN_RA2 = {
 
 // Function declarations of port pin RA3
 #if defined (_TRISA3)
-static const P33A_GPIO_t PIN_RA3 = {
+static const GPIO_t PIN_RA3 = {
     .Properties.Port         = 0U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 3U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 4U,                      ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -240,12 +240,12 @@ static const P33A_GPIO_t PIN_RA3 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef ADCH0CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&ADCH0CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&ADCH0CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD2CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -259,7 +259,7 @@ static const P33A_GPIO_t PIN_RA3 = {
     .Objects.I2C             = NULL,                    ///< Pointer to I2C interface peripheral instance data object available at this device pin
     #endif
     #ifdef AMP1CON1
-    .Objects.OPA             = (P33A_OPA_INSTANCE_t*)&AMP1CON1, ///< Pointer to Op-Amp instance data object available at this device pin
+    .Objects.OPA             = (OPA_INSTANCE_t*)&AMP1CON1, ///< Pointer to Op-Amp instance data object available at this device pin
     #else
     .Objects.OPA             = NULL,                    ///< (not available)
     #endif
@@ -291,7 +291,7 @@ static const P33A_GPIO_t PIN_RA3 = {
 
 // Function declarations of port pin RA4
 #if defined (_TRISA4)
-static const P33A_GPIO_t PIN_RA4 = {
+static const GPIO_t PIN_RA4 = {
     .Properties.Port         = 0U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 4U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 5U,                      ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -306,12 +306,12 @@ static const P33A_GPIO_t PIN_RA4 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD1CH1CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD1CH1CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD1CH1CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD1CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -319,7 +319,7 @@ static const P33A_GPIO_t PIN_RA4 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC1CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC1CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC1CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -327,7 +327,7 @@ static const P33A_GPIO_t PIN_RA4 = {
     .Objects.I2C             = NULL,                    ///< Pointer to I2C interface peripheral instance data object available at this device pin
     #endif
     #ifdef AMP1CON1
-    .Objects.OPA             = (P33A_OPA_INSTANCE_t*)&AMP1CON1, ///< Pointer to Op-Amp instance data object available at this device pin
+    .Objects.OPA             = (OPA_INSTANCE_t*)&AMP1CON1, ///< Pointer to Op-Amp instance data object available at this device pin
     #else
     .Objects.OPA             = NULL,                    ///< (not available)
     #endif
@@ -359,7 +359,7 @@ static const P33A_GPIO_t PIN_RA4 = {
 
 // Function declarations of port pin RB0
 #if defined (_TRISB0)
-static const P33A_GPIO_t PIN_RB0 = {
+static const GPIO_t PIN_RB0 = {
     .Properties.Port         = 1U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 0U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 17U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -374,12 +374,12 @@ static const P33A_GPIO_t PIN_RB0 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD2CH1CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD2CH1CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD2CH1CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD2CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -387,7 +387,7 @@ static const P33A_GPIO_t PIN_RB0 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC2CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC2CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC2CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -395,7 +395,7 @@ static const P33A_GPIO_t PIN_RB0 = {
     .Objects.I2C             = NULL,                    ///< Pointer to I2C interface peripheral instance data object available at this device pin
     #endif
     #ifdef AMP2CON1
-    .Objects.OPA             = (P33A_OPA_INSTANCE_t*)&AMP2CON1, ///< Pointer to Op-Amp instance data object available at this device pin
+    .Objects.OPA             = (OPA_INSTANCE_t*)&AMP2CON1, ///< Pointer to Op-Amp instance data object available at this device pin
     #else
     .Objects.OPA             = NULL,                    ///< (not available)
     #endif
@@ -427,7 +427,7 @@ static const P33A_GPIO_t PIN_RB0 = {
 
 // Function declarations of port pin RB1
 #if defined (_TRISB1)
-static const P33A_GPIO_t PIN_RB1 = {
+static const GPIO_t PIN_RB1 = {
     .Properties.Port         = 1U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 1U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 18U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -442,12 +442,12 @@ static const P33A_GPIO_t PIN_RB1 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD1CH4CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD1CH4CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD1CH4CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD1CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -461,7 +461,7 @@ static const P33A_GPIO_t PIN_RB1 = {
     .Objects.I2C             = NULL,                    ///< Pointer to I2C interface peripheral instance data object available at this device pin
     #endif
     #ifdef AMP2CON1
-    .Objects.OPA             = (P33A_OPA_INSTANCE_t*)&AMP2CON1, ///< Pointer to Op-Amp instance data object available at this device pin
+    .Objects.OPA             = (OPA_INSTANCE_t*)&AMP2CON1, ///< Pointer to Op-Amp instance data object available at this device pin
     #else
     .Objects.OPA             = NULL,                    ///< (not available)
     #endif
@@ -493,7 +493,7 @@ static const P33A_GPIO_t PIN_RB1 = {
 
 // Function declarations of port pin RB2
 #if defined (_TRISB2)
-static const P33A_GPIO_t PIN_RB2 = {
+static const GPIO_t PIN_RB2 = {
     .Properties.Port         = 1U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 2U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 19U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -508,12 +508,12 @@ static const P33A_GPIO_t PIN_RB2 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD2CH4CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD2CH4CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD2CH4CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD2CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -521,7 +521,7 @@ static const P33A_GPIO_t PIN_RB2 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC2CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC2CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC2CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -529,7 +529,7 @@ static const P33A_GPIO_t PIN_RB2 = {
     .Objects.I2C             = NULL,                    ///< Pointer to I2C interface peripheral instance data object available at this device pin
     #endif
     #ifdef AMP2CON1
-    .Objects.OPA             = (P33A_OPA_INSTANCE_t*)&AMP2CON1, ///< Pointer to Op-Amp instance data object available at this device pin
+    .Objects.OPA             = (OPA_INSTANCE_t*)&AMP2CON1, ///< Pointer to Op-Amp instance data object available at this device pin
     #else
     .Objects.OPA             = NULL,                    ///< (not available)
     #endif
@@ -561,7 +561,7 @@ static const P33A_GPIO_t PIN_RB2 = {
 
 // Function declarations of port pin RB3
 #if defined (_TRISB3)
-static const P33A_GPIO_t PIN_RB3 = {
+static const GPIO_t PIN_RB3 = {
     .Properties.Port         = 1U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 3U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 20U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -576,12 +576,12 @@ static const P33A_GPIO_t PIN_RB3 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD1CH5CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD1CH5CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD1CH5CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD1CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD1CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -589,7 +589,7 @@ static const P33A_GPIO_t PIN_RB3 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC1CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC1CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC1CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -629,7 +629,7 @@ static const P33A_GPIO_t PIN_RB3 = {
 
 // Function declarations of port pin RB4
 #if defined (_TRISB4)
-static const P33A_GPIO_t PIN_RB4 = {
+static const GPIO_t PIN_RB4 = {
     .Properties.Port         = 1U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 4U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 21U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -644,12 +644,12 @@ static const P33A_GPIO_t PIN_RB4 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     #ifdef AD2CH5CON1
-    .Objects.ADCAN           = (P33A_ADCAN_INSTANCE_t*)&AD2CH5CON1, ///< Pointer to ADC input instance data object available at this device pin
+    .Objects.ADCAN           = (ADCAN_t*)&AD2CH5CON1, ///< Pointer to ADC input instance data object available at this device pin
     #else
     .Objects.ADCAN           = NULL,                    ///< (not available)
     #endif
     #ifdef AD2CON
-    .Objects.ADCORE          = (P33A_ADC_INSTANCE_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
+    .Objects.ADCORE          = (ADC_t*)&AD2CON, ///< Pointer to ADC core instance data object available at this device pin
     #else
     .Objects.ADCORE          = NULL,                    ///< (not available)
     #endif
@@ -657,7 +657,7 @@ static const P33A_GPIO_t PIN_RB4 = {
     .Objects.APG             = NULL,                    ///< Pointer to Auxiliary PWM Generator peripheral instance data object available at this device pin
     #endif
     #ifdef DAC2CON
-    .Objects.DAC             = (P33A_DAC_INSTANCE_t*)&DAC2CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
+    .Objects.DAC             = (DAC_INSTANCE_t*)&DAC2CON, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
     .Objects.DAC             = NULL,                    ///< (not available)
     #endif
@@ -697,7 +697,7 @@ static const P33A_GPIO_t PIN_RB4 = {
 
 // Function declarations of port pin RC0
 #if defined (_TRISC0)
-static const P33A_GPIO_t PIN_RC0 = {
+static const GPIO_t PIN_RC0 = {
     .Properties.Port         = 2U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 0U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 33U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -757,7 +757,7 @@ static const P33A_GPIO_t PIN_RC0 = {
 
 // Function declarations of port pin RC1
 #if defined (_TRISC1)
-static const P33A_GPIO_t PIN_RC1 = {
+static const GPIO_t PIN_RC1 = {
     .Properties.Port         = 2U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 1U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 34U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -817,7 +817,7 @@ static const P33A_GPIO_t PIN_RC1 = {
 
 // Function declarations of port pin RC2
 #if defined (_TRISC2)
-static const P33A_GPIO_t PIN_RC2 = {
+static const GPIO_t PIN_RC2 = {
     .Properties.Port         = 2U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 2U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 35U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -853,7 +853,7 @@ static const P33A_GPIO_t PIN_RC2 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG4CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG4CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG4CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -879,7 +879,7 @@ static const P33A_GPIO_t PIN_RC2 = {
 
 // Function declarations of port pin RC3
 #if defined (_TRISC3)
-static const P33A_GPIO_t PIN_RC3 = {
+static const GPIO_t PIN_RC3 = {
     .Properties.Port         = 2U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 3U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 36U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -915,7 +915,7 @@ static const P33A_GPIO_t PIN_RC3 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG3CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG3CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG3CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -941,7 +941,7 @@ static const P33A_GPIO_t PIN_RC3 = {
 
 // Function declarations of port pin RC4
 #if defined (_TRISC4)
-static const P33A_GPIO_t PIN_RC4 = {
+static const GPIO_t PIN_RC4 = {
     .Properties.Port         = 2U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 4U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 37U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -977,7 +977,7 @@ static const P33A_GPIO_t PIN_RC4 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG3CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG3CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG3CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -1003,7 +1003,7 @@ static const P33A_GPIO_t PIN_RC4 = {
 
 // Function declarations of port pin RD0
 #if defined (_TRISD0)
-static const P33A_GPIO_t PIN_RD0 = {
+static const GPIO_t PIN_RD0 = {
     .Properties.Port         = 3U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 0U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 49U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -1039,7 +1039,7 @@ static const P33A_GPIO_t PIN_RD0 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG2CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG2CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG2CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -1065,7 +1065,7 @@ static const P33A_GPIO_t PIN_RD0 = {
 
 // Function declarations of port pin RD1
 #if defined (_TRISD1)
-static const P33A_GPIO_t PIN_RD1 = {
+static const GPIO_t PIN_RD1 = {
     .Properties.Port         = 3U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 1U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 50U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -1101,7 +1101,7 @@ static const P33A_GPIO_t PIN_RD1 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG2CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG2CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG2CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -1127,7 +1127,7 @@ static const P33A_GPIO_t PIN_RD1 = {
 
 // Function declarations of port pin RD2
 #if defined (_TRISD2)
-static const P33A_GPIO_t PIN_RD2 = {
+static const GPIO_t PIN_RD2 = {
     .Properties.Port         = 3U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 2U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 51U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -1163,7 +1163,7 @@ static const P33A_GPIO_t PIN_RD2 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG1CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG1CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG1CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -1189,7 +1189,7 @@ static const P33A_GPIO_t PIN_RD2 = {
 
 // Function declarations of port pin RD3
 #if defined (_TRISD3)
-static const P33A_GPIO_t PIN_RD3 = {
+static const GPIO_t PIN_RD3 = {
     .Properties.Port         = 3U,                      ///< Index of device port this device pin is part of (0=A, 1=B, 2=C, 3=D, etc), =-1 if not available
     .Properties.Pin          = 3U,                      ///< Index of device pin within its device port, valid range: 0 to n, =-1 if not available
     .Properties.RPid         = 52U,                     ///< Remappable Pin ID of this device pin, valid range: 1 to n, =-1 if not available
@@ -1225,7 +1225,7 @@ static const P33A_GPIO_t PIN_RD3 = {
     .Objects.PGA             = NULL,                    ///< Pointer to Programmable Gain Amplifier instance data object available at this device pin
     #endif
     #ifdef PG1CON
-    .Objects.PG              = (P33A_PWM_INSTANCE_t*)&PG1CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
+    .Objects.PG              = (PG_t*)&PG1CON, ///< Pointer to PWM Generator peripheral instance data object available at this device pin
     #else
     .Objects.PG              = NULL,                    ///< (not available)
     #endif
@@ -1250,7 +1250,7 @@ static const P33A_GPIO_t PIN_RD3 = {
 #endif // declarations of pin RD3
 
 #endif  /* __P33A_PINCOUNT__ */
-#endif  /* __P33A_PERSEUS__  */
+#endif  /* __P33AKMC1__  */
 #endif  /* P33A_PERSEUS_28PIN_H */
 
 // __________________________________

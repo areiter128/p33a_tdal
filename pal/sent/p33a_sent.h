@@ -1,0 +1,285 @@
+/**
+ * @file    p33_sent.h
+ * @see     p33_sent-d.h
+ * @author  A69612
+ */
+
+// This is a guard condition so that contents of this file are not included
+// more than once.  
+#ifndef P33A_SENT_SFR_INTERFACE_H
+#define	P33A_SENT_SFR_INTERFACE_H
+
+#include "../../core/p33a_devices.h" // include dsPIC33A device family abstraction declarations
+
+#if (P33A_SENT_COUNT > 0)
+
+#include "p33a_sent-d.h" // include SENT peripheral abstraction data type declarations header file
+
+/* ********************************************************************************************* * 
+ * SENT MODULE CONFIGURATION TEMPLATES
+ * ********************************************************************************************* */
+
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-templates
+ * @brief   Default RESET configuration of one SENT instance SFRs
+ *
+ * @details
+ *  Default configuration of the SENT module SFRs with all its registers 
+ *  being reset to their default state when the device comes out of RESET.
+ *  Programmers can use this template to reset (dispose) a previously used
+ *  SENT module when it's not used anymore or to secure a known startup
+ *  condition before writing individual configurations to its SFRs.
+ * 
+ ********************************************************************************/
+static const SENT_INSTANCE_t sentInstanceConfigClear = 
+{
+	.SENTxCON1.value    = 0x0000,   // SNTEN=0, SNTSIDL=0, RCVEN=0, TXM=0, TXPOL=0, CRCEN=0, PPP=0, SPCEN=0, PS=0, NIBCNT[2:0]=0
+	.SENTxCON2.value    = 0x0000,   // CON2=0
+	.SENTxCON3.value    = 0x0000,   // CON3=0
+	.SENTxSTAT.value    = 0x0000,   // PAUSE=0, NIB[2:0]=0, CRCERR=0, FRMERR=0, RXIDLE=0, SYNCTXEN=0
+	.SENTxSYNC.value    = 0x0000,   // SYNC=0
+	.SENTxDATA.value    = 0x0000,   // DATA4[3:0]=0, DATA5[3:0]=0, DATA6[3:0]=0, CRC[3:0]=0
+};
+
+/* ============================================================================== */
+/* ============================================================================== */
+/* ============================================================================== */
+
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-methods
+ * @brief   Enables power to a SENT peripheral instance
+ * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
+ * @return  0 = failure, turning on power to SENT module was not successful
+ * @return  1 = success, turning on power to SENT module was successful
+ * @details
+ *  Peripheral Module Disable (PMD) registers allow to cut power to 
+ *  unused peripherals to reduce power consumption. This routine turns
+ *  on the power supply to the given SENT peripheral instance.
+ *
+ * @note
+ *  When power to the peripheral is turned on, all registers are reset
+ *  to their default values, requiring the peripheral to be reconfigured
+ *  in user code.
+ *
+ * @see @ref p33a-pral-pmd
+ * 
+ **********************************************************************************/
+static inline int p33_SentInstance_PowerOn(uint32_t sentInstance)    
+{
+    int retval = 1U;
+        
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
+    #endif
+    switch (sentInstance)
+    { 
+        #ifdef _SENT1MD
+        case 1: _SENT1MD = 0; break; // Enable power to SENT1 peripheral
+        #endif
+        #ifdef _SENT2MD
+        case 2: _SENT2MD = 0; break; // Enable power to SENT2 peripheral
+        #endif
+        #ifdef _SENT3MD
+        case 3: _SENT3MD = 0; break; // Enable power to SENT3 peripheral
+        #endif
+        #ifdef _SENT4MD
+        case 4: _SENT4MD = 0; break; // Enable power to SENT4 peripheral
+        #endif
+        default: retval=0; break;
+    }
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 1; // Lock PMD registers
+    #endif
+
+    return(retval);
+}
+    
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-methods
+ * @brief   Disables power to a SENT peripheral instance
+ * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
+ * @return  0 = failure, turning off power to SENT module was not successful
+ * @return  1 = success, turning off power to SENT module was successful
+ * @details
+ *  Peripheral Module Disable (PMD) registers allow to cut power to 
+ *  unused peripherals to reduce power consumption. This routine turns
+ *  off the power supply to the given SENT peripheral instance.
+ *
+ * @note
+ *  When power to the peripheral is turned off, all registers get inaccessible
+ *  and all read or write operations will fail.
+ *
+ * @see @ref p33a-pral-pmd
+ * 
+ **********************************************************************************/
+static inline int p33_SentInstance_PowerOff(uint32_t sentInstance)    
+{
+    int retval = 1U;
+        
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 0; // Unlock PMD registers
+    #endif
+    switch (sentInstance)
+    { 
+        #ifdef _SENT1MD
+        case 1: _SENT1MD = 1; break; // Disable power to SENT1 peripheral
+        #endif
+        #ifdef _SENT2MD
+        case 2: _SENT2MD = 1; break; // Disable power to SENT2 peripheral
+        #endif
+        #ifdef _SENT3MD
+        case 3: _SENT3MD = 1; break; // Disable power to SENT3 peripheral
+        #endif
+        #ifdef _SENT4MD
+        case 4: _SENT4MD = 1; break; // Disable power to SENT4 peripheral
+        #endif
+        default: retval=0; break;
+    }
+    #ifdef PMDCON
+    PMDCONbits.PMDLOCK = 1; // Lock PMD registers
+    #endif
+
+    return(retval);
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-methods
+ * @brief   Read the current configuration from the SENT module registers
+ * @param   sentInstance Instance of the SENT module (e.g. 1=SENT1, 2=SENT2, etc.) of type unsigned integer
+ * @return  Generic SENT module Special Function Register set of type struct SENT_INSTANCE_t
+ * 
+ * @details
+ *  This function copies the contents of all SENT module registers of the
+ *  specified generator instance (e.g. SENT1) to a user variable of type
+ *  SENT_INSTANCE_t. This 'virtual' SENT configuration can then, for
+ *  example, be analyzed and/or modified in user code and applied to another
+ *  SENT module using function p33_SentInstance_SetConfig(...).
+ * 
+ *********************************************************************************/
+static inline SENT_INSTANCE_t p33_SentInstance_GetConfig(uint32_t sentInstance)
+{
+    volatile SENT_INSTANCE_t* sent;
+
+	// Check if addressed instance is within valid range
+	if (p33_SentInstance_Exists(sentInstance))
+	{
+		// Set pointer to memory address of desired SENT instance
+		sent = p33_SentInstance_GetHandle(sentInstance);
+		
+		return(*sent);
+	}
+	else
+	{ 
+		return(sentInstanceConfigClear); // Return clear config when addressed instance is out-of-range
+	}
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-methods
+ * @brief   Writes a user-defined configuration to the SENT module registers
+ * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
+ * @param   sentConfig   Generic SENT module Special Function Register set of type SENT_INSTANCE_t
+ * @return  0 = failure, writing to SENT module registers was not successful
+ * @return  1 = success, writing to SENT module registers was successful
+ * 
+ * @details
+ *  This function writes a user-defined SENT module configuration of type 
+ *  SENT_INSTANCE_t to the given SENT peripheral instance (e.g. SENT1). 
+ * 
+ *********************************************************************************/
+static inline int p33_SentInstance_SetConfig(uint32_t sentInstance, SENT_INSTANCE_t sentConfig)
+{
+    int retval = 1U;
+    volatile SENT_INSTANCE_t* sent;
+
+	// Check if addressed instance is within valid range
+	if (p33_SentInstance_Exists(sentInstance))
+	{
+		// Set pointer to memory address of desired SENT instance
+		sent = p33_SentInstance_GetHandle(sentInstance);
+		*sent = sentConfig;
+		
+        // Verifying configuration process
+        retval &= (bool)(sent->SENTxCON1.value == sentConfig.SENTxCON1.value);
+	}
+	else
+	{ 
+		retval = 0; // Return error code when addressed instance is out-of-range
+	}
+
+    return(retval);
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-methods
+ * @brief   Enables the SENT peripheral instance
+ * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
+ * @return  0 = failure, enabling SENT module was not successful
+ * @return  1 = success, enabling SENT module was successful
+ * 
+ * @details
+ *  This function enables the peripheral of desired SENT instance.
+ *
+ **********************************************************************************/
+static inline int p33_SentInstance_Enable(uint32_t sentInstance)
+{
+    int retval = 1U;
+    volatile SENT_INSTANCE_t* sent;
+
+	// Check if addressed instance is within valid range
+	if (p33_SentInstance_Exists(sentInstance))
+	{
+		// Capture memory address of SENT peripheral Special Function Register block
+		sent = p33_SentInstance_GetHandle(sentInstance);
+		sent->SENTxCON1.bits.ON = 1; // SENT instance is enabled
+		
+        // Verifying configuration process
+        retval &= (bool)(sent->SENTxCON1.bits.ON == 1);
+	}
+	else
+	{ 
+		retval = 0; // Return error code when addressed instance is out-of-range
+	}
+
+    return(retval);
+}
+
+/*********************************************************************************
+ * @ingroup p33a-pral-sent-methods
+ * @brief   Disables the SENT peripheral instance
+ * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
+ * @return  0 = failure, disabling SENT module was not successful
+ * @return  1 = success, disabling SENT module was successful
+ * 
+ * @details
+ *  This function disables the peripheral of desired SENT instance.
+ *
+ **********************************************************************************/
+static inline int p33_SentInstance_Disable(uint32_t sentInstance)
+{
+    int retval = 1U;
+    volatile SENT_INSTANCE_t* sent;
+
+	// Check if addressed instance is within valid range
+	if (p33_SentInstance_Exists(sentInstance))
+	{
+		// Capture memory address of SENT peripheral Special Function Register block
+		sent = p33_SentInstance_GetHandle(sentInstance);
+		sent->SENTxCON1.bits.ON = 0; // SENT instance is disabled
+		
+        // Verifying configuration process
+        retval &= (bool)(sent->SENTxCON1.bits.ON == 0);
+	}
+	else
+	{ 
+		retval = 0; // Return error code when addressed instance is out-of-range
+	}
+
+    return(retval);
+}
+
+#endif /* P33A_SENT_COUNT */
+#endif /* End of P33A_SENT_SFR_INTERFACE_H */
+
+// __________________________
+// end of file
