@@ -57,7 +57,7 @@
     #endif
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-pll-inheritance
+     * @addtogroup  p33a-tdal-pll-inheritance
      * @extends     PLL_s 
      * @{
      */
@@ -103,7 +103,7 @@
     typedef struct PLL_s PLL_t;     ///< PLLx: PLL Instance Register Group data type
 
     /*********************************************************************************
-    * @ingroup p33a-pral-pll-instance-properties
+    * @ingroup p33a-tdal-pll-instance-properties
     * @brief   Gets the number of available peripheral instances
     * @details
     *  This variable is used to determine the number of available instances of the
@@ -113,7 +113,7 @@
     static const uint32_t p33_PllInstances = (sizeof(p33_PllInstance_Handles)/sizeof(p33_PllInstance_Handles[0]));
     
     /*********************************************************************************
-     * @ingroup p33a-pral-pll-methods
+     * @ingroup p33a-tdal-pll-methods
      * @brief   Gets pointer to Oscillator PLL instance SFR set
      * @return  PLL_t Pointer to Oscillator PLL instance special function register set object 
      *  
@@ -126,7 +126,7 @@
     #define p33_PllInstance_GetHandle(pInstance) (volatile PLL_t*)p33_PllInstance_Handles[(uint32_t)(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-pll-instance-methods
+     * @ingroup p33a-tdal-pll-instance-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

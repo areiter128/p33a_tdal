@@ -20,7 +20,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-sent-templates
+ * @ingroup p33a-tdal-sent-templates
  * @brief   Default RESET configuration of one SENT instance SFRs
  *
  * @details
@@ -46,7 +46,7 @@ static const SENT_INSTANCE_t sentInstanceConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-sent-methods
+ * @ingroup p33a-tdal-sent-methods
  * @brief   Enables power to a SENT peripheral instance
  * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
  * @return  0 = failure, turning on power to SENT module was not successful
@@ -61,7 +61,7 @@ static const SENT_INSTANCE_t sentInstanceConfigClear =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_SentInstance_PowerOn(uint32_t sentInstance)    
@@ -95,7 +95,7 @@ static inline int p33_SentInstance_PowerOn(uint32_t sentInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-sent-methods
+ * @ingroup p33a-tdal-sent-methods
  * @brief   Disables power to a SENT peripheral instance
  * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
  * @return  0 = failure, turning off power to SENT module was not successful
@@ -109,7 +109,7 @@ static inline int p33_SentInstance_PowerOn(uint32_t sentInstance)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_SentInstance_PowerOff(uint32_t sentInstance)    
@@ -143,7 +143,7 @@ static inline int p33_SentInstance_PowerOff(uint32_t sentInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-sent-methods
+ * @ingroup p33a-tdal-sent-methods
  * @brief   Read the current configuration from the SENT module registers
  * @param   sentInstance Instance of the SENT module (e.g. 1=SENT1, 2=SENT2, etc.) of type unsigned integer
  * @return  Generic SENT module Special Function Register set of type struct SENT_INSTANCE_t
@@ -175,7 +175,7 @@ static inline SENT_INSTANCE_t p33_SentInstance_GetConfig(uint32_t sentInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-sent-methods
+ * @ingroup p33a-tdal-sent-methods
  * @brief   Writes a user-defined configuration to the SENT module registers
  * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
  * @param   sentConfig   Generic SENT module Special Function Register set of type SENT_INSTANCE_t
@@ -211,7 +211,7 @@ static inline int p33_SentInstance_SetConfig(uint32_t sentInstance, SENT_INSTANC
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-sent-methods
+ * @ingroup p33a-tdal-sent-methods
  * @brief   Enables the SENT peripheral instance
  * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
  * @return  0 = failure, enabling SENT module was not successful
@@ -245,7 +245,7 @@ static inline int p33_SentInstance_Enable(uint32_t sentInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-sent-methods
+ * @ingroup p33a-tdal-sent-methods
  * @brief   Disables the SENT peripheral instance
  * @param   sentInstance Instance of the SENT module of type unsigned integer (e.g. 1=SENT1, 2=SENT2, etc.)
  * @return  0 = failure, disabling SENT module was not successful

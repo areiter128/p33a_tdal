@@ -24,7 +24,7 @@
 #endif
 
 /*********************************************************************************
- * @ingroup p33c-pral-refclk-templates
+ * @ingroup p33c-tdal-refclk-templates
  * @brief   Default configuration of Reference CLock in Disabled State
  * @details
  *  Loading this configuration will set all Reference Clock registers 
@@ -57,7 +57,7 @@ static const __attribute__((space(auto_psv))) REFOCLK_CONFIG_t refclkConfigDisab
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33c-pral-refclk-methods
+ * @ingroup p33c-tdal-refclk-methods
  * @brief   Enables power to a Reference Clock peripheral module
  * @return  0 = failure, turning on Reference Clock peripheral module was not successful
  * @return  1 = success, turning on Reference Clock peripheral module was successful
@@ -71,7 +71,7 @@ static const __attribute__((space(auto_psv))) REFOCLK_CONFIG_t refclkConfigDisab
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33c-pral-pmd
+ *  @see @ref p33c-tdal-pmd
  * 
  **********************************************************************************/
 static inline uint16_t p33c_RefClk_PowerOn(void)    
@@ -90,7 +90,7 @@ static inline uint16_t p33c_RefClk_PowerOn(void)
 }
 
 /*********************************************************************************
- * @ingroup p33c-pral-refclk-methods
+ * @ingroup p33c-tdal-refclk-methods
  * @brief   Disables power to a Reference Clock peripheral module
  * @return  0 = failure, turning off Reference Clock peripheral module was not successful
  * @return  1 = success, turning off Reference Clock peripheral module was successful
@@ -103,7 +103,7 @@ static inline uint16_t p33c_RefClk_PowerOn(void)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33c-pral-pmd
+ * @see @ref p33c-tdal-pmd
  * 
  **********************************************************************************/
 static inline uint16_t p33c_RefClk_PowerOff(void)    
@@ -122,7 +122,7 @@ static inline uint16_t p33c_RefClk_PowerOff(void)
 }
 
 /*********************************************************************************
- * @ingroup p33c-pral-refclk-methods
+ * @ingroup p33c-tdal-refclk-methods
  * @brief   Reads the current configuration from the Reference Clock module base registers
  * @return  0 = failure, reading Reference Clock module was not successful (returns NULL)
  * @return  n = success, reading Reference Clock module was successful (returns result of type P33C_REFOCLK_CONFIG_t)
@@ -141,7 +141,7 @@ static inline REFOCLK_CONFIG_t p33c_RefClk_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33c-pral-refclk-methods
+ * @ingroup p33c-tdal-refclk-methods
  * @brief   Writes a user-defined configuration to the Reference Clock module base registers
  * @param   refclkConfig Reference Clock module configuration of type P33C_REFOCLK_CONFIG_t
  * @return  0 = failure, writing Reference Clock module was not successful

@@ -172,7 +172,7 @@
 
     
     /***********************************************************************************
-     * @ingroup p33a-pral-pwm-instance-properties
+     * @ingroup p33a-tdal-pwm-instance-properties
      * @struct  P33A_PWM_INSTANCE_s
      * @brief   Abstracted set of Special Function Registers of the PWM peripheral module base registers
      * @details

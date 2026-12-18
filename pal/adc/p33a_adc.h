@@ -17,7 +17,7 @@
 #include "p33a_adc-d.h" // include ADC declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-core-templates
+ * @ingroup p33a-tdal-adc-core-templates
  * @brief   Reset configuration of the ADC core base SFRs
  *
  * @details
@@ -39,7 +39,7 @@ static const ADC_t adcConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
+ * @ingroup p33a-tdal-adcan-templates
  * @brief   Reset configuration of the ADC input channel base SFRs
  *
  * @details
@@ -59,7 +59,7 @@ static const ADCAN_t adcAnConfigClear =
     .CON1.value   = 0x00000000,
     .CON2.value   = 0x00000000,
 #else
-#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif
     .DATA.value  = 0x00000000,
     .CNT.value   = 0x00000000,
@@ -69,7 +69,7 @@ static const ADCAN_t adcAnConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
+ * @ingroup p33a-tdal-adcan-templates
  * @brief   Single conversion mode configuration of ADC input channel
  *
  * @details
@@ -103,12 +103,12 @@ static const ADCAN_t adcAnConfigSingle =
     .CON1.bits.SAMC = 0b011,
     .CON1.bits.TRG1SRC = 0b00001
 #else
-#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif            
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
+ * @ingroup p33a-tdal-adcan-templates
  * @brief   Window conversion mode configuration of ADC input channel
  *
  * @details
@@ -146,7 +146,7 @@ static const ADCAN_t adcAnConfigWindow =
     .CON1.bits.TRG1SRC = 0b11111,
     .CON1.bits.TRG2SRC = 0b00011,
 #else
-#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif   
     /* Initialize the limit for the accumulated samples number
      * Maximum number of samples = 0xFFFF
@@ -155,7 +155,7 @@ static const ADCAN_t adcAnConfigWindow =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
+ * @ingroup p33a-tdal-adcan-templates
  * @brief   Integration conversion mode configuration of ADC input channel
  *
  * @details
@@ -192,7 +192,7 @@ static const ADCAN_t adcAnConfigIntegration =
     .CON1.bits.TRG1SRC = 0b00001,
     .CON1.bits.TRG2SRC = 0b00011,
 #else
-#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif  
     /* Initialize the number of samples
      * Number of samples = 123
@@ -201,7 +201,7 @@ static const ADCAN_t adcAnConfigIntegration =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-adcan-templates
+ * @ingroup p33a-tdal-adcan-templates
  * @brief   Oversampling conversion mode configuration of ADC input channel
  *
  * @details
@@ -242,7 +242,7 @@ static const ADCAN_t adcAnConfigOversampling =
     .CON1.bits.TRG1SRC = 0b00001,
     .CON1.bits.TRG2SRC = 0b00010
 #else
-#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif  
     
 };
@@ -256,7 +256,7 @@ static const ADCAN_t adcAnConfigOversampling =
 // ==================================================================================
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-core-methods
+ * @ingroup p33a-tdal-adc-core-methods
  * @brief   Enables power to an ADC peripheral instance
  * @return  0 = failure, turning on power to ADC core was not successful
  * @return  1 = success, turning on power to ADC core was successful
@@ -273,7 +273,7 @@ static const ADCAN_t adcAnConfigOversampling =
  *  While power to the peripheral is off, any read or write to its special
  *  function registers will fail.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_AdcInstance_PowerOn(uint32_t adcInstance)
@@ -319,7 +319,7 @@ static inline int p33_AdcInstance_PowerOn(uint32_t adcInstance)
 } 
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-core-methods
+ * @ingroup p33a-tdal-adc-core-methods
  * @brief   Disables power to an ADC peripheral instance
  * @return  0 = failure, turning off power to ADC core was not successful
  * @return  1 = success, turning off power to ADC core was successful
@@ -332,7 +332,7 @@ static inline int p33_AdcInstance_PowerOn(uint32_t adcInstance)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_AdcInstance_PowerOff(uint32_t adcInstance)
@@ -378,7 +378,7 @@ static inline int p33_AdcInstance_PowerOff(uint32_t adcInstance)
 }
 
 /***********************************************************************************
- * @ingroup p33a-pral-adc-core-methods
+ * @ingroup p33a-tdal-adc-core-methods
  * @brief   Enables the specified ADC core instance
  * @return  0 = failure, enabling ADC core peripheral was not successful
  * @return  1 = success, enabling ADC core peripheral was successful
@@ -405,7 +405,7 @@ static inline int p33_AdcInstance_Enable(uint32_t adcInstance)
 }
 
 /***********************************************************************************
- * @ingroup p33a-pral-adc-core-methods
+ * @ingroup p33a-tdal-adc-core-methods
  * @brief   Disables the specified ADC core instance
  * @return  0 = failure, disabling ADC core peripheral was not successful
  * @return  1 = success, disabling ADC core peripheral was successful
@@ -437,7 +437,7 @@ static inline int p33_AdcInstance_Disable(uint32_t adcInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-adc-methods
+ * @ingroup p33a-tdal-adc-methods
  * @brief   Getting the contents of all ADC ports registers to the desired ADC instance
  * @param   adcInstance - Instance of the ADC port (e.g. 1=ADC1, 2=ADC2, etc.) of type unsigned integer
  * @return  Generic ADC port Special Function Register set of type ADC_t
@@ -466,7 +466,7 @@ static inline ADC_t p33_AdcInstance_GetConfig(uint32_t adcInstance)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-adc-core-methods
+ * @ingroup p33a-tdal-adc-core-methods
  * @brief   Writes a user-defined configuration to the ADC core base registers
  * @param   adcConfig: ADC core special function register data object of type ADC_t
  * @return  0 = failure, writing to ADC core base registers was not successful
@@ -514,7 +514,7 @@ static inline int p33_AdcInstance_SetConfig(uint32_t adcInstance, ADC_t adcConfi
 // ==================================================================================
 
 /*********************************************************************************
- * @ingroup p33a-pral-adcan-methods
+ * @ingroup p33a-tdal-adcan-methods
  * @brief   Getting the contents of all ADC input channel registers of the desired ADC input channel instance
  * @param   adcAnInstance - Instance of the ADC input channel (e.g. 1=ADxCH1, 2=ADxCH2, etc.) of type unsigned integer
  * @return  Generic ADC input channel Special Function Register set of type ADCAN_t
@@ -544,7 +544,7 @@ static inline ADCAN_t p33_AdcAnInstance_GetConfig(int adcCore, int adcAnInstance
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-adcan-methods
+ * @ingroup p33a-tdal-adcan-methods
  * @brief   Writes a user-defined configuration to the ADC input channel registers
  * @param   adcAnConfig: ADC input channel special function register data object of type ADCAN_t
  * @return  0 = failure, writing to ADC input channel registers was not successful

@@ -1,7 +1,7 @@
 /**
  * @file   xc_tdal.h
  * @author M91406
- * @brief  Common Peripheral Register Abstraction Layer (PRAL) header file
+ * @brief  Common Target Device Abstraction Layer (TDAL) header file
  */
 
 /*************************************************************************************************
@@ -9,11 +9,11 @@
  * @{
  *************************************************************************************************
  * @file
- * @brief Includes generic peripheral special function register abstraction layer header files
+ * @brief Includes generic target device abstraction layer header files
  *
  * @details
  *  This additional header file contains include paths to header files containing additional 
- *  peripheral special function register abstraction declarations. These PRAL headers provide 
+ *  peripheral special function register abstraction declarations. These TDAL headers provide 
  *  abstracted data structures of peripheral module and instance register sets used as virtual
  *  register templates to create silicon-independent firmware modules replacing direct peripheral 
  *  register manipulation operations by abstracted versions, which are mapped to a specific 
@@ -71,11 +71,11 @@
     #include "./pal/cbg/p33a_cbg.h"         ///< include Current Bias Generator Module SFR abstraction header file
     #include "./pal/uref/p33a_uref.h"       ///< include Universal Reference Voltage Module SFR abstraction header file
 #else
-    #pragma message "warning: currently selected device is not supported by this version of the XC Peripheral Register Abstraction Layer (PRAL)"
+    #pragma message "warning: currently selected device is not supported by this version of the XC Target Device Abstraction Layer (TDAL)"
     #endif /* end of __P33A__ */
 
 #endif // end of P33A_TARGET_DEVICE_ABSTRACTION_LAYER_H
 
-/** @}*/ // end of group xc-pral
+/** @}*/ // end of group xc-tdal
 // ____________________
 // end of file

@@ -74,7 +74,7 @@ static volatile uint32_t* p33_Port_Handles[0];
 #endif
 
 /*********************************************************************************
- * @ingroup p33a-pral-port-properties
+ * @ingroup p33a-tdal-port-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -88,7 +88,7 @@ static const uint32_t p33_PortConfigInstances = (sizeof(p33_PortConfig_Handles)/
 #ifndef PORT_INSTANCE_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-port-inheritance
+     * @addtogroup p33a-tdal-port-inheritance
      * @extends PORT_INSTANCE_s 
      * @{
      */
@@ -585,7 +585,7 @@ static const uint32_t p33_PortConfigInstances = (sizeof(p33_PortConfig_Handles)/
     
     /***********************************************************************************
     * @struct   PORT_INSTANCE_s
-    * @ingroup  p33a-pral-port-properties
+    * @ingroup  p33a-tdal-port-properties
     * @brief    Abstracted set of Special Function Registers of a GPIO Port instance
     * @details
     *  This structure defines an abstracted set of Special Function Registers of a 
@@ -619,7 +619,7 @@ static const uint32_t p33_PortConfigInstances = (sizeof(p33_PortConfig_Handles)/
     typedef struct PORT_s PORT_t; ///< DEVICE PORT REGISTER SET data type
 
     /*********************************************************************************
-     * @ingroup p33a-pral-port-methods
+     * @ingroup p33a-tdal-port-methods
      * @brief   Gets pointer to Device Port Instance SFR set
      * @param   pInstance: Index of the selected Device Port Instance (0=Port A, 1=Port B, 2=Port C, etc.)
      * @return  Pointer to device port instance object of type PORT_INSTANCE_t of the selected device port instance
@@ -645,7 +645,7 @@ static const uint32_t p33_PortConfigInstances = (sizeof(p33_PortConfig_Handles)/
 	#define p33_PortConfig_GetHandle(pInstance) (volatile PORT_CONFIG_t*)p33_PortConfig_Handles[(uint32_t)(pInstance)]
     
     /*********************************************************************************
-     * @ingroup p33a-pral-port-methods
+     * @ingroup p33a-tdal-port-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

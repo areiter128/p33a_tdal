@@ -18,7 +18,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-templates
+ * @ingroup p33a-tdal-ccp-templates
  * @brief   CCP Register Set Reset State Template
  * 
  * @details
@@ -44,7 +44,7 @@ static const CCP_INSTANCE_t ccpConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-templates
+ * @ingroup p33a-tdal-ccp-templates
  * @brief   CCP Register Set Template for Default Timer Configuration
  * 
  * @details
@@ -79,7 +79,7 @@ static const CCP_INSTANCE_t ccpSetConfig16bTimer =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-templates
+ * @ingroup p33a-tdal-ccp-templates
  * @brief   CCP Register Set Template for Default 32-bit Timer Configuration
  * 
  * @details
@@ -112,7 +112,7 @@ static const CCP_INSTANCE_t ccpSetConfigTimer =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-properties
+ * @ingroup p33a-tdal-ccp-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -123,7 +123,7 @@ static const CCP_INSTANCE_t ccpSetConfigTimer =
 static const uint32_t p33_CcpInstances = (sizeof(p33_CcpInstance_Handles)/sizeof(p33_CcpInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-methods
+ * @ingroup p33a-tdal-ccp-methods
  * @brief   Enables power to a CCP peripheral instance
  * @param   ccpInstance Index of the Capture/Compare peripheral instance of type unsigned integer (1=CCP1, 2=CCP2, etc.)
  * @return  0 = failure, turning on power to CCP instance was not successful
@@ -138,7 +138,7 @@ static const uint32_t p33_CcpInstances = (sizeof(p33_CcpInstance_Handles)/sizeof
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_CcpInstance_PowerOn(uint32_t ccpInstance)    
@@ -187,7 +187,7 @@ static inline int p33_CcpInstance_PowerOn(uint32_t ccpInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-methods
+ * @ingroup p33a-tdal-ccp-methods
  * @brief   Disables power to a CCP peripheral instance
  * @param   ccpInstance Index of the Capture/Compare peripheral instance of type unsigned integer (1=CCP1, 2=CCP2, etc.)
  * @return  0 = failure, turning off power to CCP instance was not successful
@@ -202,7 +202,7 @@ static inline int p33_CcpInstance_PowerOn(uint32_t ccpInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_CcpInstance_PowerOff(uint32_t ccpInstance)    
@@ -251,7 +251,7 @@ static inline int p33_CcpInstance_PowerOff(uint32_t ccpInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-methods
+ * @ingroup p33a-tdal-ccp-methods
  * @brief   Read the current configuration from the CCP instance registers
  * @param   ccpInstance Index of the Capture/Compare peripheral instance of type unsigned integer (1=CCP1, 2=CCP2, etc.)
  * @return  SCCP/MCCP instance special function register data object of type CCP_INSTANCE_t
@@ -281,7 +281,7 @@ static inline CCP_INSTANCE_t p33_CcpInstance_GetConfig(uint32_t ccpInstance)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-ccp-methods
+ * @ingroup p33a-tdal-ccp-methods
  * @brief   Writes a user-defined configuration to the CCP instance registers
  * @param   ccpInstance Index of the Capture/Compare peripheral instance of type unsigned integer (1=CCP1, 2=CCP2, etc.)
  * @param   ccpConfig SCCP/MCCP instance special function register data object of type CCP_INSTANCE_t
@@ -318,7 +318,7 @@ static inline int p33_CcpInstance_SetConfig(uint32_t ccpInstance, CCP_INSTANCE_t
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-methods
+ * @ingroup p33a-tdal-ccp-methods
  * @brief   Enables the CCP peripheral instance
  * @param   ccpInstance Index of the Capture/Compare peripheral instance of type unsigned integer (1=CCP1, 2=CCP2, etc.)
  * @return  0 = failure, enabling CCP instance was not successful
@@ -348,7 +348,7 @@ static inline int p33_CcpInstance_Enable(uint32_t ccpInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-ccp-methods
+ * @ingroup p33a-tdal-ccp-methods
  * @brief   Disables the CCP peripheral instance
  * @param   ccpInstance Index of the Capture/Compare peripheral instance of type unsigned integer (1=CCP1, 2=CCP2, etc.)
  * @return  0 = failure, disabling CCP instance was not successful

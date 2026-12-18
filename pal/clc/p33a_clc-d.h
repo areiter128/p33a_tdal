@@ -108,7 +108,7 @@
 #ifndef CLC_INSTANCE_s 
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-clc-instance-inheritance
+     * @addtogroup  p33a-tdal-clc-instance-inheritance
      * @extends     CLC_INSTANCE_s 
      * @{
      */
@@ -145,7 +145,7 @@
     
      /***********************************************************************************
      * @struct  CLC_INSTANCE_s
-     * @ingroup p33a-pral-clc-instance-properties
+     * @ingroup p33a-tdal-clc-instance-properties
      * @brief   Abstracted set of Special Function Registers of a Configurable Logic Cell (CLC) instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of a 
@@ -164,7 +164,7 @@
     typedef struct CLC_INSTANCE_s CLC_INSTANCE_t; ///< MULTI-PROCESS CLC INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
    
     /*********************************************************************************
-     * @ingroup p33a-pral-clc-instance-methods
+     * @ingroup p33a-tdal-clc-instance-methods
      * @param   pInstance: Peripheral instance index of type unsigned integer
      * @return  Pointer to start address if CLC instance special function register set of type CLC_INSTANCE_t 
      * @brief   Gets pointer to start address of CLC instance SFR set
@@ -189,7 +189,7 @@
 	#define p33_ClcInstance_GetHandle(pInstance) (CLC_INSTANCE_t*)p33_ClcInstance_Handles[(pInstance-1)]
     
       /*********************************************************************************
-     * @ingroup p33a-pral-clc-instance-methods
+     * @ingroup p33a-tdal-clc-instance-methods
      * @brief   Gets the validity of the CLC peripheral instance
      * @param   pInstance: Peripheral instance index of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

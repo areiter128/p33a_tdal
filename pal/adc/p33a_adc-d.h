@@ -81,7 +81,7 @@
 #ifndef ADC__s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-adc-core-inheritance
+     * @addtogroup  p33a-tdal-adc-core-inheritance
      * @extends     ADC__s 
      * @{
      */
@@ -142,7 +142,7 @@
 
     /***********************************************************************************
      * @struct  ADC__s
-     * @ingroup p33a-pral-adc-properties
+     * @ingroup p33a-tdal-adc-properties
      * @brief   Set of Special Function Registers of an ADC core peripheral
      * @details
      *  This structure defines an abstracted set of Special Function Registers of  
@@ -163,7 +163,7 @@
 	typedef struct ADC__s ADC_t; ///< ADC PERIPHERAL REGISTER SET
 
     /*********************************************************************************
-     * @ingroup p33a-pral-adc-properties
+     * @ingroup p33a-tdal-adc-properties
      * @brief   Gets the number of available peripheral instances
      * @details
      *  This variable is used to determine the number of available instances of the
@@ -173,7 +173,7 @@
     static const uint32_t p33_AdcInstances = (sizeof(p33_AdcInstance_Handles)/sizeof(p33_AdcInstance_Handles[0]));
     
     /*********************************************************************************
-     * @ingroup p33a-pral-adc-methods
+     * @ingroup p33a-tdal-adc-methods
      * @brief   Gets pointer to start address of Analog-to-Digital Converter Core Peripheral SFR set
      * @return  Pointer address to ADC peripheral of type ADC_t
      * 
@@ -187,7 +187,7 @@
     #define p33_AdcInstance_GetHandle(pInstance) (ADC_t*)p33_AdcInstance_Handles[(pInstance-1)] ///< Captures memory address of the ADC peripheral register set
 
     /*********************************************************************************
-     * @ingroup p33a-pral-adc-methods
+     * @ingroup p33a-tdal-adc-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  false: requested peripheral instance index does not exist
@@ -201,7 +201,7 @@
     #define p33_AdcInstance_Exists(adcInstance)  (bool)(((0 < adcInstance) && (adcInstance < p33_AdcInstances)) ? true : false)
     
     /*********************************************************************************
-     * @ingroup p33a-pral-adcan-methods
+     * @ingroup p33a-tdal-adcan-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pCore - ADC core instance index of type integer
      * @param   pInput - ADC input channel instance index of type integer

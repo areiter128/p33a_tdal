@@ -1,4 +1,4 @@
-# dsPIC33A Peripheral Special Function Register Abstraction Layer (PRAL) {#p33a-pral-intro}
+# dsPIC33A Target Device Abstraction Layer (TDAL) {#p33a-tdal-intro}
 
 <img src="images/psmod.png" width="72">
 
@@ -19,9 +19,9 @@ This firmware framework module is at the lowest architectural level without depe
 
 ## Description
 
-The Peripheral Register Abstraction Layer (PRAL) Library is used to provide abstracted (virtualized) versions of Special Function Register (SFR) sets of target device peripherals.
+The Target Device Abstraction Layer (TDAL) Library is used to provide abstracted (virtualized) versions of Special Function Register (SFR) sets of target device peripherals.
 
-<center><img src="images/pral-reg-abstraction.png" width="900"></center>
+<center><img src="images/tdal-reg-abstraction.png" width="900"></center>
 
 SFRs abstraction is achieved by encapsulating all related and available peripheral registers in a larger data structure, which inherits each single peripheral register from the main target device header file. These registers are aligned in order of their physical appearance in memory, including reserved and non-implemented sections. This allows mapping of abstracted data structures to specific memory addresses at runtime.
 
@@ -40,7 +40,7 @@ and migration of peripheral configurations across devices and applications.
 
 - **Mapable, instance-agnostic runtime access** to all register settings for generic device driver development provide a mechanism for writing generic user code utilizing peripheral functions without direct association to specific peripheral instances. This mechanism is vital to support easy code migration across devices and applications and are the very basis of the chip resource management capabilities of generic device drivers.
 
-Peripheral Special Function Register Abstraction Layer Drivers (PRAL) are used to provide a simple and direct way of accessing peripheral instances which are not known at compile time.
+Target Device Abstraction Layer Drivers (TDAL) are used to provide a simple and direct way of accessing peripheral instances which are not known at compile time.
 These drivers provide an abstracted version of the dedicated register set of a peripheral type as data structure. Pointer based handlers are used to assign a generic data structure to a dedicated register set in user code which will get resolved at runtime.
 The API of these drivers provide simple low level access functions
 
@@ -62,13 +62,13 @@ Different Peripheral Register Abstraction drivers may have different functions, 
 
 The following code examples for the high-speed PWM driver show how these three fundamental functions are used.
 
-### a) GetHandle(uint32_t Instance) Example {#p33a-pral-intro-example-a}
+### a) GetHandle(uint32_t Instance) Example {#p33a-tdal-intro-example-a}
 
 This example declares a generic PWM generator register pointer object which gets assigned to the dedicated PWM generator #3. After the assignment the generic data structure object is used to directly read from/write to the SFRs of the dedicated high-speed PWM generator.
 These read/write operations are equivalent to hard-coded register manipulation instructions but are now mappable to any PWM generator available without having to change/refactor user code.
 
 ```c
-    #include <xc_pral.h>
+    #include <xc_tdal.h>
 
 	(...)
 
@@ -83,12 +83,12 @@ These read/write operations are equivalent to hard-coded register manipulation i
 	
 ```
 
-### b) GetConfig(uint32_t Instance) Example {#p33a-pral-intro-example-b}
+### b) GetConfig(uint32_t Instance) Example {#p33a-tdal-intro-example-b}
 
 This example declares a generic PWM generator register object which is used to read most recent settings from the special function registers of a given high-speed PWM generator instance.
 
 ```c
-    #include <xc_pral.h>
+    #include <xc_tdal.h>
 
 	(...)
 
@@ -99,12 +99,12 @@ This example declares a generic PWM generator register object which is used to r
 	
 ```
 
-### c) SetConfig(uint32_t Instance) Example {#p33a-pral-intro-example-c}
+### c) SetConfig(uint32_t Instance) Example {#p33a-tdal-intro-example-c}
 
 This example declares a generic PWM generator register object which is used to write a user-defined, generic high-speed PWM generator register settings to the special function registers of a given high-speed PWM generator instance.
 
 ```c
-    #include <xc_pral.h>
+    #include <xc_tdal.h>
 
 	(...)
 

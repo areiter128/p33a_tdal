@@ -41,7 +41,7 @@
 #ifndef DSP_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-dsp-inheritance
+     * @addtogroup p33a-tdal-dsp-inheritance
      * @extends DSP_s 
      * @{
      */
@@ -59,7 +59,7 @@
     typedef union CORCON_u CORCON_t; // CORCON: CORE CONTROL REGISTER VALUE data type
 
     /*********************************************************************************
-     * @ingroup p33a-pral-dsp-properties
+     * @ingroup p33a-tdal-dsp-properties
      * @struct  DSP_s
      * @brief   Digital Signal Processor Configuration and Control Register Interface
      *********************************************************************************/
@@ -71,7 +71,7 @@
     typedef struct DSP_s DSP_t; ///< CORCON: CORE CONTROL REGISTER
 
     /*********************************************************************************
-     * @ingroup p33a-pral-dsp-methods
+     * @ingroup p33a-tdal-dsp-methods
      * @brief   Gets pointer to DSP Module SFR set
      * @param   void
      * @return  struct DSP_s Pointer to DSP module special function register set object 
@@ -85,7 +85,7 @@
     #define p33_Dsp_GetHandle() (volatile DSP_t*)&CORCON
     
     /*********************************************************************************
-     * @ingroup p33a-pral-dsp-methods
+     * @ingroup p33a-tdal-dsp-methods
      * @brief   Bit mask for register compare operations, suppressing nondeterministic status bits
      * @return  Bit mask of type unsigned integer 
      *********************************************************************************/

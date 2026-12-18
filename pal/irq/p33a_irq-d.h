@@ -593,7 +593,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[0];
 #ifndef ISR_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-irq-inheritance
+     * @addtogroup  p33a-tdal-irq-inheritance
      * @extends     ISR_s 
      * @{
      */
@@ -1485,7 +1485,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[0];
 
     
     /***********************************************************************************
-     * @ingroup p33a-pral-irq-properties
+     * @ingroup p33a-tdal-irq-properties
      * @struct  IFS_s
      * @extends ISR_s
      * @brief   Abstracted set of Special Function Registers of interrupt flag bits
@@ -1521,7 +1521,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[0];
     typedef struct IFS_s IFS_t;  ///< IFS SPECIAL FUNCTION REGISTER SET
     
     /***********************************************************************************
-     * @ingroup p33a-pral-irq-properties
+     * @ingroup p33a-tdal-irq-properties
      * @struct  IEC_s
      * @extends ISR_s
      * @brief   Abstracted set of Special Function Registers of interrupt enable bits
@@ -1557,7 +1557,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[0];
     typedef struct IEC_s IEC_t;  ///< IEC SPECIAL FUNCTION REGISTER SET
 
     /***********************************************************************************
-     * @ingroup p33a-pral-irq-properties
+     * @ingroup p33a-tdal-irq-properties
      * @struct  IPC_s
      * @extends ISR_s
      * @brief   Abstracted set of Special Function Registers of interrupt priority bits
@@ -1627,7 +1627,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[0];
      
     
     /***********************************************************************************
-     * @ingroup p33a-pral-irq-properties
+     * @ingroup p33a-tdal-irq-properties
      * @struct  ISR_s
      * @brief   Abstracted set of Special Function Registers of interrupt flag, enable and priority bits
      * @details
@@ -1647,7 +1647,7 @@ static volatile const __attribute__((unused)) uint32_t* p33_Ipc_Handles[0];
     typedef struct ISR_s ISR_t;  ///< ISR SPECIAL FUNCTION REGISTER SET
 
     /*********************************************************************************
-     * @ingroup p33a-pral-irq-methods
+     * @ingroup p33a-tdal-irq-methods
      * @brief   Gets pointer to IFS/IEC/IPC SFR set
      * @return  Pointer to interrupt flags/enable/priority special function register data object of type ISR_t
      *  

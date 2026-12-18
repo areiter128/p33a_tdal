@@ -111,7 +111,7 @@
 #ifndef UART_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-uart-inheritance
+     * @addtogroup  p33a-tdal-uart-inheritance
      * @extends     UART_s 
      * @{
      */
@@ -211,7 +211,7 @@
     
     /***********************************************************************************
      * @struct  UART_s
-     * @ingroup p33a-pral-uart-properties
+     * @ingroup p33a-tdal-uart-properties
      * @brief   Abstracted set of Special Function Registers of an Universal Asynchronous Receiver Transmitter (UART) instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of a 
@@ -237,7 +237,7 @@
     typedef struct UART_s UART_t; //< MULTI-PROCESS UART INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
 		
     /*********************************************************************************
-     * @ingroup p33a-pral-uart-methods
+     * @ingroup p33a-tdal-uart-methods
      * @param   pInstance: Peripheral instance index of type unsigned integer
      * @return  Pointer to start address if UART instance special function register set of type UART_t 
      * @brief   Gets pointer to start address of UART instance SFR set
@@ -262,7 +262,7 @@
 	#define p33_Uart_GetHandle(pInstance) (UART_t*)p33_UartInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-uart-methods
+     * @ingroup p33a-tdal-uart-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

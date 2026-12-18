@@ -13,7 +13,7 @@
 #include "p33a_pwm-t.h"
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Gets pointer to PWM module SFR set
  * @return  PWM_t*: Pointer to PWM module base register data object 
  *  
@@ -27,7 +27,7 @@
 
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-constants
+ * @ingroup p33a-tdal-pwm-instance-constants
  * @brief   Gets PWM generator instance Special Function Register set address offset
  * @return  Memory address offset between PWM generator instances in number of bytes
  *  
@@ -40,7 +40,7 @@
 #define P33A_PWMGEN_SFR_OFFSET  ((uint32_t)&PG2CON - (uint32_t)&PG1CON)
 
 /*********************************************************************************
-* @ingroup p33a-pral-pwm-instance-properties
+* @ingroup p33a-tdal-pwm-instance-properties
 * @brief   Gets the number of available peripheral instances
 * @details
 *  This variable is used to determine the number of available instances of the
@@ -51,7 +51,7 @@ static const uint32_t p33_PgInstances  = (sizeof(p33_PgInstance_Handles)/sizeof(
 static const uint32_t p33_ApgInstances = (sizeof(p33_ApgInstance_Handles)/sizeof(p33_ApgInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Gets a pointer to the start address of a PWM generator SFR block
  * @param   pInstance: Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  Pointer address to PWM generator instance of type P33A_PWM_INSTANCE_t specified by parameter pgInstance
@@ -77,7 +77,7 @@ static const uint32_t p33_ApgInstances = (sizeof(p33_ApgInstance_Handles)/sizeof
 #define p33_ApgInstance_GetHandle(pInstance) (volatile PG_t*)p33_APwmInstance_Handles[(pInstance-1)]
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Checks if the peripheral instance specified by pInstance exists or not
  * @param   pInstance: Index of the peripheral instance of type unsigned integer
  * @return  true:  requested peripheral instance index does exist 

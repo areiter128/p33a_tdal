@@ -17,7 +17,7 @@
 #include "p33a_pga-d.h" // include PGA peripheral abstraction driver header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-instance-templates
+ * @ingroup p33a-tdal-pga-instance-templates
  * @brief   Default configuration of the PGA instance configuration bits
  *
  * @details
@@ -46,7 +46,7 @@ static const PGA_INSTANCE_t pgaInstanceDefault =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-module-methods
+ * @ingroup p33a-tdal-pga-module-methods
  * @brief   Enables power to the Programmable Gain Amplifier peripheral module
  * @return  0 = failure, turning on power to PGA module was not successful
  * @return  1 = success, turning on power to PGA module was successful
@@ -60,7 +60,7 @@ static const PGA_INSTANCE_t pgaInstanceDefault =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Pga_PowerOn(void)
@@ -94,7 +94,7 @@ static inline int p33_Pga_PowerOn(void)
 } 
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-module-methods
+ * @ingroup p33a-tdal-pga-module-methods
  * @brief   Disables power to the Programmable Gain amplifier peripheral module
  * @return  0 = failure, turning off power to PGA module was not successful
  * @return  1 = success, turning off power to PGA module was successful
@@ -107,7 +107,7 @@ static inline int p33_Pga_PowerOn(void)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Pga_PowerOff(void)
@@ -141,7 +141,7 @@ static inline int p33_Pga_PowerOff(void)
 } 
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-instance-methods
+ * @ingroup p33a-tdal-pga-instance-methods
  * @brief   Gets the current configuration from the PGA instance register bits
  * @param   pgaInstance Instance of the PGA module of type unsigned integer
  * @return  PGA_INSTANCE_t
@@ -171,7 +171,7 @@ static inline PGA_INSTANCE_t p33_PgaInstance_GetConfig(uint32_t pgaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-instance-methods
+ * @ingroup p33a-tdal-pga-instance-methods
  * @brief   Sets the current configuration from the PGA instance register bits
  * @param   pgaInstance Instance of the PGA instance of type unsigned integer
  * @return  PGA_INSTANCE_t
@@ -198,7 +198,7 @@ static inline int p33_PgaInstance_SetConfig(uint32_t pgaInstance, PGA_INSTANCE_t
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-instance-methods
+ * @ingroup p33a-tdal-pga-instance-methods
  * @brief   Enables a given PGA instance 
  * @param   pgInstance Instance of the PGA instance of type unsigned integer (e.g. 1=PGA1, 2=PGA2, etc.)
  * @return  0 = failure, enabling PGA instance was not successful
@@ -227,7 +227,7 @@ static inline int p33_PgaInstance_Enable(uint32_t pgaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pga-instance-methods
+ * @ingroup p33a-tdal-pga-instance-methods
  * @brief   Disables a given PGA instance 
  * @param   pgInstance Instance of the PGA instance of type unsigned integer (e.g. 1=PGA1, 2=PGA2, etc.)
  * @return  0 = failure, disabling PGA instance was not successful

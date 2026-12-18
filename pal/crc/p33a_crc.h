@@ -17,7 +17,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-templates
+ * @ingroup p33a-tdal-crc-templates
  * @brief   Default RESET configuration of CRC module 
  *
  * @details
@@ -45,7 +45,7 @@ static const CRC_t crcModuleConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Enables power to a CRC peripheral module
  * @return  0 = failure, turning on power to CRC module was not successful
  * @return  1 = success, turning on power to CRC module was successful
@@ -59,7 +59,7 @@ static const CRC_t crcModuleConfigClear =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_CrcModule_PowerOn(void)    
@@ -80,7 +80,7 @@ static inline int p33_CrcModule_PowerOn(void)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Disables power to a CRC peripheral module
  * @return  0 = failure, turning off power to CRC module was not successful
  * @return  1 = success, turning off power to CRC module was successful
@@ -94,7 +94,7 @@ static inline int p33_CrcModule_PowerOn(void)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_CrcModule_PowerOff(void)    
@@ -115,7 +115,7 @@ static inline int p33_CrcModule_PowerOff(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Reads the current configuration from the CRC module base registers
  * @return  Generic CRC module Special Function Register set of type CRC_t
  * 
@@ -137,7 +137,7 @@ static inline CRC_t p33_CrcModule_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Writes a user-defined configuration to the CRC module base registers
  * @param   crcModuleConfig Cyclic Redundancy Check module configuration of type CRC_t
  * @return  0 = failure, writing CRC module was not successful
@@ -168,7 +168,7 @@ static inline int p33_CrcModule_SetConfig(volatile CRC_t crcModuleConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Enables the CRC module
  * @return  0 = failure, enabling CRC module was not successful
  * @return  1 = success, enabling CRC module was successful
@@ -193,7 +193,7 @@ static inline int p33_CrcModule_Enable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Disables the CRC module
  * @return  0 = failure, disabling CRC module was not successful
  * @return  1 = success, disabling CRC module was successful

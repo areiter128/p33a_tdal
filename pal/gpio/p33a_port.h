@@ -13,7 +13,7 @@
 #include "p33a_port-d.h" // include device port peripheral abstraction driver header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-port-templates
+ * @ingroup p33a-tdal-port-templates
  * @brief   Default RESET configuration of one device port instance control SFRs
  *
  * @details
@@ -35,7 +35,7 @@ static const PORT_t portClear =
 };
     
 /*********************************************************************************
- * @ingroup p33a-pral-port-templates
+ * @ingroup p33a-tdal-port-templates
  * @brief   Default RESET configuration of one device port instance configuration SFRs
  *
  * @details
@@ -63,7 +63,7 @@ static const PORT_CONFIG_t portConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-port-methods
+ * @ingroup p33a-tdal-port-methods
  * @brief   Read the current configuration from the device port instance control registers  
  * @param   portInstance Index of the selected device port Instance (1=Port A, 2=Port B, etc.)
  * @return  0 = failure, reading device port instance was not successful (returns NULL)
@@ -92,7 +92,7 @@ static inline PORT_t p33_Port_GetConfig(uint32_t portInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-port-methods
+ * @ingroup p33a-tdal-port-methods
  * @brief   Read the current configuration from the device port instance configuration registers  
  * @param   portInstance Index of the selected device port Instance (1=Port A, 2=Port B, etc.)
  * @return  0 = failure, reading device port instance was not successful (returns NULL)
@@ -122,7 +122,7 @@ static inline PORT_CONFIG_t p33_PortConfig_GetConfig(uint32_t portInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-port-methods
+ * @ingroup p33a-tdal-port-methods
  * @brief   Writes a user-defined configuration to the device port instance control registers
  * @param   portInstance Index of the selected Device Port Instance (1=Port A, 2=Port B, etc.)
  * @param   portConfig Device port peripheral instance SFR object of type PORT_INSTANCE_t
@@ -156,7 +156,7 @@ static inline int p33_Port_SetConfig(uint32_t portInstance, PORT_t portConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-port-methods
+ * @ingroup p33a-tdal-port-methods
  * @brief   Writes a user-defined configuration to the device port instance control registers
  * @param   portInstance Index of the selected Device Port Instance (1=Port A, 2=Port B, etc.)
  * @param   portConfig Device port peripheral instance SFR object of type PORT_INSTANCE_t

@@ -16,7 +16,7 @@
  **********************************************************************************************/
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-templates
+ * @ingroup p33a-tdal-uart-templates
  * @brief   Default RESET configuration of one UART instance SFRs
  *
  * @details
@@ -42,7 +42,7 @@ static const UART_t uartConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-templates
+ * @ingroup p33a-tdal-uart-templates
  * @brief   Configuration of one UART instance SFRs as default UART
  *
  * @details
@@ -83,7 +83,7 @@ static const UART_t uartConfigDefault =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-properties
+ * @ingroup p33a-tdal-uart-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -93,7 +93,7 @@ static const UART_t uartConfigDefault =
 static const uint32_t p33_UartInstances = (sizeof(p33_UartInstance_Handles)/sizeof(p33_UartInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-methods
+ * @ingroup p33a-tdal-uart-methods
  * @brief   Enables power to a UART peripheral instance
  * @param   uartInstance Instance of the UART port (e.g. 1 = UART1, 2=UART2, etc.) of type unsigned integer
  * @return  0 = failure, writing to UART registers was not successful
@@ -108,7 +108,7 @@ static const uint32_t p33_UartInstances = (sizeof(p33_UartInstance_Handles)/size
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Uart_PowerOn(uint32_t uartInstance)    
@@ -154,7 +154,7 @@ static inline int p33_Uart_PowerOn(uint32_t uartInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-uart-methods
+ * @ingroup p33a-tdal-uart-methods
  * @brief   Disables power to a UART peripheral instance
  * @param   uartInstance Instance of the UART port (e.g. 1 = UART1, 2=UART2, etc.) of type unsigned integer
  * @return  0 = failure, writing to UART registers was not successful
@@ -169,7 +169,7 @@ static inline int p33_Uart_PowerOn(uint32_t uartInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Uart_PowerOff(uint32_t uartInstance)    
@@ -215,7 +215,7 @@ static inline int p33_Uart_PowerOff(uint32_t uartInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-uart-methods
+ * @ingroup p33a-tdal-uart-methods
  * @brief   Disposes a given UART port by resetting all its registers to default
  * @param   uartInstance Instance of the UART port (e.g. 1 = UART1, 2=UART2, etc.) of type unsigned integer
  * @return  Generic UART port Special Function Register set of type struct UART_INSTANCE_t
@@ -243,7 +243,7 @@ static inline UART_t p33_Uart_GetConfig(uint32_t uartInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-methods
+ * @ingroup p33a-tdal-uart-methods
  * @brief   Disposes the specified UART port by resetting all its registers to default
  * @param   uartInstance Instance of the UART port of type unsigned integer (e.g. 1=UART1, 2=UART2, etc.)
  * @param   uartConfig   Generic UART port Special Function Register set of type UART_INSTANCE_t
@@ -280,7 +280,7 @@ static inline int p33_Uart_SetConfig(uint32_t uartInstance, UART_t uartConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-methods
+ * @ingroup p33a-tdal-uart-methods
  * @brief   Enables the specified UART port by setting its Enable bit
  * @param   uartInstance Instance of the UART port of type unsigned integer (e.g. 1=UART1, 2=UART2, etc.)
  * @return  0 = failure, enabling UART port was not successful
@@ -327,7 +327,7 @@ static inline int p33_Uart_Enable(uint32_t uartInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-uart-methods
+ * @ingroup p33a-tdal-uart-methods
  * @brief   Disables the specified UART port by setting its Enable bit
  * @param   uartInstance Instance of the UART port of type unsigned integer (e.g. 1=UART1, 2=UART2, etc.)
  * @return  0 = failure, disabling UART port was not successful

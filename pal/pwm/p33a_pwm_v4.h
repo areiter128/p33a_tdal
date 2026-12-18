@@ -18,7 +18,7 @@
  * ********************************************************************************************* */
  
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-templates
+ * @ingroup p33a-tdal-pwm-module-templates
  * @brief   Default RESET configuration of the PWM module SFRs
  *
  * @details
@@ -54,7 +54,7 @@ static const PWM_t pwmConfigClear =
 };
 
 /*******************************************************************************
- * @ingroup p33a-pral-pwm-module-templates
+ * @ingroup p33a-tdal-pwm-module-templates
  * @brief   Default initialization configuration of the PWM module SFRs
  *
  * @details
@@ -95,7 +95,7 @@ static const PWM_t pwmConfigDefault =
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-templates
+ * @ingroup p33a-tdal-pwm-instance-templates
  * @brief   Default RESET configuration of one PWM generator instance SFRs
  *
  * @details
@@ -140,7 +140,7 @@ static const PG_t pgConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-templates
+ * @ingroup p33a-tdal-pwm-instance-templates
  * @brief   Default RESET configuration of one PWM generator instance SFRs
  *
  * @details
@@ -190,7 +190,7 @@ static const PG_t pgConfigComplementary =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Enables power to PWM peripheral
  * @return  0 = failure, writing to PWM registers was not successful
  * @return  1 = success, writing to PWM registers was successful
@@ -204,7 +204,7 @@ static const PG_t pgConfigComplementary =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_PwmModule_PowerOn(uint32_t pwmInstance) 
@@ -232,7 +232,7 @@ static inline int p33_PwmModule_PowerOn(uint32_t pwmInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Disables power to PWM peripheral
  * @return  0 = failure, writing to PWM registers was not successful
  * @return  1 = success, writing to PWM registers was successful
@@ -245,7 +245,7 @@ static inline int p33_PwmModule_PowerOn(uint32_t pwmInstance)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_PwmModule_PowerOff(uint32_t pwmInstance) 
@@ -273,7 +273,7 @@ static inline int p33_PwmModule_PowerOff(uint32_t pwmInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Initializes the PWM base module by resetting all its registers to default
  * @return  0 = failure, disposing PWM generator was not successful
  * @return  1 = success, disposing PWM generator was successful
@@ -293,7 +293,7 @@ static inline int p33_PwmModule_PowerOff(uint32_t pwmInstance)
 #define p33_PwmModule_Initialize() p33_PwmModule_SetConfig(pwmConfigDefault)
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Resets all PWM base module registers to their RESET default values
  * @return  0 = failure, disposing PWM generator was not successful
  * @return  1 = success, disposing PWM generator was successful
@@ -313,7 +313,7 @@ static inline int p33_PwmModule_PowerOff(uint32_t pwmInstance)
 #define p33_PwmModule_Dispose()    p33_PwmModule_SetConfig(pwmConfigClear)
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Read the current configuration from the PWM base module registers
  * @return  PWM_t
  * 
@@ -327,7 +327,7 @@ static inline int p33_PwmModule_PowerOff(uint32_t pwmInstance)
 #define p33_PwmModule_GetConfig() (PWM_t)p33_PwmModule_GetHandle()
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Writes a user-defined configuration to the PWM base module registers
  * @param   pwmConfig PWM module register set of type PWM_t
  * @return  0 = failure, disposing PWM generator was not successful
@@ -356,7 +356,7 @@ static inline int p33_PwmModule_SetConfig(PWM_t pwmConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-module-methods
+ * @ingroup p33a-tdal-pwm-module-methods
  * @brief   Resets all PWM base module registers to their RESET default values
  * @return  0 = failure, disposing PWM generator was not successful
  * @return  1 = success, disposing PWM generator was successful
@@ -380,7 +380,7 @@ static inline int p33_PwmModule_SetConfig(PWM_t pwmConfig)
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Disposes a given PWM generator by resetting all its registers to default
  * @param   pgInstance Instance of the PWM generator (e.g. 1 = PG1, 2=PG2, etc.) of type unsigned integer
  * @return  Generic PWM generator Special Function Register set of type PWM_INSTANCE_t
@@ -406,7 +406,7 @@ static inline PG_t p33_PgInstance_GetConfig(uint32_t pgInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Disposes a given PWM generator by resetting all its registers to default
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @param   pgConfig   Generic PWM generator Special Function Register set of type PWM_INSTANCE_t
@@ -437,7 +437,7 @@ static inline int p33_PgInstance_SetConfig(uint32_t pgInstance, PG_t pgConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Enables a given PWM generator with output pins disabled
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  0 = failure, enabling PWM generator was not successful
@@ -498,7 +498,7 @@ static inline int p33_PgInstance_Enable(uint32_t pgInstance)
 }
  
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Disables a given PWM generator 
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  0 = failure, disabling PWM generator was not successful
@@ -534,7 +534,7 @@ static inline int p33_PgInstance_Disable(uint32_t pgInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Initializes a given PWM generator by resetting all its registers to default
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  0 = failure, disposing PWM generator was not successful
@@ -581,7 +581,7 @@ static inline int p33_PgInstance_Initialize(uint32_t pgInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Disposes a given PWM generator by resetting all its registers to default
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  0 = failure, disposing PWM generator was not successful
@@ -607,7 +607,7 @@ static inline int p33_PgInstance_Dispose(uint32_t pgInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Disables a PWM generator IOs
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  0 = failure, enabling PWM generator IOs was not successful
@@ -638,7 +638,7 @@ static inline int p33_PgInstance_Resume(uint32_t pgInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Disables the PWM generator outputs but keeps the module running
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @return  0 = failure, enabling PWM generator IOs was not successful
@@ -669,7 +669,7 @@ static inline int p33_PgInstance_Suspend(uint32_t pgInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Sets the period of a given PWM generator 
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @param   period  Counter compare value of type unsigned integer of the PWM generator time base
@@ -700,7 +700,7 @@ static inline int p33_PgInstance_SetPeriod(uint32_t pgInstance, uint32_t period)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Sets the on-time of a given PWM generator 
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @param   duty Duty cycle counter value of type unsigned integer
@@ -731,7 +731,7 @@ static inline int p33_PgInstance_SetDutyCycle(uint32_t pgInstance, uint32_t duty
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Sets the dead-times of a given PWM generator 
  * @param   pgInstance Instance of the PWM generator of type unsigned integer (e.g. 1=PG1, 2=PG2, etc.)
  * @param   deadTimeRising  Rising edge dead time counter value of type unsigned integer
@@ -764,7 +764,7 @@ static inline int p33_PgInstance_SetDeadTimes(uint32_t pgInstance, uint32_t dead
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pwm-instance-methods
+ * @ingroup p33a-tdal-pwm-instance-methods
  * @brief   Get the PWM generator instance index of a known PWM object pointer address
  * @param   pg  Pointer to PWM generator peripheral instance register set of type P33A_PWM_GENERATOR_t
  * @return  index of PWM generator instance of type unsigned integer

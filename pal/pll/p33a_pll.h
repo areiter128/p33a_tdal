@@ -77,7 +77,7 @@ static const PLL_t pllFrequency320v800Mhz =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-pll-methods
+ * @ingroup p33a-tdal-pll-methods
  * @brief   Gets the current configuration from the oscillator module PLL instance base registers
  * @return  PLL_t Returns data set of most recent Oscillator PLL configuration register set
  * 
@@ -100,7 +100,7 @@ static inline PLL_t p33_Pll_GetConfig(uint32_t pllInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pll-methods
+ * @ingroup p33a-tdal-pll-methods
  * @brief   Writes a user-defined configuration to the oscillator module PLL instance base registers
  * @param   pllConfig: Oscillator module PLL instance SFR data object of type PLL_t
  * @return  0 = failure, writing to oscillator module PLL instance failed
@@ -131,7 +131,7 @@ static inline int p33_Pll_SetConfig(uint32_t pllInstance, PLL_t pllConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-pll-methods
+ * @ingroup p33a-tdal-pll-methods
  * @brief   Enables the oscillator module PLL instance base registers
  * @return  PLL_t Returns data set of most recent Oscillator PLL configuration register set
  * 

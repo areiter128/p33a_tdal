@@ -13,7 +13,7 @@
 #include "p33a_irq-d.h" // include interrupt peripheral abstraction driver header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-isr-templates
+ * @ingroup p33a-tdal-isr-templates
  * @brief   ISR Register Set reset state template
  * 
  * @details
@@ -120,7 +120,7 @@ static const ISR_t isrConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-irq-methods
+ * @ingroup p33a-tdal-irq-methods
  * @brief   Read the current configuration from the ISR special function registers
  * @return  ISR special function register data object of type ISR_t
  * 
@@ -141,7 +141,7 @@ static inline ISR_t p33_Isr_GetConfig(void)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-irq-methods
+ * @ingroup p33a-tdal-irq-methods
  * @brief   Writes a user-defined configuration to the ISR registers
  * @param   isrConfig: ISR special function register data object of type ISR_t
  * @return  0 = failure, writing to ISR registers was not successful

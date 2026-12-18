@@ -17,7 +17,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-templates
+ * @ingroup p33a-tdal-dmt-templates
  * @brief   Default RESET configuration of DMT module 
  *
  * @details
@@ -50,7 +50,7 @@ static const DMT_t dmtModuleConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-methods
+ * @ingroup p33a-tdal-dmt-methods
  * @brief   Enables power to a DMT peripheral module
  * @return  0 = failure, turning on power to DMT module was not successful
  * @return  1 = success, turning on power to DMT module was successful
@@ -64,7 +64,7 @@ static const DMT_t dmtModuleConfigClear =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_DmtModule_PowerOn(void)    
@@ -85,7 +85,7 @@ static inline int p33_DmtModule_PowerOn(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-methods
+ * @ingroup p33a-tdal-dmt-methods
  * @brief   Disables power to a DMT peripheral module
  * @return  0 = failure, turning off power to DMT module was not successful
  * @return  1 = success, turning off power to DMT module was successful
@@ -99,7 +99,7 @@ static inline int p33_DmtModule_PowerOn(void)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_DmtModule_PowerOff(void)    
@@ -120,7 +120,7 @@ static inline int p33_DmtModule_PowerOff(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-methods
+ * @ingroup p33a-tdal-dmt-methods
  * @brief   Reads the current configuration from the DMT module base registers
  * @return  Generic DMT module Special Function Register set of type DMT_t
  * 
@@ -142,7 +142,7 @@ static inline DMT_t p33_DmtModule_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-methods
+ * @ingroup p33a-tdal-dmt-methods
  * @brief   Writes a user-defined configuration to the DMT module base registers
  * @param   dmtModuleConfig Deadman Timer module configuration of type DMT_t
  * @return  0 = failure, writing DMT module was not successful
@@ -173,7 +173,7 @@ static inline int p33_DmtModule_SetConfig(volatile DMT_t dmtModuleConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-methods
+ * @ingroup p33a-tdal-dmt-methods
  * @brief   Enables the DMT module
  * @return  0 = failure, enabling DMT module was not successful
  * @return  1 = success, enabling DMT module was successful
@@ -198,7 +198,7 @@ static inline int p33_DmtModule_Enable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dmt-methods
+ * @ingroup p33a-tdal-dmt-methods
  * @brief   Disables the DMT module
  * @return  0 = failure, disabling DMT module was not successful
  * @return  1 = success, disabling DMT module was successful

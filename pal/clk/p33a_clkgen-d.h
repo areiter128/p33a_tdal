@@ -40,7 +40,7 @@
 #ifndef CLKxGEN_s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-clkgen-inheritance
+     * @addtogroup  p33a-tdal-clkgen-inheritance
      * @extends     CLKxGEN_s 
      * @{
      */

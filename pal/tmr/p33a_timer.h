@@ -10,10 +10,10 @@
 #define	P33A_TIMER_SFR_INTERFACE_H
 
 #include <math.h> // include math library header file
-#include "p33a_timer-d.h" // include timer declaration header file of the peripheral register abstraction layer
+#include "p33a_timer-d.h" // include timer declaration header file of the target device abstraction layer
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-templates
+ * @ingroup p33a-tdal-timer-templates
  * @brief   Timer Register Set reset state template
  * 
  * @details
@@ -32,7 +32,7 @@ static const TMR_t tmrConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-templates
+ * @ingroup p33a-tdal-timer-templates
  * @brief   Timer Register Set reset state template
  * 
  * @details
@@ -56,7 +56,7 @@ static const TMR_t tmrConfigDefault =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Enables power to Timer peripheral
  * @return  0 = failure, turning on Timer registers was not successful
  * @return  1 = success, turning on Timer registers was successful
@@ -70,7 +70,7 @@ static const TMR_t tmrConfigDefault =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Timer_PowerOn(int pInstance) 
@@ -113,7 +113,7 @@ static inline int p33_Timer_PowerOn(int pInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Disables power to Timer peripheral
  * @return  0 = failure, turning off Timer registers was not successful
  * @return  1 = success, turning off Timer registers was successful
@@ -126,7 +126,7 @@ static inline int p33_Timer_PowerOn(int pInstance)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Timer_PowerOff(int pInstance) 
@@ -145,7 +145,7 @@ static inline int p33_Timer_PowerOff(int pInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Enables the timer peripheral
  * @return  0 = failure, enabling Timer registers was not successful
  * @return  1 = success, enabling Timer registers was successful
@@ -168,7 +168,7 @@ static inline int p33_Timer_Enable(int pInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Disables the timer peripheral
  * @return  0 = failure, disabling Timer registers was not successful
  * @return  1 = success, disabling Timer registers was successful
@@ -191,7 +191,7 @@ static inline int p33_Timer_Disable(int pInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Read the current configuration from the Timer special function registers
  * @return  Timer special function register data object of type TIMER_t
  * 
@@ -212,7 +212,7 @@ static inline TMR_t p33_Timer_GetConfig(int pInstance)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Writes a user-defined configuration to the Timer registers
  * @param   tmrConfig: Timer special function register data object of type TIMER_t
  * @return  0 = failure, writing to Timer registers was not successful
@@ -244,7 +244,7 @@ static inline int p33_Timer_SetConfig(int pInstance, TMR_t tmrConfig)
 /*********************************************************************/
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Helper function for simple initialization of timer with custom period
  * @param   tmrPeriod:   Period value at which the timer counter should overflow
  * @param   isrEnable:   Flag used to enable or disable the timer interrupt
@@ -345,7 +345,7 @@ static inline int p33_Timer_DefaultInitialize(int pInstance, uint32_t tmrPeriod,
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Helper function for reading the timer period
  * @return  Value of most recent timer period of Timer1 as number of type unsigned integer
  * 
@@ -362,7 +362,7 @@ static inline int p33_Timer_GetPeriod(int pInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Helper function for setting the timer period 
  * @param   tmrPeriod:   Period value at which the timer counter should overflow
  * @return  0 = failure, writing to Timer registers was not successful
@@ -388,7 +388,7 @@ static inline int p33_Timer_SetPeriod(int pInstance, uint32_t tmrPeriod)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Helper function for configuring the timer interrupt 
  * @param   isrEnable:   Flag used to enable or disable the timer interrupt
  * @param   isrPriority: Sets the timer interrupt priority level (integer number between 0-6)
@@ -469,7 +469,7 @@ static inline int p33_Timer_IsrInitialize(int pInstance, bool isrEnable, uint32_
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-timer-methods
+ * @ingroup p33a-tdal-timer-methods
  * @brief   Polls on the interrupt flag bit being set
  * @param   timeout: maximum wait-counter value
  * @return  0: Interrupt flag bit did not get set

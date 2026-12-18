@@ -35,7 +35,7 @@
 
 /**
  * @def     __P33A__
- * @ingroup p33a-pral-did
+ * @ingroup p33a-tdal-did
  * @brief   Digital Power Supply Digital Signal Controller Device Identification Macros
  * @details
  *  Some peripheral features must be tailored to the specific target 
@@ -56,7 +56,7 @@
  *  device identification macros:
  * 
  *  - MPLAB X default macro: __dsPIC33CK32MP105__
- *  - XC16-PRAL Device IDs:  
+ *  - XC16-TDAL Device IDs:  
  *     - __P33SMPS__
  *     - __P33SMPS_CK__
  *     - __P33SMPS_CK1__

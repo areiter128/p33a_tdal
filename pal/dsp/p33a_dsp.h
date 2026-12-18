@@ -18,7 +18,7 @@
 #include "p33a_dsp-d.h" // include DSP peripheral register abstraction declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-dsp-templates
+ * @ingroup p33a-tdal-dsp-templates
  * @brief   Digital Signal Processor default RESET register configuration
  * @details
  *  This DSP_t data object provides a template of register 
@@ -35,7 +35,7 @@ static const DSP_t dspConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-dsp-templates
+ * @ingroup p33a-tdal-dsp-templates
  * @brief   Digital Signal Processor default register configuration
  * @details
  *  This DSP_t data object provides a template of register 
@@ -57,7 +57,7 @@ static const DSP_t dspConfigDefaultFixedPoint =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-dsp-templates
+ * @ingroup p33a-tdal-dsp-templates
  * @brief   Digital Signal Processor default register configuration
  * @details
  *  This DSP_t data object provides a template of register 
@@ -83,7 +83,7 @@ static const DSP_t dspConfigExtendedFixedPoint =
 /* ============================================================================== */
 
 /******************************************************************************************************
- * @ingroup p33a-pral-dsp-methods
+ * @ingroup p33a-tdal-dsp-methods
  * @brief   Initializes the DSP engine in accordance to user settings 
  * @param   dspConfig DSP configuration SFR data object of type DSP_t
  * @return  unsigned integer (0=failure, 1=success)
@@ -104,7 +104,7 @@ static inline int p33_Dsp_SetConfig(DSP_t dspConfig)
 } 
 
 /******************************************************************************************************
- * @ingroup p33a-pral-dsp-methods
+ * @ingroup p33a-tdal-dsp-methods
  * @brief   Reads the DSP engine configuration 
  * @return  DSP_t
  *

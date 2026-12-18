@@ -161,14 +161,14 @@
         #endif
     };
 //#else
-//    #pragma message "selected device not supported by BiSS module peripheral register abstraction layer libraries"
+//    #pragma message "selected device not supported by BiSS module target device abstraction layer libraries"
 
 //#endif /* end of device selection */
 
 #ifndef BISSC_INSTANCE_s
     
     /***********************************************************************************
-     * @addtogroup  p33a-pral-bissc-inheritance
+     * @addtogroup  p33a-tdal-bissc-inheritance
      * @extends     BISSC_INSTANCE_s 
      * @{
      */
@@ -200,7 +200,7 @@
 
     /***********************************************************************************
      * @struct  BISSC_INSTANCE_s
-     * @ingroup p33a-pral-bissc-properties
+     * @ingroup p33a-tdal-bissc-properties
      * @brief   Set of Special Function Registers of a BiSS client instance
      * 
      * @details
@@ -219,7 +219,7 @@
     typedef struct BISSC_INSTANCE_s BISSC_INSTANCE_t;
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Gets pointer to start address of BiSS client instance SFR set
      * @return  Pointer address to BiSS client instance of type BISSC_INSTANCE_t
      * 
@@ -341,7 +341,7 @@
 #ifndef BISS_RDATA_INSTANCE_s
     
     /***********************************************************************************
-     * @addtogroup p33a-pral-biss-instance-inheritance
+     * @addtogroup p33a-tdal-biss-instance-inheritance
      * @extends BISS_RDATA_INSTANCE_s 
      * @{
      */
@@ -360,7 +360,7 @@
     
     /***********************************************************************************
      * @struct  BISS_RDATA_INSTANCE_s
-     * @ingroup p33a-pral-biss-properties
+     * @ingroup p33a-tdal-biss-properties
      * @brief   Set of Special Function Registers of a BiSS client register instance
      * 
      * @details
@@ -378,7 +378,7 @@
     typedef struct BISS_RDATA_INSTANCE_s BISS_RDATA_INSTANCE_t;
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Gets pointer to start address of BiSS client register instance SFR set
      * @return  Pointer address to BiSS client register instance of type BISS_RDATA_INSTANCE_t
      * 
@@ -456,7 +456,7 @@
 #ifndef BISS_CLTCON_INSTANCE_s
     
     /***********************************************************************************
-     * @addtogroup p33a-pral-biss-instance-inheritance
+     * @addtogroup p33a-tdal-biss-instance-inheritance
      * @extends BISS_CLTCON_INSTANCE_s 
      * @{
      */
@@ -471,7 +471,7 @@
     
     /***********************************************************************************
      * @struct  BISS_CLTCON_INSTANCE_s
-     * @ingroup p33a-pral-biss-properties
+     * @ingroup p33a-tdal-biss-properties
      * @brief   Set of Special Function Registers of a BiSS client configuration register
      * 
      * @details
@@ -489,7 +489,7 @@
     typedef struct BISS_CLTCON_INSTANCE_s BISS_CLTCON_INSTANCE_t;
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Gets pointer to start address of BiSS client configuration register SFR set
      * @return  Pointer address to BiSS client configuration register of type BISS_CLTCON_INSTANCE_t
      * 

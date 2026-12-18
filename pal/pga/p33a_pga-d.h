@@ -71,7 +71,7 @@ static volatile uint32_t* p33_PgaInstance_Handles[0];
 #ifndef PGA_INSTANCE_s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-pga-module-inheritance
+     * @addtogroup  p33a-tdal-pga-module-inheritance
      * @extends     PGA_INSTANCE_s 
      * @{
      */
@@ -98,7 +98,7 @@ static volatile uint32_t* p33_PgaInstance_Handles[0];
 
     /***********************************************************************************
      * @struct  PGA_INSTANCE_s
-     * @ingroup p33a-pral-pga-instance-properties
+     * @ingroup p33a-tdal-pga-instance-properties
      * @brief   Abstracted set of Special Function Registers of the PGA module
      * @details
      *  This structure defines an abstracted set of Special Function Registers of  
@@ -113,7 +113,7 @@ static volatile uint32_t* p33_PgaInstance_Handles[0];
 	typedef struct PGA_INSTANCE_s PGA_INSTANCE_t; ///< PGA INSTANCE REGISTER SET
 
     /*********************************************************************************
-    * @ingroup p33a-pral-pga-instance-properties
+    * @ingroup p33a-tdal-pga-instance-properties
     * @brief   Gets the number of available peripheral instances
     * @details
     *  This variable is used to determine the number of available instances of the
@@ -123,7 +123,7 @@ static volatile uint32_t* p33_PgaInstance_Handles[0];
     static const uint32_t p33_PgaInstances = (sizeof(p33_PgaInstance_Handles)/sizeof(p33_PgaInstance_Handles[0]));
 
     /*********************************************************************************
-     * @ingroup p33a-pral-pga-instance-methods
+     * @ingroup p33a-tdal-pga-instance-methods
      * @brief   Gets a pointer to the start address of an programmable gain amplifier SFR block
      * @param   pInstance: Instance of the PGA generator of type unsigned integer (e.g. 1=PGA1, 2=PGA2, etc.)
      * @return  Pointer address to programmable gain amplifier instance of type PGA_INSTANCE_t specified by parameter pInstance
@@ -148,7 +148,7 @@ static volatile uint32_t* p33_PgaInstance_Handles[0];
     #define p33_PgaInstance_GetHandle(pInstance) (volatile PGA_INSTANCE_t*)p33_PgaInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-pga-instance-methods
+     * @ingroup p33a-tdal-pga-instance-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

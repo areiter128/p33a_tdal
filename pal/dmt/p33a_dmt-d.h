@@ -66,7 +66,7 @@
 // GENERIC DMT MODULE SPECIAL FUNCTION REGISTER SET
 #ifndef DMT_s 
    /***********************************************************************************
-     * @addtogroup  p33a-pral-dmt-module-inheritance
+     * @addtogroup  p33a-tdal-dmt-module-inheritance
      * @extends     DMT_s 
      * @{
      */
@@ -156,7 +156,7 @@
    typedef union PPC_u PPC_t;
    
    /***********************************************************************************
-     * @ingroup p33a-pral-dmt-module-properties
+     * @ingroup p33a-tdal-dmt-module-properties
      * @struct  DMT_s
      * @brief   Abstracted set of Special Function Registers of the Deadman Timer module 
      * @details
@@ -183,7 +183,7 @@
     typedef struct DMT_s DMT_t; // DMT MODULE REGISTER SET
     
     /*********************************************************************************
-     * @ingroup p33a-pral-dmt-module-methods
+     * @ingroup p33a-tdal-dmt-module-methods
      * @brief   Gets pointer to DMT Module SFR set
      * @param   void
      * @return  DMT_t Pointer to DMT module special function register set object 

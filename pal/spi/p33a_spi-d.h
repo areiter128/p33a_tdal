@@ -117,7 +117,7 @@
 #ifndef SPI_INSTANCE_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-spi-inheritance
+     * @addtogroup  p33a-tdal-spi-inheritance
      * @extends     SPI_INSTANCE_s 
      * @{
      */
@@ -194,7 +194,7 @@
 
      /***********************************************************************************
      * @struct  SPI_INSTANCE_s
-     * @ingroup p33a-pral-spi-properties
+     * @ingroup p33a-tdal-spi-properties
      * @brief   Abstracted set of Special Function Registers of a Serial Peripheral Interface (SPI) instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of a 
@@ -217,7 +217,7 @@
     typedef struct SPI_INSTANCE_s SPI_INSTANCE_t; ///< MULTI-PROCESS SPI INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
 
     /*********************************************************************************
-     * @ingroup p33a-pral-spi-properties
+     * @ingroup p33a-tdal-spi-properties
      * @brief   Gets the number of available peripheral instances
      * @details
      *  This variable is used to determine the number of available instances of the 
@@ -228,7 +228,7 @@
     static const uint32_t p33_SpiInstances = (sizeof(p33_SpiInstance_Handles)/sizeof(p33_SpiInstance_Handles[0]));    
 
     /*********************************************************************************
-     * @ingroup p33a-pral-spi-methods
+     * @ingroup p33a-tdal-spi-methods
      * @brief   Gets pointer to start address of SPI instance SFR set
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  Pointer address to SPI instance of type SPI_INSTANCE_t specified by parameter pInstance
@@ -252,7 +252,7 @@
 	#define p33_SpiInstance_GetHandle(pInstance) (SPI_INSTANCE_t*)p33_SpiInstance_Handles[(pInstance-1)]
     
     /*********************************************************************************
-     * @ingroup p33a-pral-spi-methods
+     * @ingroup p33a-tdal-spi-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  false: requested peripheral instance index does not exist

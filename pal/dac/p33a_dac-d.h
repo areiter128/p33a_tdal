@@ -91,7 +91,7 @@
 #ifndef DAC_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-dac-module-inheritance
+     * @addtogroup p33a-tdal-dac-module-inheritance
      * @extends DAC_s 
      * @{
      */
@@ -119,7 +119,7 @@
     typedef union DACCTRL2_u DACCTRL2_t; // (DACCTRL2) DAC CONTROL 2 REGISTER data object
 
     /***********************************************************************************
-     * @ingroup p33a-pral-dac-module-properties
+     * @ingroup p33a-tdal-dac-module-properties
      * @struct  DAC_s
      * @typedef DAC_t
      * @brief   Abstracted set of Special Function Registers of a Digital-to-Analog Converter peripheral
@@ -141,7 +141,7 @@
     typedef struct DAC_s DAC_t; // PDM DAC MODULE REGISTER SET
     
 	/*********************************************************************************
-	 * @ingroup p33a-pral-dac-module-methods
+	 * @ingroup p33a-tdal-dac-module-methods
 	 * @brief   Gets pointer to DAC Module SFR set
 	 * @param   (none)
 	 * @return  DAC_t*: Pointer or type DAC_t* to start address of DAC module special function register set
@@ -160,7 +160,7 @@
 #ifndef DAC_INSTANCE_s    
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-dac-instance-inheritance
+     * @addtogroup p33a-tdal-dac-instance-inheritance
      * @extends DAC_s 
      * @{
      */
@@ -204,7 +204,7 @@
     typedef union DACxSLPDAT_u DACxSLPDAT_t; // DACxSLPDAT: DACx SLOPE DATA REGISTER data object
     
     /***********************************************************************************
-     * @ingroup p33a-pral-dac-instance-properties
+     * @ingroup p33a-tdal-dac-instance-properties
      * @struct  DAC_INSTANCE_s
      * @brief   Abstracted set of Special Function Registers of a Digital-to-Analog Converter peripheral instance
      * @details
@@ -224,7 +224,7 @@
     typedef struct DAC_INSTANCE_s DAC_INSTANCE_t; ///< PDM DAC INSTANCE REGISTER SET
 
 	/*********************************************************************************
-	 * @ingroup p33a-pral-dac-instance-methods
+	 * @ingroup p33a-tdal-dac-instance-methods
 	 * @brief   Gets pointer to DAC Instance 'x' SFR set
 	 * @param   pInstance: Index of the selected DAC Instance of type unsigned integer (1=DAC1, 2=DAC2, etc.)
 	 * @return  DAC_INSTANCE_t*: Pointer of type DAC_INSTANCE_t to start address of the selected DAC instance 
@@ -249,7 +249,7 @@
 	#define p33_DacInstance_GetHandle(pInstance) (volatile DAC_INSTANCE_t*)p33_DacInstance_Handles[(uint32_t)(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-dac-instance-methods
+     * @ingroup p33a-tdal-dac-instance-methods
      * @brief   Checks if the peripheral instance specified by dmaInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

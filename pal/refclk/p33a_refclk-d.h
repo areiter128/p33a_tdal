@@ -40,7 +40,7 @@
 #ifndef REFOCLK_CONFIG_s     
 
     /***********************************************************************************
-     * @addtogroup  p33c-pral-refclk-inheritance
+     * @addtogroup  p33c-tdal-refclk-inheritance
      * @extends     P33C_REFOCLK_CONFIG_s 
      * @{
      */
@@ -76,7 +76,7 @@
     typedef union REFOTRIMH_u REFOTRIMH_t; ///< Data type declaration of @ref REFOTRIMH_u
     
     /***********************************************************************************
-     * @ingroup p33c-pral-refclk-properties
+     * @ingroup p33c-tdal-refclk-properties
      * @struct  P33C_REFOCLK_CONFIG_s
      * @brief   Reference Clock Special Function Register Abstraction Data Set
      **********************************************************************************/
@@ -88,7 +88,7 @@
     typedef struct REFOCLK_CONFIG_s REFOCLK_CONFIG_t; ///< Reference Clock Configuration Data Object
 
     /*********************************************************************************
-     * @ingroup p33c-pral-refclk-methods
+     * @ingroup p33c-tdal-refclk-methods
      * @brief   Gets pointer to Reference Clock Module SFR set
      * @return  P33C_REFOCLK_CONFIG_t: Pointer to Reference Clock module special 
      *                                 function register data set object 

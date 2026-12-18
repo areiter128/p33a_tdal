@@ -20,7 +20,7 @@
  *************************************************************************************************/
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-templates
+ * @ingroup p33a-tdal-osc-templates
  * @brief   Clears all oscillator configuration registers effectively resetting the oscillator module
  **********************************************************************************/
 static const OSC_t oscDefaultConfigClear = 
@@ -33,7 +33,7 @@ static const OSC_t oscDefaultConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-templates
+ * @ingroup p33a-tdal-osc-templates
  * @brief   Enables the internal FRC oscillator mode
  **********************************************************************************/
 static const OSC_t oscDefaultConfigFrc = 
@@ -46,7 +46,7 @@ static const OSC_t oscDefaultConfigFrc =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-templates
+ * @ingroup p33a-tdal-osc-templates
  * @brief   Enables the internal LPRC oscillator mode
  **********************************************************************************/
 static const OSC_t oscDefaultConfigLprc = 
@@ -63,7 +63,7 @@ static const OSC_t oscDefaultConfigLprc =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Gets the current configuration from the oscillator module base registers
  * @return  OSC_t Returns data set of most recent Oscillator configuration register set
  * 
@@ -82,7 +82,7 @@ static inline OSC_t p33_Osc_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Writes a user-defined configuration to the oscillator module base registers
  * @param   oscConfig: Oscillator Module SFR data object of type OSC_t
  * @return  0 = failure, writing to oscillator module failed
@@ -110,7 +110,7 @@ static inline int p33_Osc_SetConfig(OSC_t oscConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Enables the primary RC oscillator 
  * @return  0 = failure, enabling Primary RC Oscillator was not successful
  * @return  1 = success, enabling Primary RC Oscillator was successful
@@ -135,7 +135,7 @@ static inline int p33_Osc_PFrcEnable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Disables the primary RC oscillator 
  * @return  0 = failure, disabling Primary RC Oscillator was not successful
  * @return  1 = success, disabling Primary RC Oscillator was successful
@@ -148,7 +148,7 @@ static inline int p33_Osc_PFrcDisable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Enables the backup RC oscillator 
  * @return  0 = failure, enabling Backup RC Oscillator was not successful
  * @return  1 = success, enabling Backup RC Oscillator was successful
@@ -173,7 +173,7 @@ static inline int p33_Osc_BFrcEnable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Disables the primary RC oscillator 
  * @return  0 = failure, disabling Backup RC Oscillator was not successful
  * @return  1 = success, disabling Backup RC Oscillator was successful
@@ -188,7 +188,7 @@ static inline int p33_Osc_BFrcDisable(void)
 
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Enables the backup low-power oscillator 
  * @return  0 = failure, enabling low-power RC Oscillator was not successful
  * @return  1 = success, enabling low-power RC Oscillator was successful
@@ -213,7 +213,7 @@ static inline int p33_Osc_LprcEnable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Disables the low-power RC oscillator 
  * @return  0 = failure, disabling low-power RC Oscillator was not successful
  * @return  1 = success, disabling low-power RC Oscillator was successful
@@ -226,7 +226,7 @@ static inline int p33_Osc_LprcDisable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Enables writes to the oscillator configuration registers
  * @return  0 = failure, enabling Oscillator Configuration Writes was not successful
  * @return  1 = success, enabling Oscillator Configuration Writes was successful
@@ -238,7 +238,7 @@ static inline int p33_Osc_Unlock(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-osc-methods
+ * @ingroup p33a-tdal-osc-methods
  * @brief   Disables writes to the oscillator configuration registers
  * @return  0 = failure, disabling Oscillator Configuration Writes was not successful
  * @return  1 = success, disabling Oscillator Configuration Writes was successful

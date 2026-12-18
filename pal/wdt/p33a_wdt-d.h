@@ -65,7 +65,7 @@
 // GENERIC WDT MODULE SPECIAL FUNCTION REGISTER SET
 #ifndef WDT_s 
 /***********************************************************************************
-     * @addtogroup  p33a-pral-wdt-module-inheritance
+     * @addtogroup  p33a-tdal-wdt-module-inheritance
      * @extends     WDT_s 
      * @{
      */
@@ -83,7 +83,7 @@
    typedef union WDTCON_u WDTCON_t;
    
    /***********************************************************************************
-     * @ingroup p33a-pral-wdt-module-properties
+     * @ingroup p33a-tdal-wdt-module-properties
      * @struct  WDT_s
      * @brief   Abstracted set of Special Function Registers of the Watchdog Timer module 
      * @details
@@ -102,7 +102,7 @@
    typedef struct WDT_s WDT_t; // WDT MODULE REGISTER SET
    
    /*********************************************************************************
-     * @ingroup p33a-pral-wdt-module-methods
+     * @ingroup p33a-tdal-wdt-module-methods
      * @brief   Gets pointer to WDT Module SFR set
      * @param   void
      * @return  WDT_t Pointer to WDT module special function register set object 

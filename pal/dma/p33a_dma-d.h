@@ -83,7 +83,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
 #ifndef DMA_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-dma-module-inheritance
+     * @addtogroup p33a-tdal-dma-module-inheritance
      * @extends DMA_s 
      * @{
      */
@@ -130,7 +130,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     typedef union DMAH_u   DMAH_t;      // DMAH: DMA High Address Limit Register
     
     /***********************************************************************************
-     * @ingroup p33a-pral-dma-module-properties
+     * @ingroup p33a-tdal-dma-module-properties
      * @struct  DMA_s
      * @brief   Abstracted set of Special Function Registers of the Direct Memory Access module 
      * @details
@@ -153,7 +153,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     typedef struct DMA_s DMA_t; // DMA MODULE REGISTER SET
     
     /*********************************************************************************
-     * @ingroup p33a-pral-dma-module-methods
+     * @ingroup p33a-tdal-dma-module-methods
      * @brief   Gets pointer to DMA Module SFR set
      * @param   void
      * @return  DMA_t Pointer to DMA module special function register set object 
@@ -172,7 +172,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
 #ifndef DMAxCH_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-dma-instance-inheritance
+     * @addtogroup p33a-tdal-dma-instance-inheritance
      * @extends DMA_INSTANCE_s 
      * @{
      */
@@ -290,7 +290,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     typedef union DMAxPAT_u  DMAxPAT_t;   // DMAxINV: DMA Channel x Pattern Register
     
     /***********************************************************************************
-     * @ingroup p33a-pral-dma-instance-properties
+     * @ingroup p33a-tdal-dma-instance-properties
      * @struct  DMA_INSTANCE_s
      * @brief   Abstracted set of Special Function Registers of a Direct Memory Access peripheral instance
      * @details
@@ -316,7 +316,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     typedef struct DMAxCH_s DMAxCH_t; // DMA INSTANCE REGISTER SET
 
     /*********************************************************************************
-     * @ingroup p33a-pral-dma-instance-constants
+     * @ingroup p33a-tdal-dma-instance-constants
      * @brief   Gets the minimum address of the DMA addressable range
      * @details
      *  This macro returns the minimum memory address of the total memory range 
@@ -327,7 +327,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     #define P33A_DACL_DEFAULT   0x00000000  // Default DMA address range minimum address
 
     /*********************************************************************************
-     * @ingroup p33a-pral-dma-instance-constants
+     * @ingroup p33a-tdal-dma-instance-constants
      * @brief   Gets the maximum address of the DMA addressable range
      * @details
      *  This macro derives the maximum memory address of the total memory range 
@@ -338,7 +338,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     #define P33A_DACH_DEFAULT   0x7CFFFFFF  // Default DMA address range maximum address
 
 /*********************************************************************************
-     * @ingroup p33a-pral-dma-instance-constants
+     * @ingroup p33a-tdal-dma-instance-constants
      * @brief   Gets DMA channel instance Special Function Register set address offset
      * @return  Memory address offset between DMA channel instances in number of bytes
      *  
@@ -351,7 +351,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     #define P33A_DMAxCH_SFR_OFFSET  ((uint32_t)&DMA1CH - (uint32_t)&DMA0CH)    
     
     /*********************************************************************************
-    * @ingroup p33a-pral-dma-instance-properties
+    * @ingroup p33a-tdal-dma-instance-properties
     * @brief   Gets the number of available peripheral instances
     * @details
     *  This variable is used to determine the number of available instances of the
@@ -361,7 +361,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     static const uint32_t p33_DmaInstances = (sizeof(p33_DmaInstance_Handles)/sizeof(p33_DmaInstance_Handles[0]));
     
     /*********************************************************************************
-     * @ingroup p33a-pral-dma-instance-methods
+     * @ingroup p33a-tdal-dma-instance-methods
      * @brief   Gets pointer to DMA Module SFR set
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  DMAxCH_t* Pointer to DMA module special function register set object 
@@ -385,7 +385,7 @@ static volatile uint32_t* p33_DmaInstance_Handles[0];
     #define p33_DmaCh_GetHandle(pInstance) (DMAxCH_t*)p33_DmaInstance_Handles[(pInstance)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-dma-instance-methods
+     * @ingroup p33a-tdal-dma-instance-methods
      * @brief   Checks if the peripheral instance specified by dmaInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

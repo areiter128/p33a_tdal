@@ -37,7 +37,7 @@
 #include "../../pal/clk/p33a_clkgen.h" // include clock generator definitions
 
 /***********************************************************************************
- * @ingroup p33a-pral-fmgr-properties
+ * @ingroup p33a-tdal-fmgr-properties
  * @struct  P33A_SYSTEM_CLOCK_s
  * @brief   Data structure providing target device clock domain frequencies
  **********************************************************************************/

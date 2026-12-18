@@ -62,7 +62,7 @@
     #elif defined (__P33AKMX25__)
         static const volatile uint32_t* __attribute__((used)) p33_AdcAn_Handles[P33A_ADCORE_COUNT][64] = {
     #else 
-         #pragma message "-- error: selected device not supported by ADCAN module peripheral register abstraction layer libraries"   
+         #pragma message "-- error: selected device not supported by ADCAN module target device abstraction layer libraries"   
     #endif
         #if defined (AD1CON)
         {
@@ -1898,13 +1898,13 @@
 };
     
 #else
-    #pragma message "-- error: selected device not supported by ADC input peripheral register abstraction layer libraries"
+    #pragma message "-- error: selected device not supported by ADC input target device abstraction layer libraries"
 #endif /* End of device selection */
 
 #ifndef ADCAN__s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-adcan-inheritance
+     * @addtogroup  p33a-tdal-adcan-inheritance
      * @extends     ADCAN__s 
      * @{
      */
@@ -1934,7 +1934,7 @@
     } __attribute__((packed));                  ///< (ADnCHCONx) ADC n CHANNEL x CONTROL REGISTER
 
 #else
-    #pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+    #pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif
 
     /** 
@@ -1996,7 +1996,7 @@
     typedef union ADnCHxCON1_u   ADnCHxCON1_t;     ///< (ADnCHxCON) ADC n CHANNEL x CONTROL REGISTER data type
     typedef union ADnCHxCON2_u   ADnCHxCON2_t;     ///< (ADnCHxCON) ADC n CHANNEL x CONTROL REGISTER data type
 #else
-    #pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+    #pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif    
 typedef union ADnCHxDATA_u  ADnCHxDATA_t;    ///< (ADnCHxDATAx) ADC n CHANNEL x RESULT REGISTER data type
     typedef union ADnCHxCNT_u   ADnCHxCNT_t;     ///< (ADnCHxCNT) ADC n CHANNEL x COUNTER REGISTER data type
@@ -2006,7 +2006,7 @@ typedef union ADnCHxDATA_u  ADnCHxDATA_t;    ///< (ADnCHxDATAx) ADC n CHANNEL x 
     
     /***********************************************************************************
      * @struct  ADCAN__s
-     * @ingroup p33a-pral-adcan-properties
+     * @ingroup p33a-tdal-adcan-properties
      * @brief   Set of Special Function Registers of an ADC input channel peripheral
      * @details
      *  This structure defines an abstracted set of Special Function Registers of  
@@ -2023,7 +2023,7 @@ typedef union ADnCHxDATA_u  ADnCHxDATA_t;    ///< (ADnCHxDATAx) ADC n CHANNEL x 
         ADnCHxCON1_t  CON1;          ///< (ADnCHxCONn) ADC n CHANNEL x CONTROL REGISTER data type
         ADnCHxCON2_t  CON2;          ///< (ADnCHxCONn) ADC n CHANNEL x CONTROL REGISTER data type
 #else
-    #pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+    #pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif
         ADnCHxDATA_t  DATA;         ///< (ADnCHxDATA) ADC n CHANNEL x RESULT REGISTER data type
         ADnCHxCNT_t   CNT;          ///< (ADnCHxCNT) ADC n CHANNEL x COUNTER REGISTER data type
@@ -2035,7 +2035,7 @@ typedef union ADnCHxDATA_u  ADnCHxDATA_t;    ///< (ADnCHxDATAx) ADC n CHANNEL x 
     typedef struct ADCAN__s ADCAN_t; ///< ADC INPUT CHANNEL PERIPHERAL REGISTER SET
     
     /*********************************************************************************
-     * @ingroup p33a-pral-adcan-methods
+     * @ingroup p33a-tdal-adcan-methods
      * @brief   Gets pointer to start address of Analog-to-Digital Converter Input Channel Peripheral SFR set
      * @return  Pointer address to ADC input channel peripheral of type ADCAN_t
      * 

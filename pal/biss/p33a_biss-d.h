@@ -62,7 +62,7 @@
 #ifndef BISS_s
     
     /***********************************************************************************
-     * @addtogroup p33a-pral-biss-module-inheritance
+     * @addtogroup p33a-tdal-biss-module-inheritance
      * @extends BISS_s 
      * @{
      */    
@@ -146,7 +146,7 @@
     typedef union BnCON_u      BnCON_t;      ///< (B1CON) BISS CONFIGURATION REGISTER
     
     /***********************************************************************************
-     * @ingroup p33a-pral-biss-instance-properties
+     * @ingroup p33a-tdal-biss-instance-properties
      * @struct  BISS_INSTANCE_s
      * @brief   Abstracted set of Special Function Registers of a Bidirectional Serial 
      *          Synchronous module instance
@@ -172,7 +172,7 @@
     typedef struct BISS_INSTANCE_s BISS_INSTANCE_t; ///< BISS PERIPHERAL REGISTER SET
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-properties
+     * @ingroup p33a-tdal-biss-properties
      * @brief   Gets the number of available peripheral instances
      * @details
      *  This variable is used to determine the number of available instances of the
@@ -182,7 +182,7 @@
     static const uint32_t p33_BissInstances = (sizeof(p33_BissInstance_Handles)/sizeof(p33_BissInstance_Handles[0]));
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Gets pointer to start address of Bidirectional Serial Synchronous Module SFR set
      * @return  Pointer address to BiSS module of type BISS_INSTANCE_t
      * 
@@ -196,7 +196,7 @@
     #define p33_BissInstance_GetHandle(pInstance) (BISS_INSTANCE_t*)p33_BissInstance_Handles[(pInstance-1)] ///< Captures memory address of the ADC peripheral register set 
 
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  false: requested peripheral instance index does not exist
@@ -210,7 +210,7 @@
     #define p33_BissInstance_Exists(bissInstance) (bool)(((0 < bissInstance) && (bissInstance < p33_BissInstances)) ? true : false)   
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Checks if the peripheral instance specified by pBissInstance and pBissClient exists or not
      * @param   pBissClient:    BiSS client number index of type unsigned integer
      *          pBissInstance:  BiSS module instance index of type unsigned integer
@@ -233,7 +233,7 @@
     }
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Checks if the peripheral instance specified by pBissInstance and pBissRdata exists or not
      * @param   pBissRdata:     BiSS client configuration register number of type unsigned integer
      *          pBissInstance:  BiSS module instance index of type unsigned integer
@@ -256,7 +256,7 @@
     }
     
     /*********************************************************************************
-     * @ingroup p33a-pral-biss-methods
+     * @ingroup p33a-tdal-biss-methods
      * @brief   Checks if the peripheral instance specified by pBissInstance and pBissRdata exists or not
      * @param   pBissRdata:     BiSS client configuration register number of type unsigned integer
      *          pBissInstance:  BiSS module instance index of type unsigned integer

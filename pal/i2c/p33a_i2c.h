@@ -16,7 +16,7 @@
  ********************************************************************************************** */
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-templates
+ * @ingroup p33a-tdal-i2c-templates
  * @brief   Default RESET configuration of one I2C instance SFRs
  *
  * @details
@@ -53,7 +53,7 @@ static const I2C_INSTANCE_t i2cConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-properties
+ * @ingroup p33a-tdal-i2c-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -64,7 +64,7 @@ static const I2C_INSTANCE_t i2cConfigClear =
 static const uint32_t p33_i2cInstances = (sizeof(p33_i2cInstance_Handles)/sizeof(p33_i2cInstance_Handles[0]));
     
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-methods
+ * @ingroup p33a-tdal-i2c-methods
  * @brief   Enables power to an I2C peripheral instance
  * @param   i2cInstance Instance of the I2C module of type unsigned integer (e.g. 1=I2C1, 2=I2C2, etc.)
  * @return  0 = failure, turning on power to I2C peripheral instance was not successful
@@ -79,7 +79,7 @@ static const uint32_t p33_i2cInstances = (sizeof(p33_i2cInstance_Handles)/sizeof
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_i2cInstance_PowerOn(uint32_t i2cInstance)    
@@ -111,7 +111,7 @@ static inline int p33_i2cInstance_PowerOn(uint32_t i2cInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-methods
+ * @ingroup p33a-tdal-i2c-methods
  * @brief   Disables power to an I2C peripheral instance
  * @param   i2cInstance Instance of the I2C module of type unsigned integer (e.g. 1=I2C1, 2=I2C2, etc.)
  * @return  0 = failure, turning off power to I2C peripheral instance was not successful
@@ -125,7 +125,7 @@ static inline int p33_i2cInstance_PowerOn(uint32_t i2cInstance)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_i2cInstance_PowerOff(uint32_t i2cInstance)    
@@ -157,7 +157,7 @@ static inline int p33_i2cInstance_PowerOff(uint32_t i2cInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-methods
+ * @ingroup p33a-tdal-i2c-methods
  * @brief   Enables a given I2C peripheral instance
  * @param   i2cInstance Instance of the I2C module of type unsigned integer (e.g. 1=I2C1, 2=I2C2, etc.)
  * @return  0 = failure, enabling I2C module was not successful
@@ -188,7 +188,7 @@ static inline int p33_i2cInstance_Enable(uint32_t i2cInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-methods
+ * @ingroup p33a-tdal-i2c-methods
  * @brief   Disables a given I2C peripheral instance
  * @param   i2cInstance Instance of the I2C module of type unsigned integer (e.g. 1=I2C1, 2=I2C2, etc.)
  * @return  0 = failure, disabling I2C module was not successful
@@ -220,7 +220,7 @@ static inline int p33_i2cInstance_Disable(uint32_t i2cInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-methods
+ * @ingroup p33a-tdal-i2c-methods
  * @brief   Read the current configuration from the I2C module registers
  * @param   i2cInstance Instance of the I2C module of type unsigned integer (e.g. 1=I2C1, 2=I2C2, etc.)
  * @return  Generic I2C port Special Function Register set of type struct I2C_INSTANCE_t
@@ -249,7 +249,7 @@ static inline I2C_INSTANCE_t p33_i2cInstance_GetConfig(uint32_t i2cInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-i2c-methods
+ * @ingroup p33a-tdal-i2c-methods
  * @brief   Writes a user-defined configuration to the I2C module registers
  * @param   i2cInstance Instance of the I2C port of type unsigned integer (e.g. 1=I2C1, 2=I2C2, etc.)
  * @param   i2cConfig   Generic I2C port Special Function Register set of type I2C_INSTANCE_t

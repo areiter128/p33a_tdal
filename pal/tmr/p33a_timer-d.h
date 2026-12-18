@@ -87,7 +87,7 @@
      **********************************************************************************/
 
     /***********************************************************************************
-    * @addtogroup   p33a-pral-timer-inheritance
+    * @addtogroup   p33a-tdal-timer-inheritance
     * @extends      TIMER_s
     * @{
     */
@@ -132,7 +132,7 @@
 
     /***********************************************************************************
      * @struct  TIMER_s
-     * @ingroup p33a-pral-timer-properties
+     * @ingroup p33a-tdal-timer-properties
      * @brief   Abstracted set of Special Function Registers of the 16-bit timer peripheral module
      * @details
      *   This structure defines an abstracted set of Special Function Registers of the 
@@ -154,7 +154,7 @@
     
     
     /*********************************************************************************
-     * @ingroup lib-layer-pral-functions-public-timer
+     * @ingroup lib-layer-tdal-functions-public-timer
      * @brief   Returns a pointer to the start address of the Timer SFR block
      * @return  Pointer address to Timer SFR block of type TIMER_t
      *  
@@ -168,7 +168,7 @@
     static const uint32_t p33_TmrInstances = (sizeof(p33_TmrInstance_Handles)/sizeof(p33_TmrInstance_Handles[0]));    
 
     /*********************************************************************************
-     * @ingroup p33a-pral-timer-methods
+     * @ingroup p33a-tdal-timer-methods
      * @brief   Gets pointer to start address of Timer instance SFR set
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  Pointer address to SPI instance of type TIMER_t specified by parameter pInstance
@@ -192,7 +192,7 @@
 	#define p33_Timer_GetHandle(pInstance) (TMR_t*)p33_TmrInstance_Handles[(pInstance-1)]
     
     /*********************************************************************************
-     * @ingroup p33a-pral-timer-methods
+     * @ingroup p33a-tdal-timer-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  false: requested peripheral instance index does not exist

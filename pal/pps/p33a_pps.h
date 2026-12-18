@@ -16,7 +16,7 @@
 #ifndef P33A_PPS_SFR_INTERFACE_H
 #define P33A_PPS_SFR_INTERFACE_H
 
-#include "p33a_pps-f.h" // include peripheral pin select PRAl driver header file
+#include "p33a_pps-f.h" // include peripheral pin select TDAL driver header file
 
 /**************************************************************************************************
  * History:
@@ -26,14 +26,14 @@
  *  04/11/2016	Added definitions and compile switches for dsPIC33EP GS
  *  05/29/2019  Added RPx pin configuration lock/unlock sequence for dsPIC33C
  *  10/14/2020  Removed support for dsPIC33F and dsPIC33E
- *  06/17/2021  Synchronized all function names across PRAL drivers
+ *  06/17/2021  Synchronized all function names across TDAL drivers
  *  10/18/2022  Removed driver-like functions synchronizing register abstraction methods across 
- *              PRAL drivers
+ *              TDAL drivers
  *  03/07/2024  Updated RPOR and RPINR registers for dsPIC33A devices
  *************************************************************************************************/
 
 /*************************************************************************************************
- * @ingroup p33a-pral-pps-methods
+ * @ingroup p33a-tdal-pps-methods
  * @brief   Locks the Peripheral Pin Select Configuration registers against accidental changes
  * @return  0 = failure, locking PPS registers was not successful
  * @return  1 = success, locking PPS registers was successful
@@ -55,7 +55,7 @@ static inline int p33_Pps_LockIO(void)
 }
 
 /*************************************************************************************************
- * @ingroup p33a-pral-pps-methods
+ * @ingroup p33a-tdal-pps-methods
  * @brief   Unlocks the Peripheral Pin Select Configuration registers to enable changes
  * @return  0 = failure, unlocking PPS registers was not successful
  * @return  1 = success, unlocking PPS registers was successful
@@ -77,7 +77,7 @@ static inline int p33_Pps_UnlockIO(void)
 }
 
 /*************************************************************************************************
- * @ingroup p33a-pral-pps-methods
+ * @ingroup p33a-tdal-pps-methods
  * @brief   Assigns a digital function output to a selected, mappable device pin
  * @param   pinRpId: Index of the RP device pin of type uint8_t (e.g. 42 for RP42)
  * @param   peripheralId: Peripheral/Function ID of type uint8_t (e.g. _U1TXR for UART1 TxD)
@@ -125,7 +125,7 @@ static inline int p33_Pps_MapOutput(uint8_t pinRpId, uint8_t peripheralId)
 }
 
 /*************************************************************************************************
- * @ingroup p33a-pral-pps-methods
+ * @ingroup p33a-tdal-pps-methods
  * @brief   Assigns a selected, mappable device pin to a digital function input
  * @param   pinRpId: Index of the RP device pin of type uint8_t (e.g. 42 for RP42)
  * @param   peripheralId: Pointer to peripheral input function register of type uint8_t* 

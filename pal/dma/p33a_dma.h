@@ -13,7 +13,7 @@
 #include "p33a_dma-d.h" // include Direct Memory Access peripheral register abstraction declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-module-templates
+ * @ingroup p33a-tdal-dma-module-templates
  * @brief Default RESET configuration of DMA module 
  *
  * @details
@@ -37,7 +37,7 @@ static const DMA_t dmaModuleConfigDefault =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-instance-templates
+ * @ingroup p33a-tdal-dma-instance-templates
  * @brief   Default RESET configuration of DMA instance SFRs
  * @param   dmaConfigClear DMA instance Special Function Register (SFR) set
  *
@@ -141,7 +141,7 @@ static inline int p33_Dma_PowerOff(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-module-methods
+ * @ingroup p33a-tdal-dma-module-methods
  * @brief   Read the current configuration from the DMA module base registers
  * @return  DMA_t Returns data set of most recent DMA module configuration register set
  * 
@@ -164,7 +164,7 @@ static inline DMA_t p33_Dma_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-module-methods
+ * @ingroup p33a-tdal-dma-module-methods
  * @brief   Writes a user-defined configuration to the DMA module base registers
  * @param   dmaModuleConfig Direct Memory Access module configuration of type DMA_t
  * @return  0 = failure, writing DMA module was not successful
@@ -198,7 +198,7 @@ static inline int p33_Dma_SetConfig(DMA_t dmaModuleConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-module-methods
+ * @ingroup p33a-tdal-dma-module-methods
  * @brief   Enable the DMA module
  * @return  0 = failure, writing to DMA registers was not successful
  * @return  1 = success, writing to DMA registers was successful
@@ -211,7 +211,7 @@ static inline int p33_Dma_Enable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-module-methods
+ * @ingroup p33a-tdal-dma-module-methods
  * @brief   Disable the DMA module
  * @return  0 = failure, writing to DMA registers was not successful
  * @return  1 = success, writing to DMA registers was successful
@@ -229,7 +229,7 @@ static inline int p33_Dma_Disable(void)
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-instance-methods
+ * @ingroup p33a-tdal-dma-instance-methods
  * @brief   Enables power to a DMA peripheral instance
  * @param   dmaInstance  Index of the selected DMA Instance (0=DMA0, 1=DMA1, 2=DMA2, etc.)
  * @return  0 = failure, writing to DMA registers was not successful
@@ -244,7 +244,7 @@ static inline int p33_Dma_Disable(void)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_DmaCh_PowerOn(int dmaInstance)    
@@ -295,7 +295,7 @@ static inline int p33_DmaCh_PowerOn(int dmaInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-dma-instance-methods
+ * @ingroup p33a-tdal-dma-instance-methods
  * @brief   Disables power to a DMA peripheral instance
  * @param   dmaInstance  Index of the selected DMA Instance (0=DMA0, 1=DMA1, 2=DMA2, etc.)
  * @return  0 = failure, writing to DMA registers was not successful
@@ -310,7 +310,7 @@ static inline int p33_DmaCh_PowerOn(int dmaInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_DmaCh_PowerOff(int dmaInstance)    
@@ -361,7 +361,7 @@ static inline int p33_DmaCh_PowerOff(int dmaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-instance-methods
+ * @ingroup p33a-tdal-dma-instance-methods
  * @brief   Read the current configuration from the DMA instance registers
  * @param   dmaInstance  Index of the selected DMA Instance (0=DMA0, 1=DMA1, 2=DMA2, etc.)
  * @return  DMA instance object of type DMAxCH_t of the selected DMA instance
@@ -388,7 +388,7 @@ static inline DMAxCH_t p33_DmaCh_GetConfig(uint32_t dmaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-instance-methods
+ * @ingroup p33a-tdal-dma-instance-methods
  * @brief   Writes a user-defined configuration to the DMA instance registers
  * @param   dmaInstance  Index of the selected DMA Instance (0=DMA0, 1=DMA1, 2=DMA2, etc.)
  * @param   dmaConfig    DMA instance object of type DMAxCH_t of the selected DMA instance
@@ -422,7 +422,7 @@ static inline int p33_DmaCh_SetConfig(uint32_t dmaInstance, DMAxCH_t dmaConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-methods
+ * @ingroup p33a-tdal-dma-methods
  * @brief   Enables the DMA peripheral instance
  * @param   dmaInstance Index of the analog comparator/DAC peripheral instance of type unsigned integer
  * @return  0 = failure, writing to DAC instance registers was not successful
@@ -453,7 +453,7 @@ static inline int p33_DmaCh_Enable(uint32_t dmaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-methods
+ * @ingroup p33a-tdal-dma-methods
  * @brief   Disables the DMA peripheral instance
  * @param   dmaInstance Index of the analog comparator/DAC peripheral instance of type unsigned integer
  * @return  0 = failure, writing to DAC instance registers was not successful
@@ -484,7 +484,7 @@ static inline int p33_DmaCh_Disable(uint32_t dmaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dma-instance-methods
+ * @ingroup p33a-tdal-dma-instance-methods
  * @brief   Get the DMA instance index of a known DMA instance object pointer address
  * @param   dmaInstance  Pointer to DMA peripheral instance register set of type DMAxCH_t
  * @return  index of DMA instance of type unsigned integer

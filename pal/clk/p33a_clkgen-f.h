@@ -38,7 +38,7 @@
 #include "../../core/p33a_devices.h" // include dsPIC33A device family abstraction declarations
 
 /***********************************************************************************
- * @ingroup p33a-pral-clkgen-properties
+ * @ingroup p33a-tdal-clkgen-properties
  * @enum    CLKSRC_e
  * @brief   Enumeration of clock source types
  * @details
@@ -62,7 +62,7 @@ enum CLKSRC_e {
 typedef enum CLKSRC_e CLKSRC_t; // Clock source Types
 
 /***********************************************************************************
- * @ingroup p33a-pral-clkgen-properties
+ * @ingroup p33a-tdal-clkgen-properties
  * @enum    CLKGEN_e
  * @brief   Enumeration of clock module destinations
  * @details

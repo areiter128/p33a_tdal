@@ -34,7 +34,7 @@
 #include <stdbool.h> // include standard boolean data types
 #include <stddef.h> // include standard definition data types
 
-// Peripheral register abstraction layer header files are included 
+// Target Device Abstraction Layer header files are included 
 // individually to prevent circular inclusions.  
 // Do not include 'xc_tdal.h' here
 
@@ -47,7 +47,7 @@
 #include "../spi/p33a_spi-d.h" // include SPI register abstraction module header file
 
 /***********************************************************************************
- * @ingroup p33a-pral-gpio-class-properties
+ * @ingroup p33a-tdal-gpio-class-properties
  * @struct  GPIO_PROPERTIES_s
  * @extends GPIO_s
  * @brief   Common properties of the device GPIO
@@ -77,7 +77,7 @@ struct GPIO_PROPERTIES_s {
 typedef struct GPIO_PROPERTIES_s GPIO_PROPERTIES_t;
 
 /***********************************************************************************
- * @ingroup p33a-pral-gpio-class-methods
+ * @ingroup p33a-tdal-gpio-class-methods
  * @struct  GPIO_METHODS_s
  * @extends GPIO_s
  * @brief   List of methods performing direct interaction with/at the device GPIO
@@ -111,7 +111,7 @@ struct GPIO_METHODS_s {
 typedef struct GPIO_METHODS_s GPIO_METHODS_t;
 
 /***********************************************************************************
- * @ingroup p33a-pral-gpio-class-objects
+ * @ingroup p33a-tdal-gpio-class-objects
  * @struct  GPIO_OBJECTS_s
  * @extends GPIO_s
  * @brief   List of peripheral instance objects connected to the device GPIO
@@ -173,7 +173,7 @@ struct GPIO_OBJECTS_s
 typedef struct GPIO_OBJECTS_s GPIO_OBJECTS_t;
 
 /***********************************************************************************
- * @ingroup p33a-pral-gpio-class
+ * @ingroup p33a-tdal-gpio-class
  * @struct  GPIO_s
  * @brief   Parent data structure of common GPIO properties, methods and events
  * @details
@@ -192,7 +192,7 @@ struct GPIO_s {
 typedef struct GPIO_s GPIO_t; ///< GPIO parent data structure data type
 
 /*********************************************************************************
- * @ingroup p33a-pral-gpio-class-methods
+ * @ingroup p33a-tdal-gpio-class-methods
  * @brief   Tests if a user defined GPIO data object has been initialized or not
  * @param   gpio to a GPIO data object of type GPIO_t
  * @return  true = GPIO data object is initialized and point to an existing GPIO

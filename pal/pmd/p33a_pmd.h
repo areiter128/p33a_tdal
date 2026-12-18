@@ -13,7 +13,7 @@
 #include "p33a_pmd-d.h" // include Peripheral Module Disable register abstraction data type declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-pmd-templates
+ * @ingroup p33a-tdal-pmd-templates
  * @brief 	PMD Register Set Template disabling power to all peripherals
  * @details
  * 	This PMD_t data object provides a register 
@@ -52,7 +52,7 @@ static const PMD_t pmdConfigDisableAll =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-pmd-templates
+ * @ingroup p33a-tdal-pmd-templates
  * @brief 	PMD Register Set Template enabling power to all peripherals
  * @details
  * 	This PMD_t data object provides a register 
@@ -95,7 +95,7 @@ static const PMD_t pmdConfigEnableAll =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-pmd-methods
+ * @ingroup p33a-tdal-pmd-methods
  * @brief  	Read the current configuration from the PMD instance registers
  * @return 	Peripheral Module Disable special function register data object of type PMD_t
  * 
@@ -117,7 +117,7 @@ static inline PMD_t p33_Pmd_GetConfig(void)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-pmd-methods
+ * @ingroup p33a-tdal-pmd-methods
  * @brief  	Writes a user-defined configuration to the Peripheral Module Disable registers
  * @param  	pmdConfig Peripheral Module Disable special function register data object of type PMD_t
  * @return 	0 = failure, writing to PMD module was not successful

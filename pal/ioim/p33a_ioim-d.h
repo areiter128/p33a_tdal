@@ -152,7 +152,7 @@
 #ifndef IOIM_INSTANCE_s
     
     /***********************************************************************************
-     * @addtogroup p33a-pral-ioim-module-inheritance
+     * @addtogroup p33a-tdal-ioim-module-inheritance
      * @extends IOIM_INSTANCE_s 
      * @{
      */
@@ -190,7 +190,7 @@
 
     /***********************************************************************************
      * @struct  IOIM_INSTANCE_s
-     * @ingroup p33a-pral-ioim-properties
+     * @ingroup p33a-tdal-ioim-properties
      * @brief   Set of Special Function Registers of an IOIM module peripheral
      * 
      * @details
@@ -209,7 +209,7 @@
     typedef struct IOIM_INSTANCE_s IOIM_INSTANCE_t;   ///< IOIM PERIPHERAL REGISTER SET
     
     /**********************************************************************************
-     * @ingroup p33a-pral-ioim-properties
+     * @ingroup p33a-tdal-ioim-properties
      * @brief   Gets the number of available peripheral instances
      * 
      * @details
@@ -220,7 +220,7 @@
     static const uint32_t p33_IoimModule = (sizeof(p33_IoimInstance_Handles)/sizeof(p33_IoimInstance_Handles[0]));
     
     /*********************************************************************************
-     * @ingroup p33a-pral-ioim-methods
+     * @ingroup p33a-tdal-ioim-methods
      * @brief   Gets pointer to start address of I/O Integrity Module Peripheral SFR set
      * @return  Pointer address to IOIM peripheral of type IOIM_INSTANCE_t
      * 
@@ -234,7 +234,7 @@
     #define p33_IoimInstance_GetHandle(pInstance) (IOIM_INSTANCE_t*)p33_IoimInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-ioim-methods
+     * @ingroup p33a-tdal-ioim-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance - Peripheral instance index of type unsigned integer
      * @return  false: requested peripheral instance index does not exist

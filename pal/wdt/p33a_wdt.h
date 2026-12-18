@@ -17,7 +17,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-wdt-templates
+ * @ingroup p33a-tdal-wdt-templates
  * @brief   Default RESET configuration of WDT module 
  *
  * @details
@@ -42,7 +42,7 @@ static const WDT_t wdtModuleConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-wdt-methods
+ * @ingroup p33a-tdal-wdt-methods
  * @brief   Reads the current configuration from the WDT module base registers
  * @return  Generic WDT module Special Function Register set of type WDT_t
  * 
@@ -64,7 +64,7 @@ static inline WDT_t p33_WdtModule_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-wdt-methods
+ * @ingroup p33a-tdal-wdt-methods
  * @brief   Writes a user-defined configuration to the WDT module base registers
  * @param   wdtModuleConfig Watchdog Timer module configuration of type WDT_t
  * @return  0 = failure, writing WDT module was not successful
@@ -95,7 +95,7 @@ static inline int p33_WdtModule_SetConfig(volatile WDT_t wdtModuleConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-wdt-methods
+ * @ingroup p33a-tdal-wdt-methods
  * @brief   Enables the WDT module
  * @return  0 = failure, enabling WDT module was not successful
  * @return  1 = success, enabling WDT module was successful
@@ -120,7 +120,7 @@ static inline int p33_WdtModule_Enable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-wdt-methods
+ * @ingroup p33a-tdal-wdt-methods
  * @brief   Disables the WDT module
  * @return  0 = failure, disabling WDT module was not successful
  * @return  1 = success, disabling WDT module was successful

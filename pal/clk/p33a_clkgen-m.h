@@ -12,7 +12,7 @@
 #include "p33a_clkgen-t.h"
 
 /*********************************************************************************
-* @ingroup p33a-pral-clkgen-instance-properties
+* @ingroup p33a-tdal-clkgen-instance-properties
 * @brief   Gets the number of available peripheral instances
 * @details
 *  This variable is used to determine the number of available instances of the
@@ -22,7 +22,7 @@
 static const uint32_t p33_ClkGenInstances = (sizeof(p33_ClkGenInstance_Handles)/sizeof(p33_ClkGenInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-clkgen-methods
+ * @ingroup p33a-tdal-clkgen-methods
  * @brief   Gets pointer to Clock Generator Instance SFR set
  * @param   Parameter pInstance enumerates clock generators in the range from 1 to n. 
  * @return  CLKxGEN_t Pointer to clock generator instance special function register set object 
@@ -37,7 +37,7 @@ static const uint32_t p33_ClkGenInstances = (sizeof(p33_ClkGenInstance_Handles)/
 #define p33_ClkGen_GetHandle(pInstance) (volatile CLKxGEN_t*)p33_ClkGenInstance_Handles[(uint32_t)(pInstance-1)]
 
 /*********************************************************************************
- * @ingroup p33a-pral-clkgen-instance-methods
+ * @ingroup p33a-tdal-clkgen-instance-methods
  * @brief   Checks if the peripheral instance specified by pInstance exists or not
  * @param   pInstance: Index of the peripheral instance of type unsigned integer
  * @return  true:  requested peripheral instance index does exist 

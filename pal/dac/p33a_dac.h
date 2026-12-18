@@ -13,7 +13,7 @@
 #include "./p33a_dac-d.h" // include DAC peripheral register abstraction declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-module-templates
+ * @ingroup p33a-tdal-dac-module-templates
  * @brief   Default RESET configuration of the DAC module base SFRs
  *
  * @details
@@ -32,7 +32,7 @@ static const DAC_t dacModuleConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-module-templates
+ * @ingroup p33a-tdal-dac-module-templates
  * @brief   Default configuration of DAC module running from 500 MHz input clock
  *
  * @details
@@ -56,7 +56,7 @@ static const DAC_t dacModuleConfigDefault =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-instance-templates
+ * @ingroup p33a-tdal-dac-instance-templates
  * @brief   Default RESET configuration of one DAC instance channel SFRs
  *
  * @details
@@ -82,7 +82,7 @@ static const DAC_INSTANCE_t dacInstanceConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-properties
+ * @ingroup p33a-tdal-dac-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -92,7 +92,7 @@ static const DAC_INSTANCE_t dacInstanceConfigClear =
 static const unsigned int p33_DacInstances = (sizeof(p33_DacInstance_Handles)/sizeof(p33_DacInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-module-methods
+ * @ingroup p33a-tdal-dac-module-methods
  * @brief   Read the current configuration from the DAC module base registers
  * @return  0 = failure, reading DAC module was not successful (returns NULL)
  * @return  n = success, reading DAC module was successful (returns 16-bit wide pointer)
@@ -116,7 +116,7 @@ static inline DAC_t p33_DacModule_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-module-methods
+ * @ingroup p33a-tdal-dac-module-methods
  * @brief   Writes a user-defined configuration to the DAC module base registers
  * @param   dacModuleConfig Digital-to-Analog converter module configuration of type DAC_t
  * @return  0 = failure, writing DAC module was not successful
@@ -149,7 +149,7 @@ static inline int p33_DacModule_SetConfig(DAC_t dacModuleConfig)
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-instance-methods
+ * @ingroup p33a-tdal-dac-instance-methods
  * @brief   Enables power to a DAC peripheral instance
  * @param   dacInstance Index of the selected DAC Instance (1=DAC1, 2=DAC2, etc.)
  * @return  0 = failure, turning on power to DAC instance was not successful
@@ -164,7 +164,7 @@ static inline int p33_DacModule_SetConfig(DAC_t dacModuleConfig)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_DacInstance_PowerOn(uint32_t dacInstance)    
@@ -195,7 +195,7 @@ static inline int p33_DacInstance_PowerOn(uint32_t dacInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-instance-methods
+ * @ingroup p33a-tdal-dac-instance-methods
  * @brief   Disables power to a DAC peripheral instance
  * @param   dacInstance Index of the selected DAC Instance (1=DAC1, 2=DAC2, etc.)
  * @return  0 = failure, turning off power to DAC instance was not successful
@@ -210,7 +210,7 @@ static inline int p33_DacInstance_PowerOn(uint32_t dacInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_DacInstance_PowerOff(uint32_t dacInstance)
@@ -241,7 +241,7 @@ static inline int p33_DacInstance_PowerOff(uint32_t dacInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-methods
+ * @ingroup p33a-tdal-dac-methods
  * @brief   Enables the DAC peripheral instance
  * @param   dacInstance Index of the analog comparator/DAC peripheral instance of type unsigned integer
  * @return  0 = failure, writing to DAC instance registers was not successful
@@ -272,7 +272,7 @@ static inline int p33_DacInstance_Enable(uint32_t dacInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-methods
+ * @ingroup p33a-tdal-dac-methods
  * @brief   Disables the DAC peripheral instance
  * @param   dacInstance Index of the analog comparator/DAC peripheral instance of type unsigned integer
  * @return  0 = failure, writing to DAC instance registers was not successful
@@ -303,7 +303,7 @@ static inline int p33_DacInstance_Disable(uint32_t dacInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-instance-methods
+ * @ingroup p33a-tdal-dac-instance-methods
  * @brief   Read the current configuration from the DAC instance registers
  * @param   dacInstance  Index of the selected DAC Instance (1=DAC1, 2=DAC2, etc.)
  * @return  DAC instance object of type DAC_INSTANCE_t of the selected DAC instance
@@ -330,7 +330,7 @@ static inline DAC_INSTANCE_t p33_DacInstance_GetConfig(uint32_t dacInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-dac-instance-methods
+ * @ingroup p33a-tdal-dac-instance-methods
  * @brief   Writes a user-defined configuration to the DAC instance registers
  * @param   dacInstance Index of the selected DAC Instance (1=DAC1, 2=DAC2, etc.)
  * @param   dacConfig DAC instance object of type DAC_INSTANCE_t of the selected DAC instance

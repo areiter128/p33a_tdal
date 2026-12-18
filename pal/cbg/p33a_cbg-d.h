@@ -64,7 +64,7 @@
 // GENERIC CBG MODULE SPECIAL FUNCTION REGISTER SET
 #ifndef CBG_s 
 /***********************************************************************************
-     * @addtogroup  p33a-pral-cbg-module-inheritance
+     * @addtogroup  p33a-tdal-cbg-module-inheritance
      * @extends     CBG_s 
      * @{
      */
@@ -82,7 +82,7 @@
    typedef union IBIASCON_u IBIASCON_t;
 
     /***********************************************************************************
-     * @ingroup p33a-pral-cbg-module-properties
+     * @ingroup p33a-tdal-cbg-module-properties
      * @struct  CBG_s
      * @brief   Abstracted set of Special Function Registers of the Current Bias Generator module 
      * @details
@@ -101,7 +101,7 @@
    typedef struct CBG_s CBG_t; // CBG MODULE REGISTER SET
    
     /*********************************************************************************
-     * @ingroup p33a-pral-cbg-module-methods
+     * @ingroup p33a-tdal-cbg-module-methods
      * @brief   Gets pointer to CBG Module SFR set
      * @param   void
      * @return  CBG_t Pointer to CBG module special function register set object 

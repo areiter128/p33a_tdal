@@ -54,7 +54,7 @@
     typedef union PGxCAP_u PGxCAP_t;        ///< PGxCAP: PWM GENERATOR x CAPTURE REGISTER data type
     
     /***********************************************************************************
-     * @ingroup p33a-pral-pwm-instance-properties
+     * @ingroup p33a-tdal-pwm-instance-properties
      * @struct  PWM_INSTANCE_s
      * @brief   Abstracted set of Special Function Registers of the PWM peripheral module base registers
      * @details

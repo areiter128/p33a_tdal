@@ -61,7 +61,7 @@
 #ifndef P33A_I2C_INSTANCE_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-i2c-inheritance
+     * @addtogroup  p33a-tdal-i2c-inheritance
      * @extends     I2C_INSTANCE_s 
      * @{
      */
@@ -230,7 +230,7 @@
     
     /***********************************************************************************
      * @struct  I2C_INSTANCE_s
-     * @ingroup p33a-pral-i2c-properties
+     * @ingroup p33a-tdal-i2c-properties
      * @brief   Abstracted set of Special Function Registers of an Inter-Integrated Circuit (I2C) instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of a 
@@ -262,7 +262,7 @@
     typedef struct I2C_INSTANCE_s I2C_INSTANCE_t; ///< MULTI-PROCESS I2C INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
 
     /*********************************************************************************
-     * @ingroup p33a-pral-i2c-methods
+     * @ingroup p33a-tdal-i2c-methods
      * @param   pInstance: Peripheral instance index of type unsigned integer
      * @return  Pointer to start address if I2C instance special function register set of type I2C_INSTANCE_t 
      * @brief   Gets pointer to start address of I2C instance SFR set
@@ -287,7 +287,7 @@
 	#define p33_i2cInstance_GetHandle(pInstance) (I2C_INSTANCE_t*)p33_i2cInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-i2c-methods
+     * @ingroup p33a-tdal-i2c-methods
      * @param   pInstance: Peripheral instance index of type unsigned integer
      * @return  Result of I2C peripheral instance if valid or not
      * @brief   Gets the validity of the I2C peripheral instance

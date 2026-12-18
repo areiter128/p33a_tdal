@@ -43,14 +43,14 @@
 #if defined (__P33AKMC1__)
 
 /*********************************************************************************
- * @ingroup p33a-pral-pps-constants-constants
+ * @ingroup p33a-tdal-pps-constants-constants
  * @brief   Start index of RP device pins
  **********************************************************************************/
 #define RP_PINNO_MIN		1U ///< Start index of remappable device pins (RPx)
 
 
 /*********************************************************************************
- * @addtogroup p33a-pral-pps-constants-input
+ * @addtogroup p33a-tdal-pps-constants-input
  * @{
  * @details
  *  Peripheral Pin Select Input Sources specify the peripheral function
@@ -171,10 +171,10 @@
 #define PPSI_U2DCD      (uint8_t*)&RPINR21+1  ///< UART2 Data Carrier Detect
 #define PPSI_U3DCD      (uint8_t*)&RPINR21+2  ///< UART3 Data Carrier Detect
 
-/** @} */ // end of p33a-pral-pps-constants-inreg
+/** @} */ // end of p33a-tdal-pps-constants-inreg
 
 /*********************************************************************************
- * @addtogroup p33a-pral-pps-constants-output
+ * @addtogroup p33a-tdal-pps-constants-output
  * @{
  * @details
  * Peripheral Pin Select Output Sources specify the peripheral 
@@ -281,7 +281,7 @@
 #define PPSO_U3DTRn     (uint8_t) 69U       ///< RPn tied to UART3 Data Terminal Ready Output
 
 /*********************************************************************************
- * @ingroup p33a-pral-pps-constants-constants
+ * @ingroup p33a-tdal-pps-constants-constants
  * @brief   Virtual RP device pins (internally routed only)
  **********************************************************************************/
 
@@ -315,19 +315,19 @@
 #define RPV14          (uint8_t) 192U      ///< Vitual RPn tied to virtual RPV14
 #define RPV15          (uint8_t) 193U      ///< Vitual RPn tied to virtual RPV15
 
-/** @} */ // end of p33a-pral-pps-constants-outreg
+/** @} */ // end of p33a-tdal-pps-constants-outreg
 
 #elif defined (__P33AKMX25__)
 
 /*********************************************************************************
- * @ingroup p33a-pral-pps-constants-constants
+ * @ingroup p33a-tdal-pps-constants-constants
  * @brief   Start index of RP device pins
  **********************************************************************************/
 #define RP_PINNO_MIN		1U ///< Start index of remappable device pins (RPx)
 
 
 /*********************************************************************************
- * @addtogroup p33a-pral-pps-constants-input
+ * @addtogroup p33a-tdal-pps-constants-input
  * @{
  * @details
  *  Peripheral Pin Select Input Sources specify the peripheral function
@@ -510,10 +510,10 @@
 #define PPSI_PCI21      (uint8_t*)&RPINR27+1  ///< PWM Input 21 
 #define PPSI_PCI22      (uint8_t*)&RPINR27+2  ///< PWM Input 22 
 
-/** @} */ // end of p33a-pral-pps-constants-inreg
+/** @} */ // end of p33a-tdal-pps-constants-inreg
 
 /*********************************************************************************
- * @addtogroup p33a-pral-pps-constants-output
+ * @addtogroup p33a-tdal-pps-constants-output
  * @{
  * @details
  * Peripheral Pin Select Output Sources specify the peripheral 
@@ -670,7 +670,7 @@
 #define PPSO_APEVTB     (uint8_t) 97U      ///< RPn tied to APWM Event B
 
 /*********************************************************************************
- * @ingroup p33a-pral-pps-constants-constants
+ * @ingroup p33a-tdal-pps-constants-constants
  * @brief   Virtual RP device pins (internally routed only)
  **********************************************************************************/
 
@@ -731,7 +731,7 @@
 #define RPV14          (uint8_t) 180U      ///< Vitual RPn tied to virtual RPV14
 #define RPV15          (uint8_t) 181U      ///< Vitual RPn tied to virtual RPV15
 
-/** @} */ // end of p33a-pral-pps-constants-outreg
+/** @} */ // end of p33a-tdal-pps-constants-outreg
 #else
   #pragma message "-- error: selected device not supported by peripheral pin select register abstraction module"
 #endif

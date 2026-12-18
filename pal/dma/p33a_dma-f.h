@@ -258,7 +258,7 @@
 #define DMATRG_SPI_OFFSET   DMATRG_SPI1RX
 
 #else
-#pragma message "-- error: selected device not supported by ADC module peripheral register abstraction layer libraries"
+#pragma message "-- error: selected device not supported by ADC module target device abstraction layer libraries"
 #endif
 
 #endif /* End of P33A_DMA_SFR_FLAGS_H */

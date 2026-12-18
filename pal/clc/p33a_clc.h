@@ -17,7 +17,7 @@
  ***********************************************************************************************/
 
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-templates
+ * @ingroup p33a-tdal-clc-instance-templates
  * @brief   Default RESET configuration of one CLC instance SFRs
  *
  * @details
@@ -40,7 +40,7 @@ static const CLC_INSTANCE_t clcInstanceConfigClear =
 /* ============================================================================== */
 
 /**********************************************************************************
- * @ingroup p33a-pral-clc-instance-properties
+ * @ingroup p33a-tdal-clc-instance-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -51,7 +51,7 @@ static const CLC_INSTANCE_t clcInstanceConfigClear =
 static const uint32_t p33_ClcInstances = (sizeof(p33_ClcInstance_Handles)/sizeof(p33_ClcInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-methods
+ * @ingroup p33a-tdal-clc-instance-methods
  * @brief   Enables power to a CLC peripheral instance
  * @return  0 = failure, turning on power to CLC module was not successful
  * @return  1 = success, turning on power to CLC module was successful
@@ -65,7 +65,7 @@ static const uint32_t p33_ClcInstances = (sizeof(p33_ClcInstance_Handles)/sizeof
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)    
@@ -111,7 +111,7 @@ static inline int p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-methods
+ * @ingroup p33a-tdal-clc-instance-methods
  * @brief   Disables power to a CLC peripheral instance
  * @return  0 = failure, turning off power to CLC module was not successful
  * @return  1 = success, turning off power to CLC module was successful
@@ -125,7 +125,7 @@ static inline int p33_ClcInstance_PowerOn(volatile uint32_t clcInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_ClcInstance_PowerOff(volatile uint32_t clcInstance)    
@@ -171,7 +171,7 @@ static inline int p33_ClcInstance_PowerOff(volatile uint32_t clcInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-methods
+ * @ingroup p33a-tdal-clc-instance-methods
  * @brief   Read the current configuration from the CLC module registers
  * @param   clcInstance Instance of the CLC (e.g. 1 = CLC1, 2=CLC2, etc.) of type unsigned integer
  * @return  Generic CLC Special Function Register set of type struct CLC_INSTANCE_t
@@ -200,7 +200,7 @@ static inline CLC_INSTANCE_t p33_ClcInstance_GetConfig(volatile uint32_t clcInst
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-methods
+ * @ingroup p33a-tdal-clc-instance-methods
  * @brief   Writes a user-defined configuration to the CLC module registers
  * @param   clcInstance Instance of the CLC port of type unsigned integer (e.g. 1=CLC1, 2=CLC2, etc.)
  * @param   clcConfig   Generic CLC Special Function Register set of type CLC_INSTANCE_t
@@ -233,7 +233,7 @@ static inline int p33_ClcInstance_SetConfig(volatile uint32_t clcInstance, volat
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-methods
+ * @ingroup p33a-tdal-clc-instance-methods
  * @brief   Enables a given CLC instance
  * @param   clcInstance  Pointer to CLC peripheral instance register set of type CLC_INSTANCE_t
  * @return  0 = failure, enabling CLC was not successful
@@ -264,7 +264,7 @@ static inline int p33_ClcInstance_Enable(volatile uint32_t clcInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-clc-instance-methods
+ * @ingroup p33a-tdal-clc-instance-methods
  * @brief   Disables a given CLC instance
  * @param   clcInstance  Pointer to CLC peripheral instance register set of type CLC_INSTANCE_t
  * @return  0 = failure, disabling CLC was not successful

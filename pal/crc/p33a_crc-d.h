@@ -46,7 +46,7 @@
 #ifndef CRC_s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-crc-inheritance
+     * @addtogroup  p33a-tdal-crc-inheritance
      * @extends     CRC_s 
      * @{
      */
@@ -92,7 +92,7 @@
 
 /***********************************************************************************
  * @struct  CRC_s
- * @ingroup p33a-pral-crc-properties
+ * @ingroup p33a-tdal-crc-properties
  * @brief   Abstracted set of Special Function Registers of the Cyclic Redundancy Check module 
  * @details
  *  This structure defines an abstracted set of Special Function Registers of 
@@ -120,7 +120,7 @@
 #define CRC16_CCITT_SEED_VALUE      ((uint16_t)0x0000) // non-direct of 0x0000       
 
 /***********************************************************************************
- * @ingroup p33a-pral-crc-constants
+ * @ingroup p33a-tdal-crc-constants
  * @extends CRC_s 
  * @brief   Provides a set of 8-bit wide standard CRC8 polynomials
  ***********************************************************************************/
@@ -139,7 +139,7 @@ enum CRC8_POLYNOMIAL_e {
 }; 
 
 /***********************************************************************************
- * @ingroup p33a-pral-crc-constants
+ * @ingroup p33a-tdal-crc-constants
  * @extends CRC_s 
  * @brief   Provides a set of 16-bit wide standard CRC16 polynomials
  ***********************************************************************************/
@@ -164,7 +164,7 @@ typedef enum CRC8_POLYNOMIAL_e CRC8_POLYNOMIAL_t;
 typedef enum CRC16_POLYNOMIAL_e CRC16_POLYNOMIAL_t;  
 
 /*********************************************************************************
- * @ingroup p33a-pral-crc-methods
+ * @ingroup p33a-tdal-crc-methods
  * @brief   Gets pointer to CRC Module SFR set
  * @return  struct CRC_s Pointer to CRC module special function register set object 
  *  

@@ -19,7 +19,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-uref-templates
+ * @ingroup p33a-tdal-uref-templates
  * @brief   Default RESET configuration of UREF module 
  *
  * @details
@@ -44,7 +44,7 @@ static const UREF_t urefModuleConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-uref-methods
+ * @ingroup p33a-tdal-uref-methods
  * @brief   Reads the current configuration from the UREF module base registers
  * @return  Generic UREF module Special Function Register set of type UREF_t
  * 
@@ -66,7 +66,7 @@ static inline UREF_t p33_UrefModule_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-uref-methods
+ * @ingroup p33a-tdal-uref-methods
  * @brief   Writes a user-defined configuration to the UREF module base registers
  * @param   urefModuleConfig UREF Reference Output module configuration of type UREF_t
  * @return  0 = failure, writing UREF module was not successful
@@ -97,7 +97,7 @@ static inline int p33_UrefModule_SetConfig(volatile UREF_t urefModuleConfig)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-uref-methods
+ * @ingroup p33a-tdal-uref-methods
  * @brief   Enables the UREF module
  * @return  0 = failure, enabling UREF module was not successful
  * @return  1 = success, enabling UREF module was successful
@@ -122,7 +122,7 @@ static inline int p33_UrefModule_Enable(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-uref-methods
+ * @ingroup p33a-tdal-uref-methods
  * @brief   Disables the UREF module
  * @return  0 = failure, disabling UREF module was not successful
  * @return  1 = success, disabling UREF module was successful

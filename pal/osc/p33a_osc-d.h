@@ -38,7 +38,7 @@
 #ifndef OSC_s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-osc-inheritance
+     * @addtogroup  p33a-tdal-osc-inheritance
      * @extends     OSC_s 
      * @{
      */
@@ -93,7 +93,7 @@
 
     /***********************************************************************************
      * @struct  OSC_s
-     * @ingroup p33a-pral-osc-properties
+     * @ingroup p33a-tdal-osc-properties
      * @brief   Abstracted set of Special Function Registers of the Oscillator module
      * @details
      *  This structure defines an abstracted set of Special Function Registers of  
@@ -114,7 +114,7 @@
     typedef struct OSC_s OSC_t; ///< Main Oscillator Module Register Set data type
     
     /*********************************************************************************
-     * @ingroup p33a-pral-osc-methods
+     * @ingroup p33a-tdal-osc-methods
      * @brief   Gets pointer to Oscillator Module SFR set
      * @return  OSC_t Pointer to Oscillator module special function register set object 
      *  

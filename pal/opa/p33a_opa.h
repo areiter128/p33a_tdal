@@ -16,7 +16,7 @@
 #include "p33a_opa-d.h" // include op-amp peripheral abstraction driver header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-instance-templates
+ * @ingroup p33a-tdal-opa-instance-templates
  * @brief   Default configuration of the op-amp instance configuration bits
  *
  * @details
@@ -45,7 +45,7 @@ static const OPA_INSTANCE_t opaInstanceDefault =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-module-methods
+ * @ingroup p33a-tdal-opa-module-methods
  * @brief   Enables power to the Operational Amplifier peripheral module
  * @return  0 = failure, turning on power to Op-Amp module was not successful
  * @return  1 = success, turning on power to Op-Amp module was successful
@@ -59,7 +59,7 @@ static const OPA_INSTANCE_t opaInstanceDefault =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Opa_PowerOn(void)
@@ -74,7 +74,7 @@ static inline int p33_Opa_PowerOn(void)
 #elif defined (__P33AKMX25__)
     _OPAMD = 1; // Turn off power to all operational amplifier peripheral instances
 #else
-    #pragma message "-- error: selected device not supported by OPA module peripheral register abstraction layer libraries"
+    #pragma message "-- error: selected device not supported by OPA module target device abstraction layer libraries"
 #endif
     #ifdef PMDCON
     _PMDLOCK = 0; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
@@ -84,7 +84,7 @@ static inline int p33_Opa_PowerOn(void)
 } 
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-module-methods
+ * @ingroup p33a-tdal-opa-module-methods
  * @brief   Disables power to the Operational Amplifier peripheral module
  * @return  0 = failure, turning off power to Op-Amp module was not successful
  * @return  1 = success, turning off power to Op-Amp module was successful
@@ -97,7 +97,7 @@ static inline int p33_Opa_PowerOn(void)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_Opa_PowerOff(void)
@@ -112,7 +112,7 @@ static inline int p33_Opa_PowerOff(void)
 #elif defined (__P33AKMX25__)
     _OPAMD = 1; // Turn off power to all operational amplifier peripheral instances
 #else
-    #pragma message "-- error: selected device not supported by OPA module peripheral register abstraction layer libraries"
+    #pragma message "-- error: selected device not supported by OPA module target device abstraction layer libraries"
 #endif
     #ifdef PMDCON
     _PMDLOCK = 0; // Peripheral Module Disable-bits (1=can be set, 0=cannot be set) in software
@@ -122,7 +122,7 @@ static inline int p33_Opa_PowerOff(void)
 } 
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-instance-methods
+ * @ingroup p33a-tdal-opa-instance-methods
  * @brief   Gets the current configuration from the op-amp instance register bits
  * @param   opaInstance Instance of the op-amp module of type unsigned integer
  * @return  OPA_INSTANCE_t
@@ -151,7 +151,7 @@ static inline OPA_INSTANCE_t p33_OpaInstance_GetConfig(uint32_t opaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-instance-methods
+ * @ingroup p33a-tdal-opa-instance-methods
  * @brief   Sets the current configuration from the op-amp instance register bits
  * @param   opaInstance Instance of the op-amp module of type unsigned integer
  * @return  OPA_INSTANCE_t
@@ -178,7 +178,7 @@ static inline int p33_OpaInstance_SetConfig(uint32_t opaInstance, OPA_INSTANCE_t
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-instance-methods
+ * @ingroup p33a-tdal-opa-instance-methods
  * @brief   Enables a given op-amp instance 
  * @param   pgInstance Instance of the op-amp instance of type unsigned integer (e.g. 1=OA1, 2=OA2, etc.)
  * @return  0 = failure, enabling PWM generator was not successful
@@ -207,7 +207,7 @@ static inline int p33_OpaInstance_Enable(uint32_t opaInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-opa-instance-methods
+ * @ingroup p33a-tdal-opa-instance-methods
  * @brief   Disables a given op-amp instance 
  * @param   pgInstance Instance of the op-amp instance of type unsigned integer (e.g. 1=OA1, 2=OA2, etc.)
  * @return  0 = failure, enabling PWM generator was not successful

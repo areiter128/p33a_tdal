@@ -14,7 +14,7 @@
 #include "p33a_pwm-f.h"
 
 /***********************************************************************************
- * @ingroup p33a-pral-pwm-instance-constants
+ * @ingroup p33a-tdal-pwm-instance-constants
  * @brief   Enumeration of PWM Generator Programmable Control Input Sources (PGxyPCIL.PSS)
  ***********************************************************************************/
 enum PGxPCI_SOURCES_e {
@@ -55,7 +55,7 @@ enum PGxPCI_SOURCES_e {
 typedef enum PGxPCI_SOURCES_e PGxPCI_SOURCES_t;
 
 /***********************************************************************************
- * @ingroup p33a-pral-pwm-instance-constants
+ * @ingroup p33a-tdal-pwm-instance-constants
  * @brief   Enumeration of PWM Generator Programmable Control Input Sources (PGxyPCIL.PSS)
  ***********************************************************************************/
 enum PWMPCIMUX_SELECT_e {

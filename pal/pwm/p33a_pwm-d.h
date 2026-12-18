@@ -45,7 +45,7 @@
 #ifndef PWM_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-pwm-module-inheritance
+     * @addtogroup p33a-tdal-pwm-module-inheritance
      * @extends PWM_s 
      * @{
      */
@@ -144,7 +144,7 @@
     typedef union PWMEVTy_u PWMEVTy_t;      ///< PWMEVTy: PWM EVENT OUTPUT CONTROL REGISTER y
 
     /***********************************************************************************
-     * @ingroup p33a-pral-pwm-module-properties
+     * @ingroup p33a-tdal-pwm-module-properties
      * @struct  PWM_s
      * @typedef PWM_t
      * @brief   Abstracted set of Special Function Registers of the PWM peripheral module base registers
@@ -190,7 +190,7 @@
 #ifndef PG_s
 
     /***********************************************************************************
-     * @addtogroup p33a-pral-pwm-instance-inheritance
+     * @addtogroup p33a-tdal-pwm-instance-inheritance
      * @extends PWM_s 
      * @{
      */

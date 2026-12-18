@@ -87,7 +87,7 @@ static volatile uint32_t* p33_OpaInstance_Handles[0];
 #ifndef OPA_INSTANCE_s
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-opa-module-inheritance
+     * @addtogroup  p33a-tdal-opa-module-inheritance
      * @extends     OPA_s 
      * @{
      */
@@ -114,7 +114,7 @@ static volatile uint32_t* p33_OpaInstance_Handles[0];
 
     /***********************************************************************************
      * @struct  OPA_INSTANCE_s
-     * @ingroup p33a-pral-opa-instance-properties
+     * @ingroup p33a-tdal-opa-instance-properties
      * @brief   Abstracted set of Special Function Registers of the Op-Amp instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of  
@@ -130,7 +130,7 @@ static volatile uint32_t* p33_OpaInstance_Handles[0];
 	typedef struct OPA_INSTANCE_s OPA_INSTANCE_t; ///< OP-AMP INSTANCE REGISTER SET
 
     /*********************************************************************************
-    * @ingroup p33a-pral-opa-instance-properties
+    * @ingroup p33a-tdal-opa-instance-properties
     * @brief   Gets the number of available peripheral instances
     * @details
     *  This variable is used to determine the number of available instances of the
@@ -140,7 +140,7 @@ static volatile uint32_t* p33_OpaInstance_Handles[0];
     static const uint32_t p33_OpaInstances = (sizeof(p33_OpaInstance_Handles)/sizeof(p33_OpaInstance_Handles[0]));
 
     /*********************************************************************************
-     * @ingroup p33a-pral-opa-instance-methods
+     * @ingroup p33a-tdal-opa-instance-methods
      * @brief   Gets a pointer to the start address of an operational amplifier SFR block
      * @param   pInstance: Instance of the OPA generator of type unsigned integer (e.g. 1=OA1, 2=OA2, etc.)
      * @return  Pointer address to operational amplifier instance of type OPA_INSTANCE_t specified by parameter pInstance
@@ -165,7 +165,7 @@ static volatile uint32_t* p33_OpaInstance_Handles[0];
     #define p33_OpaInstance_GetHandle(pInstance) (volatile OPA_INSTANCE_t*)p33_OpaInstance_Handles[(pInstance-1)]
 
     /*********************************************************************************
-     * @ingroup p33a-pral-opa-instance-methods
+     * @ingroup p33a-tdal-opa-instance-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist 

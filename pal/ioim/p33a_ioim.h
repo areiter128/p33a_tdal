@@ -13,7 +13,7 @@
 #include "./p33a_ioim-d.h" // include IOIM peripheral register abstraction declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-module-templates
+ * @ingroup p33a-tdal-ioim-module-templates
  * @brief   Default RESET configuration of the IOIM module base SFRs
  *
  * @details
@@ -36,7 +36,7 @@ static const IOIM_INSTANCE_t ioimInstanceConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-properties
+ * @ingroup p33a-tdal-ioim-properties
  * @brief   Gets the number of available peripheral instances
  * @details
  *  This variable is used to determine the number of available instances of the
@@ -46,7 +46,7 @@ static const IOIM_INSTANCE_t ioimInstanceConfigClear =
 static const unsigned int p33_IoimInstances = (sizeof(p33_IoimInstance_Handles)/sizeof(p33_IoimInstance_Handles[0]));
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-methods
+ * @ingroup p33a-tdal-ioim-methods
  * @brief   Getting the contents of all IOIM ports registers to the desired IOIM instance
  * @param   ioimInstance: instance of the IOIM port (e.g. 1=IOIM1, 2=IOIM2, etc.) of type unsigned integer
  * @return  Generic IOIM port Special Function Register set of type IOIM_INSTANCE_t
@@ -75,7 +75,7 @@ static inline IOIM_INSTANCE_t p33_IoimInstance_GetConfig(uint32_t ioimInstance)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-ioim-methods
+ * @ingroup p33a-tdal-ioim-methods
  * @brief   Writes a user-defined configuration to the IOIM module base registers
  * @param   ioimConfig: IOIM module special function register data object of type IOIM_INSTANCE_t
  *          ioimInstance: instance of the IOIM port (e.g. 1=IOIM1, 2=IOIM2, etc.) of type unsigned integer
@@ -120,7 +120,7 @@ static inline int p33_IoimInstance_SetConfig(uint32_t ioimInstance, IOIM_INSTANC
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-instance-methods
+ * @ingroup p33a-tdal-ioim-instance-methods
  * @brief   Enables power to an IOIM peripheral instance
  * @param   ioimInstance: index of the selected IOIM instance (1=IOIM1, 2=IOIM2, etc.)
  * @return  0 = failure, turning on power to IOIM instance was not successful
@@ -136,7 +136,7 @@ static inline int p33_IoimInstance_SetConfig(uint32_t ioimInstance, IOIM_INSTANC
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_IoimInstance_PowerOn(uint32_t ioimInstance)
@@ -176,7 +176,7 @@ static inline int p33_IoimInstance_PowerOn(uint32_t ioimInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-instance-methods
+ * @ingroup p33a-tdal-ioim-instance-methods
  * @brief   Disables power to an IOIM peripheral instance
  * @param   ioimInstance: index of the selected IOIM instance (1=IOIM1, 2=IOIM2, etc.)
  * @return  0 = failure, turning off power to IOIM instance was not successful
@@ -192,7 +192,7 @@ static inline int p33_IoimInstance_PowerOn(uint32_t ioimInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_IoimInstance_PowerOff(uint32_t ioimInstance)
@@ -232,7 +232,7 @@ static inline int p33_IoimInstance_PowerOff(uint32_t ioimInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-methods
+ * @ingroup p33a-tdal-ioim-methods
  * @brief   Enables the IOIM peripheral instance
  * @param   ioimInstance: index of the IOIM peripheral instance of type unsigned integer
  * @return  0 = failure, writing to IOIM instance registers was not successful
@@ -262,7 +262,7 @@ static inline  int p33_IoimInstance_Enable(uint32_t ioimInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-ioim-methods
+ * @ingroup p33a-tdal-ioim-methods
  * @brief   Disables the IOIM peripheral instance
  * @param   ioimInstance: index of the IOIM peripheral instance of type unsigned integer
  * @return  0 = failure, writing to IOIM instance registers was not successful

@@ -69,7 +69,7 @@
 // GENERIC UREF MODULE SPECIAL FUNCTION REGISTER SET
 #ifndef UREF_s 
 /***********************************************************************************
-     * @addtogroup  p33a-pral-uref-module-inheritance
+     * @addtogroup  p33a-tdal-uref-module-inheritance
      * @extends     UREF_s 
      * @{
      */
@@ -87,7 +87,7 @@
    typedef union UREFCON_u UREFCON_t;
    
    /***********************************************************************************
-     * @ingroup p33a-pral-uref-module-properties
+     * @ingroup p33a-tdal-uref-module-properties
      * @struct  UREF_s
      * @brief   Abstracted set of Special Function Registers of the UREF Reference Output module 
      * @details
@@ -106,7 +106,7 @@
    typedef struct UREF_s UREF_t; // UREF MODULE REGISTER SET
    
    /*********************************************************************************
-     * @ingroup p33a-pral-uref-module-methods
+     * @ingroup p33a-tdal-uref-module-methods
      * @brief   Gets pointer to UREF Module SFR set
      * @param   void
      * @return  UREF_t Pointer to UREF module special function register set object 

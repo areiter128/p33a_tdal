@@ -43,7 +43,7 @@
 #ifndef PMD_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-pmd-inheritance
+     * @addtogroup  p33a-tdal-pmd-inheritance
      * @extends     PMD_s 
      * @{
      */
@@ -170,7 +170,7 @@
     
     /***********************************************************************************
      * @struct  PMD_s
-     * @ingroup p33a-pral-pmd-properties
+     * @ingroup p33a-tdal-pmd-properties
      * @brief   Abstracted set of Peripheral Module Disable Special Function Registers 
      * @details
      *   This structure defines an abstracted set of Special Function Registers of the 
@@ -219,7 +219,7 @@
     typedef struct PMD_s PMD_t;  ///< Peripheral Module Disable module Special Function Register set data type
 
     /*********************************************************************************
-     * @ingroup p33a-pral-pmd-methods
+     * @ingroup p33a-tdal-pmd-methods
      * @brief   Gets pointer to Peripheral Module Disable SFR set
      * @return  Pointer to Peripheral Module Disable special function register data object of type PMD_INSTANCE_t
      *  

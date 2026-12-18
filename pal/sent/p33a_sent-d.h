@@ -95,7 +95,7 @@
 #ifndef SENT_INSTANCE_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-sent-inheritance
+     * @addtogroup  p33a-tdal-sent-inheritance
      * @extends     SENT_INSTANCE_s 
      * @{
      */
@@ -159,7 +159,7 @@
     
     /***********************************************************************************
      * @struct  SENT_INSTANCE_s
-     * @ingroup p33a-pral-sent-properties
+     * @ingroup p33a-tdal-sent-properties
      * @brief   Abstracted set of Special Function Registers of a Single-Edge Nibble Transmission (SENT) instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of a 
@@ -186,7 +186,7 @@
     typedef struct SENT_INSTANCE_s SENT_INSTANCE_t; ///< MULTI-PROCESS SENT INSTANCE SPECIAL FUNCTION REGISTER SET DATA TYPE
     
     /*********************************************************************************
-    * @ingroup p33a-pral-sent-properties
+    * @ingroup p33a-tdal-sent-properties
     * @brief   Gets the number of available peripheral instances
     * @details
     *  This variable is used to determine the number of available instances of the
@@ -196,7 +196,7 @@
     static const uint32_t p33_SentInstances = (sizeof(p33_SentInstance_Handles)/sizeof(p33_SentInstance_Handles[0]));
 
     /*********************************************************************************
-     * @ingroup p33a-pral-sent-methods
+     * @ingroup p33a-tdal-sent-methods
      * @brief   Gets pointer to start address of SENT instance SFR set
      * @param   pInstance: Peripheral instance index of type unsigned integer
      * @return  Pointer address to SENT instance of type SENT_INSTANCE_t specified by parameter pInstance
@@ -221,7 +221,7 @@
 	#define p33_SentInstance_GetHandle(pInstance)  (SENT_INSTANCE_t*)p33_SentInstance_Handles[(pInstance-1)]
 	
     /*********************************************************************************
-     * @ingroup p33a-pral-sent-methods
+     * @ingroup p33a-tdal-sent-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  requested peripheral instance index does exist

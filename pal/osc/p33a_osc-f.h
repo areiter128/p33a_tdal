@@ -38,7 +38,7 @@
 #ifndef OSC_s
 
 /***********************************************************************************
- * @ingroup p33a-pral-osc-properties
+ * @ingroup p33a-tdal-osc-properties
  * @enum    FRCPWR_e
  * @brief   Enumeration of RC oscillator power mode types
  **********************************************************************************/
@@ -49,7 +49,7 @@ enum FRCPWR_e {
 typedef enum FRCPWR_e FRCPWR_t; // FRC Power Modes Types
 
 /***********************************************************************************
- * @ingroup p33a-pral-osc-properties
+ * @ingroup p33a-tdal-osc-properties
  * @enum    POSCIOFNC_e
  * @brief   Enumeration Primary CLKO Enable Configuration
  **********************************************************************************/
@@ -60,7 +60,7 @@ enum POSCIOFNC_e {
 typedef enum POSCIOFNC_e POSCIOFNC_t; // Primary CLKO Enable Configuration Types
 
 /***********************************************************************************
- * @ingroup p33a-pral-osc-properties
+ * @ingroup p33a-tdal-osc-properties
  * @enum    KICKSTART_e
  * @brief   Enumeration Kick-Starter Programmability for Primary Oscillator
  **********************************************************************************/
@@ -71,7 +71,7 @@ enum KICKSTART_e {
 typedef enum KICKSTART_e KICKSTART_t; // Kick-Starter Programmability for Primary Oscillator Types
 
 /***********************************************************************************
- * @ingroup p33a-pral-osc-properties
+ * @ingroup p33a-tdal-osc-properties
  * @enum    GAIN_e
  * @brief   Enumeration Kick-Starter Programmability for Primary Oscillator
  **********************************************************************************/

@@ -16,7 +16,7 @@
  * ****************************************************************************** */
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-templates
+ * @ingroup p33a-tdal-spi-templates
  * @brief   Default RESET configuration of one SPI instance SFRs
  *
  * @details
@@ -39,7 +39,7 @@ static const SPI_INSTANCE_t spiInstanceConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-templates
+ * @ingroup p33a-tdal-spi-templates
  * @brief   Host enhanced buffer mode configuration of one SPI instance SFRs
  *
  * @details
@@ -59,7 +59,7 @@ static const SPI_INSTANCE_t spiConfigHostEnhancedBuffer =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-templates
+ * @ingroup p33a-tdal-spi-templates
  * @brief   Client standard mode configuration of one SPI instance SFRs
  *
  * @details
@@ -83,7 +83,7 @@ static const SPI_INSTANCE_t spiConfigClientStandardBuffer =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-methods
+ * @ingroup p33a-tdal-spi-methods
  * @brief   Enables power to an SPI peripheral instance
  * @return  0 = failure, powering on SPI peripheral instance was not successful
  * @return  1 = success, powering on SPI peripheral instance was successful
@@ -97,7 +97,7 @@ static const SPI_INSTANCE_t spiConfigClientStandardBuffer =
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  *********************************************************************************/
 static inline int p33_SpiInstance_PowerOn(uint32_t spiInstance)    
@@ -143,7 +143,7 @@ static inline int p33_SpiInstance_PowerOn(uint32_t spiInstance)
 }
     
 /*********************************************************************************
- * @ingroup p33a-pral-spi-methods
+ * @ingroup p33a-tdal-spi-methods
  * @brief   Disables power to an SPI peripheral instance
  * @param   spiInstance - Instance of the SPI module of type unsigned integer (e.g. 1=SPI1, 2=SPI2, etc.) 
  * @return  0 = failure, powering off SPI peripheral module was not successful
@@ -157,7 +157,7 @@ static inline int p33_SpiInstance_PowerOn(uint32_t spiInstance)
  *  When power to the peripheral is turned off, all registers get inaccessible
  *  and all read or write operations will fail.
  *
- * @see @ref p33a-pral-pmd
+ * @see @ref p33a-tdal-pmd
  * 
  *********************************************************************************/   
 static inline int p33_SpiInstance_PowerOff(uint32_t spiInstance)    
@@ -203,7 +203,7 @@ static inline int p33_SpiInstance_PowerOff(uint32_t spiInstance)
 }    
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-methods
+ * @ingroup p33a-tdal-spi-methods
  * @brief   Enables a given SPI peripheral instance
  * @param   spiInstance - Instance of the SPI module of type unsigned integer (e.g. 1=SPI1, 2=SPI2, etc.)
  * @return  0 = failure, enabling SPI module was not successful
@@ -228,7 +228,7 @@ static inline int p33_SpiInstance_Enable(uint32_t spiInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-methods
+ * @ingroup p33a-tdal-spi-methods
  * @brief   Disables a given SPI peripheral instance
  * @param   spiInstance - Instance of the SPI module of type unsigned integer (e.g. 1=SPI1, 2=SPI2, etc.)
  * @return  0 = failure, disabling SPI module was not successful
@@ -262,7 +262,7 @@ static inline int p33_SpiInstance_Disable(uint32_t spiInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-methods
+ * @ingroup p33a-tdal-spi-methods
  * @brief   Getting the contents of all SPI ports registers to the desired SPI instance
  * @param   spiInstance - Instance of the SPI port (e.g. 1 = SPI1, 2=SPI2, etc.) of type unsigned integer
  * @return  Generic SPI port Special Function Register set of type struct SPI_INSTANCE_t
@@ -294,7 +294,7 @@ static inline SPI_INSTANCE_t p33_SpiInstance_GetConfig(uint32_t spiInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-spi-methods
+ * @ingroup p33a-tdal-spi-methods
  * @brief   Writes a user-defined configuration to the SPI module registers
  * @param   spiInstance - Instance of the SPI module of type unsigned integer (e.g. 1=SPI1, 2=SPI2, etc.)
  * @param   spiConfig - Generic SPI module Special Function Register set of type SPI_INSTANCE_t

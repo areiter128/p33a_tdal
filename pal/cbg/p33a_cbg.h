@@ -17,7 +17,7 @@
  * ********************************************************************************************* */
 
 /*********************************************************************************
- * @ingroup p33a-pral-cbg-templates
+ * @ingroup p33a-tdal-cbg-templates
  * @brief   Default RESET configuration of CBG module 
  *
  * @details
@@ -42,7 +42,7 @@ static const CBG_t cbgModuleConfigClear =
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-cbg-methods
+ * @ingroup p33a-tdal-cbg-methods
  * @brief   Reads the current configuration from the CBG module base registers
  * @return  Generic CBG module Special Function Register set of type CBG_t
  * 
@@ -64,7 +64,7 @@ static inline CBG_t p33_CbgModule_GetConfig(void)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-cbg-methods
+ * @ingroup p33a-tdal-cbg-methods
  * @brief   Writes a user-defined configuration to the CBG module base registers
  * @param   cbgModuleConfig Current Bias Generator module configuration of type CBG_t
  * @return  0 = failure, writing CBG module was not successful

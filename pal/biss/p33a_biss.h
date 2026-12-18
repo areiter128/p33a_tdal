@@ -13,7 +13,7 @@
 #include "./p33a_biss-d.h" // include DAC peripheral register abstraction declarations header file
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-module-templates
+ * @ingroup p33a-tdal-biss-module-templates
  * @brief   Default RESET configuration of the BiSS module base SFRs
  *
  * @details
@@ -37,7 +37,7 @@ static const BISS_INSTANCE_t bissConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-module-templates
+ * @ingroup p33a-tdal-biss-module-templates
  * @brief   Default RESET configuration of the BiSS client instance base SFRs
  *
  * @details
@@ -55,7 +55,7 @@ static const BISSC_INSTANCE_t bissClientConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-module-templates
+ * @ingroup p33a-tdal-biss-module-templates
  * @brief   Default RESET configuration of the BiSS client register data base SFRs
  *
  * @details
@@ -72,7 +72,7 @@ static const BISS_RDATA_INSTANCE_t bissRdataConfigClear =
 };
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-module-templates
+ * @ingroup p33a-tdal-biss-module-templates
  * @brief   Default RESET configuration of the BiSS client configuration register base SFRs
  *
  * @details
@@ -97,7 +97,7 @@ static const BISS_CLTCON_INSTANCE_t bissCltConfigClear =
 // ==================================================================================
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Enables power to BiSS module 
  * @param   bissInstance Index of the selected BiSS module instance
  * @return  0 = failure, turning on power to BiSS module was not successful
@@ -115,7 +115,7 @@ static const BISS_CLTCON_INSTANCE_t bissCltConfigClear =
  *  While power to the peripheral is off, any read or write to its special
  *  function registers will fail.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_BissModule_PowerOn(uint32_t bissInstance)
@@ -146,7 +146,7 @@ static inline int p33_BissModule_PowerOn(uint32_t bissInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Disables power to a BiSS module
  * @param   bissInstance Index of the selected BiSS module instance
  * @return  0 = failure, turning off power to BiSS module was not successful
@@ -161,7 +161,7 @@ static inline int p33_BissModule_PowerOn(uint32_t bissInstance)
  *  to their default values, requiring the peripheral to be reconfigured
  *  in user code.
  *
- *  @see @ref p33a-pral-pmd
+ *  @see @ref p33a-tdal-pmd
  * 
  **********************************************************************************/
 static inline int p33_BissModule_PowerOff(uint32_t bissInstance)
@@ -192,7 +192,7 @@ static inline int p33_BissModule_PowerOff(uint32_t bissInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Read the current configuration from the BiSS module base registers
  * @return  0 = failure, reading BiSS module was not successful (returns NULL)
  *          n = success, reading BiSS module was successful (returns 16-bit wide pointer)
@@ -220,7 +220,7 @@ static inline BISS_INSTANCE_t p33_BissModule_GetConfig(uint32_t bissInstance)
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Writes a user-defined configuration to the BiSS module base registers
  * @param   bissConfig: BiSS module special function register data object of type BISS_INSTANCE_t
  * @return  0 = failure, writing to BiSS module base registers was not successful
@@ -252,7 +252,7 @@ static inline int p33_BissModule_SetConfig(uint32_t bissInstance, BISS_INSTANCE_
 }
 
 /***********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Enables the specified BiSS module
  * @param   bissInstance Index of the BiSS module of type unsigned integer
  * @return  0 = failure, enabling BiSS module was not successful
@@ -282,7 +282,7 @@ static inline int p33_BissInstance_Enable(uint32_t bissInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Disables the BiSS module
  * @param   bissInstance Index of the BiSS module of type unsigned integer
  * @return  0 = failure, writing to BiSS module registers was not successful
@@ -321,7 +321,7 @@ static inline int p33_BissInstance_Disable(uint32_t bissInstance)
 // ==================================================================================
 
 /*********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Getting the contents of all BiSS client registers of the desired BiSS client instance
  * @param   moduleInstance: instance of the BiSS module (e.g. 1=B1SCDATAxL, 2=B2SCDATAxL, etc.) of type unsigned integer 
  *          clientNumber:   instance of the BiSS client (e.g. 1=BnSCDATA1L, 2=BnSCDATA2L, etc.) of type unsigned integer
@@ -352,7 +352,7 @@ static inline BISSC_INSTANCE_t p33_BissClientNumber_GetConfig(uint32_t moduleIns
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Writes a user-defined configuration to the BiSS client instance registers
  * @param   moduleInstance: instance of the BiSS module (e.g. 1=B1SCDATAxL, 2=B2SCDATAxL, etc.) of type unsigned integer 
  *          clientNumber:   instance of the BiSS client (e.g. 1=BnSCDATA1L, 2=BnSCDATA2L, etc.) of type unsigned integer
@@ -390,7 +390,7 @@ static inline int p33_BissClientNumber_SetConfig(uint32_t moduleInstance, uint32
 // ==================================================================================
  
 /*********************************************************************************
-* @ingroup p33a-pral-biss-methods
+* @ingroup p33a-tdal-biss-methods
 * @brief   Getting the contents of all BiSS client registers of the desired BiSS client register data number
 * @param   moduleInstance: instance of the BiSS module (e.g. 1=B1SCDATAxL, 2=B2SCDATAxL, etc.) of type unsigned integer 
 *          registerNumber: instance of the BiSS client register data number (e.g. 1=BnRDATA1, 2=BnRDATA2, etc.) of type unsigned integer
@@ -421,7 +421,7 @@ static inline BISS_RDATA_INSTANCE_t p33_BissRdataNumber_GetConfig(uint32_t modul
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Writes a user-defined configuration to the BiSS client instance registers
  * @param   moduleInstance: instance of the BiSS module (e.g. 1=B1SCDATAxL, 2=B2SCDATAxL, etc.) of type unsigned integer 
  *          registerNumber: instance of the BiSS client (e.g. 1=BnSCDATA1L, 2=BnSCDATA2L, etc.) of type unsigned integer
@@ -459,7 +459,7 @@ static inline int p33_BissRdataNumber_SetConfig(uint32_t moduleInstance, uint32_
 // ==================================================================================
  
 /*********************************************************************************
-* @ingroup p33a-pral-biss-methods
+* @ingroup p33a-tdal-biss-methods
 * @brief   Getting the contents of all BiSS client registers of the desired BiSS client register data number
 * @param   moduleInstance: instance of the BiSS module (e.g. 1=B1SCDATAxL, 2=B2SCDATAxL, etc.) of type unsigned integer 
 *          registerNumber: instance of the BiSS client register data number (e.g. 1=BnRDATA1, 2=BnRDATA2, etc.) of type unsigned integer
@@ -490,7 +490,7 @@ static inline BISS_CLTCON_INSTANCE_t p33_BissCltcon_GetConfig(uint32_t moduleIns
 }
 
 /********************************************************************************
- * @ingroup p33a-pral-biss-methods
+ * @ingroup p33a-tdal-biss-methods
  * @brief   Writes a user-defined configuration to the BiSS client instance registers
  * @param   moduleInstance: instance of the BiSS module (e.g. 1=B1SCDATAxL, 2=B2SCDATAxL, etc.) of type unsigned integer 
  *          registerNumber: instance of the BiSS client (e.g. 1=BnSCDATA1L, 2=BnSCDATA2L, etc.) of type unsigned integer

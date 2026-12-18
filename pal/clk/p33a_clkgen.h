@@ -27,7 +27,7 @@
 /* ============================================================================== */
 
 /*********************************************************************************
- * @ingroup p33a-pral-clkgen-methods
+ * @ingroup p33a-tdal-clkgen-methods
  * @brief   Gets the current configuration from a clock generator instance registers
  * @return  CLKxGEN_t Returns data set of most recent clock generator instance configuration register set
  * 
@@ -51,7 +51,7 @@ static inline CLKxGEN_t p33_ClkGen_GetConfig(uint32_t clkGenInstance)
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-clkgen-methods
+ * @ingroup p33a-tdal-clkgen-methods
  * @brief   Writes a user-defined configuration to the clock generator instance registers
  * @param   clkGenInstance: Clock generator instance index of type unsigned integer
  * @param   clkGenConfig: Clock generator instance SFR data object of type CLKxGEN_t
@@ -82,7 +82,7 @@ static uint32_t p33_ClkGen_SetConfig(uint32_t clkGenInstance, CLKxGEN_t clkGenCo
 }
 
 /*********************************************************************************
- * @ingroup p33a-pral-clkgen-methods
+ * @ingroup p33a-tdal-clkgen-methods
  * @brief   Enables the specified clock generator
  * @param   clkGenInstance: Clock generator instance index of type unsigned integer
  * @return  0 = failure, enabling clock generator failed

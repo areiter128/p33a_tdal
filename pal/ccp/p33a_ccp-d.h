@@ -92,7 +92,7 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
 #ifndef CCP_INSTANCE_s     
 
     /***********************************************************************************
-     * @addtogroup  p33a-pral-ccp-inheritance
+     * @addtogroup  p33a-tdal-ccp-inheritance
      * @extends     CCP_INSTANCE_s 
      * @{
      */
@@ -182,7 +182,7 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
     
     /***********************************************************************************
      * @struct  CCP_INSTANCE_s
-     * @ingroup p33a-pral-ccp-properties
+     * @ingroup p33a-tdal-ccp-properties
      * @brief   Abstracted set of Special Function Registers of a Capture Compare peripheral instance
      * @details
      *  This structure defines an abstracted set of Special Function Registers of an 
@@ -212,7 +212,7 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
     
 
     /*********************************************************************************
-     * @ingroup p33a-pral-ccp-instance-methods
+     * @ingroup p33a-tdal-ccp-instance-methods
      * @brief   Gets pointer to CCP instance SFR set
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  Pointer to SCCP/MCCP instance special function register data object of type CCP_INSTANCE_t
@@ -237,7 +237,7 @@ static volatile uint32_t* p33_CcpInstance_Handles[0];
     #define p33_CcpInstance_GetHandle(pInstance) (CCP_INSTANCE_t*)p33_CcpInstance_Handles[(pInstance-1)]
     
     /*********************************************************************************
-     * @ingroup p33a-pral-ccp-instance-methods
+     * @ingroup p33a-tdal-ccp-instance-methods
      * @brief   Checks if the peripheral instance specified by pInstance exists or not
      * @param   pInstance: Index of the peripheral instance of type unsigned integer
      * @return  true:  Requested peripheral instance index does exist 
