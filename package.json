@@ -3,7 +3,7 @@
   "name": "p33a_tdal",
   "category": "tdal",
   "label": "dsPIC33A Target Device Abstraction Layer (TDAL)",
-  "version": "1.0.0",
+  "version": "2.0.79",
   "min-app-version": "2.0.0",
   "family": "dsPIC33A",
   "subfamilies": [ "dsPIC33AK", "dsPIC33AH" ],
