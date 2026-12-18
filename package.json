@@ -13,7 +13,7 @@
   "license": "Microchip proprietary (use exclusively with Microchip products)",
   "root-directory": ".",
   "include-paths": [ "." ],
-  "repository": "https://github.com/areiter128/p33a_tdal",
+  "repository": "https://github.com/areiter128/pstpl-p33a-tdal",
   "compiler-requirements": { "toolchain": "XC-DSC", "minimum-version": "3.30" },
   "files": [
     { "path": "xc_tdal.h" },
